@@ -114,7 +114,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <header class="hero">
 <i class="orb" style="width:130px;height:130px;left:-30px;top:-40px"></i><i class="orb" style="width:70px;height:70px;left:90px;bottom:-20px;animation-delay:-3s"></i>
 <div class="htop"><span>💳 پول موجود در حساب</span><button type="button" id="eye" aria-label="پنهان‌کردن مبلغ‌ها">👁</button></div>
-<div class="big"><span id="balance">۰</span> <small>تومان</small></div>
+<div class="big"><span id="balance">۰</span> <small id="unit">تومان</small></div>
 <div id="today" style="font-size:13px"></div>
 <div class="chip">تومان ایران</div>
 <div class="status" id="status">در حال بارگذاری…</div>
@@ -136,7 +136,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <button type="button" class="tab" data-t="out" style="--c:var(--out)">🛒 مصرف</button>
 <button type="button" class="tab" data-t="save" style="--c:var(--save)">🏦 پس‌انداز</button>
 </div>
-<input class="field" id="amount" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ به تومان">
+<input class="field" id="amount" inputmode="numeric" placeholder="مبلغ" aria-label="مبلغ">
 <div id="hint"></div>
 <div class="two"><select class="field" id="cat" aria-label="دسته"></select><input class="field" id="date" type="date" aria-label="تاریخ"></div>
 <input class="field" id="note" placeholder="توضیح (اختیاری)" maxlength="80" aria-label="توضیح">
@@ -183,8 +183,14 @@ const CATS={in:['حقوق / مزد','کار روزانه','حواله / کمک',
 const ICON={in:'📥',out:'🛒',save:'🏦'};
 let items=[],goal=0,type='in',editing=null,store=null,cal='fa-IR',seen=null,downloads=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const fa=n=>Math.round(n).toLocaleString('fa-IR');
-const num=s=>Number(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g,''));
+const CUR={T:{n:'تومان',s:'ت'},AFN:{n:'افغانی',s:'؋'},USD:{n:'دالر',s:'$',d:1},EUR:{n:'یورو',s:'€',d:1}};
+let cur='T',all=[],goals={};try{const c=localStorage.getItem('money-cur');if(CUR[c])cur=c}catch{}
+const unit=()=>CUR[cur].n;
+const fa=n=>(CUR[cur].d?Math.round(n*100)/100:Math.round(n)).toLocaleString('fa-IR',{maximumFractionDigits:2});
+const num=v=>{let t=String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.');
+ if(!CUR[cur].d)return Number(t.replace(/[^\d]/g,''));const m=t.replace(/[^\d.]/g,'').match(/^\d*(\.\d{0,2})?/);return Number(m[0])||0};
+// هنگام نوشتن اعشار، متن دست‌نخورده می‌ماند
+const typing=v=>CUR[cur].d&&/[.٫][0-9۰-۹]?0?$/.test(v);
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const shDate=s=>new Date(s+'T12:00').toLocaleDateString(cal+'-u-ca-persian',{day:'numeric',month:'long',year:'numeric'});
 const valid=x=>x&&['in','out','save'].includes(x.type)&&Number.isFinite(x.amount)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&/^[\w-]+$/.test(x.id);
@@ -200,14 +206,14 @@ function render(){
  count('balance',i-o-s);count('tin',i);count('tout',o);count('tsave',s);
  $('today').textContent='امروز: +'+fa(sum('in',x=>x.date===td))+' وارده  •  −'+fa(sum('out',x=>x.date===td))+' مصرف';
  const pct=goal?Math.max(0,Math.min(100,s/goal*100)):0;$('goalfill').style.width=pct+'%';
- $('goaltext').textContent=goal?fa(s)+' از '+fa(goal)+' تومان ('+fa(pct)+'٪)'+(pct>=100?' 🎉 به هدف رسیدید!':''):'هنوز هدفی تعیین نشده است.';
+ $('goaltext').textContent=goal?fa(s)+' از '+fa(goal)+' '+unit()+' ('+fa(pct)+'٪)'+(pct>=100?' 🎉 به هدف رسیدید!':''):'هنوز هدفی تعیین نشده است.';
  const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);const key=iso(d);return{d,a:sum('in',x=>x.date===key),b:sum('out',x=>x.date===key)}});
  const max=Math.max(1,...days.flatMap(d=>[d.a,d.b]));
  if(!$('bars').children.length)$('bars').innerHTML=days.map(d=>'<div class="day"><div class="pair"><i style="background:var(--in)"></i><i style="background:var(--out)"></i></div><span></span></div>').join('');
  requestAnimationFrame(()=>days.forEach((d,k)=>{const c=$('bars').children[k],b=c.querySelectorAll('i');b[0].style.height=d.a/max*100+'%';b[1].style.height=d.b/max*100+'%';b[0].title=fa(d.a);b[1].title=fa(d.b);c.querySelector('span').textContent=d.d.toLocaleDateString('fa-IR',{weekday:'narrow'})}));
  const by={};items.filter(x=>x.type==='out').forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amount);
  const e=Object.entries(by).sort((a,b)=>b[1]-a[1]);
- $('cats').innerHTML=e.length?e.map(([k,v])=>`<div class="cr">${esc(k)} — ${fa(v)} تومان<div class="track"><div class="fill" style="width:${v/o*100}%"></div></div></div>`).join(''):'هنوز مصرفی ثبت نشده است.';
+ $('cats').innerHTML=e.length?e.map(([k,v])=>`<div class="cr">${esc(k)} — ${fa(v)} ${unit()}<div class="track"><div class="fill" style="width:${v/o*100}%"></div></div></div>`).join(''):'هنوز مصرفی ثبت نشده است.';
  const f=$('filter').value,l=items.filter(x=>(!f||x.type===f)&&(x.cat+' '+(x.note||'')).includes($('q').value.trim())).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
  $('list').innerHTML=l.length?l.map(x=>`<div class="row${seen&&!seen.has(x.id)?' new':''}" style="--c:var(--${x.type})"><span style="font-size:22px">${ICON[x.type]}</span><div class="mid">${esc(x.cat)}${x.note?' · '+esc(x.note):''}<div class="mut">${shDate(x.date)}</div></div><span class="amt">${x.type==='out'||signed(x)<0?'−':'+'}${fa(x.amount)}</span><button data-e="${x.id}" aria-label="ویرایش">✏️</button><button data-d="${x.id}" aria-label="حذف">🗑️</button></div>`).join(''):'هنوز چیزی ثبت نشده است.';
  extra();seen=new Set(items.map(x=>x.id));
@@ -260,7 +266,7 @@ function reset(){editing=null;$('amount').value=$('note').value=$('hint').textCo
 const fail=()=>{$('status').textContent='⚠️ ذخیره نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.'};
 function burst(t){const r=$('go').getBoundingClientRect();for(let k=0;k<12;k++){const c=document.createElement('span');c.className='coin';c.textContent=t==='out'?'💸':t==='save'?'⭐':'🪙';c.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;--x:${(Math.random()-.5)*280}px;--y:${-60-Math.random()*220}px`;document.body.append(c);setTimeout(()=>c.remove(),1000)}}
 document.querySelectorAll('.tab[data-t]').forEach(b=>b.onclick=()=>setType(b.dataset.t));
-$('amount').oninput=$('goal').oninput=e=>{const n=num(e.target.value);e.target.value=n?fa(n):'';if(e.target.id==='amount')$('hint').textContent=!n?'':n>=1e6?'≈ '+(n/1e6).toLocaleString('fa-IR',{maximumFractionDigits:3})+' میلیون تومان':fa(n)+' تومان'};
+$('amount').oninput=$('goal').oninput=e=>{const n=num(e.target.value);if(!typing(e.target.value))e.target.value=n?fa(n):'';if(e.target.id==='amount')$('hint').textContent=!n?'':cur==='T'&&n>=1e6?'≈ '+(n/1e6).toLocaleString('fa-IR',{maximumFractionDigits:3})+' میلیون تومان':fa(n)+' '+unit()};
 $('form').onsubmit=async e=>{e.preventDefault();const amount=num($('amount').value);
  if(!store)return;if(!amount||!$('date').value){$('hint').textContent='لطفاً مبلغ و تاریخ را وارد کنید.';return}
  const old=items.find(x=>x.id===editing);
@@ -276,10 +282,11 @@ $('cal').onclick=()=>{cal=cal==='fa-IR'?'fa-AF':'fa-IR';try{localStorage.setItem
 $('export').onclick=()=>downloads.save({filename:'money-backup-'+iso(new Date())+'.json',data:JSON.stringify({items,goal})}).catch(()=>{});
 $('import').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());for(const x of d.items.filter(valid))await store.put(x);if(Number.isFinite(d.goal))await store.goal(d.goal);$('status').textContent='✅ پشتیبان بازگردانده شد.'}catch{$('status').textContent='⚠️ این فایل خوانده نشد.'}e.target.value=''};
 function ready(msg){$('status').textContent=msg;$('go').disabled=$('setgoal').disabled=false}
-function local(){let d={items:[],goal:0};try{d=JSON.parse(localStorage.getItem('money'))||d}catch{}
- items=d.items.filter(valid);goal=d.goal||0;
- let ok=true;const keep=()=>{try{localStorage.setItem('money',JSON.stringify({items,goal}))}catch{ok=false;$('status').textContent='⚠️ این مرورگر معلومات را نگه نمی‌دارد.'}render()};
- store={put:async x=>{items=items.filter(y=>y.id!==x.id).concat(x);keep()},del:async id=>{items=items.filter(y=>y.id!==id);keep()},goal:async n=>{goal=n;keep()}};
+function view(){items=all.filter(x=>x.cur===cur);goal=goals[cur]||0}
+function local(){let d={items:[]};try{d=JSON.parse(localStorage.getItem('money'))||d}catch{}
+ all=d.items.filter(valid).map(x=>({...x,cur:CUR[x.cur]?x.cur:'T'}));goals=d.goals||{T:d.goal||0};view();
+ const keep=()=>{view();try{localStorage.setItem('money',JSON.stringify({items:all,goals}))}catch{$('status').textContent='⚠️ این مرورگر معلومات را نگه نمی‌دارد.'}render()};
+ store={put:async x=>{x.cur=x.cur||cur;all=all.filter(y=>y.id!==x.id).concat(x);keep()},del:async id=>{all=all.filter(y=>y.id!==id);keep()},goal:async(n,c=cur)=>{goals[c]=n;keep()}};
  ready('📱 ذخیره فقط در همین دستگاه');render()}
 async function start(){
  try{cal=localStorage.getItem('cal')==='fa-AF'?'fa-AF':'fa-IR'}catch{}

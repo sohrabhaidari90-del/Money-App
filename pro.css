@@ -80,3 +80,4 @@ body[data-page=wallets] #curs,body[data-page=home] #curs,body[data-page=set] #cu
 @media (prefers-reduced-transparency:reduce){.card,.hero,.wallet,.quick button{background:var(--card)!important;backdrop-filter:none}}
 .sitebtn{display:grid;place-items:center;width:46px;height:46px;margin:10px auto 0;border-radius:50%;background:linear-gradient(135deg,#6b4cf0,#1e88e5 60%,#16b8a6);border:1px solid var(--edge);box-shadow:inset 0 1px 0 #ffffff80,0 6px 16px #1e88e555;transition:transform .18s}
 .sitebtn:active{transform:scale(.9)}.sitebtn svg{width:26px;height:26px}
+#p-wallets #install{display:block;width:100%;padding:13px;margin-bottom:10px;border-radius:20px;background:linear-gradient(135deg,#6b4cf0,#1e88e5);color:#fff;font-weight:800;font-size:15px}#p-wallets #install[hidden]{display:none}

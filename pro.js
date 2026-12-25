@@ -159,3 +159,13 @@ auto();
 rateFields();window.setRates=r=>{rates=r;save('money-rates',rates);rateFields()};
 showCur();debtsView();render();go('wallets');
 })();
+
+// دکمهٔ نصب در صفحهٔ اول؛ اگر مرورگر پنجرهٔ نصب ندهد، راه دستی را نشان می‌دهد
+(()=>{const btn=document.getElementById('install'),help=document.createElement('div');
+help.className='card mut';help.hidden=true;
+document.querySelector('#p-wallets h1').after(btn,help);
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+btn.hidden=installed();
+btn.onclick=async()=>{if(prompt_){const p=prompt_;prompt_=null;p.prompt();if((await p.userChoice).outcome==='accepted')btn.hidden=help.hidden=true;return}
+ help.hidden=false;help.textContent=/iphone|ipad/i.test(navigator.userAgent)?'در Safari دکمهٔ اشتراک‌گذاری را بزنید، بعد «Add to Home Screen».':'در Chrome منوی سه‌نقطه ⋮ را باز کنید و «نصب برنامه» یا «Add to Home screen» را بزنید. اگر قبلاً نصب کرده‌اید، آیکن آن در فهرست برنامه‌های گوشی است.'};
+addEventListener('appinstalled',()=>{btn.hidden=help.hidden=true})})();

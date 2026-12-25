@@ -220,16 +220,23 @@ const paint=()=>{const p=get();$('pinbtn').textContent=p?'🔓 برداشتن ر
 function open(m){mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
  $('locktitle').textContent={unlock:'رمز ورود',new:'رمز تازه بسازید',again:'رمز را دوباره بنویسید',off:'رمز فعلی را بنویسید'}[m];
  $('lockmsg').textContent=m==='new'?'۴ تا ۱۲ رقم. آن را فراموش نکنید.':'';
- $('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('pin').focus()}
+ $('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=(m==='unlock'||m==='off')&&!!get()?.len;$('pin').focus()}
 function close(){$('lock').hidden=true;rest(false);paint()}
 function bad(t){$('lockmsg').textContent=t;$('pin').value='';const f=$('lockform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
 $('lockform').onsubmit=async e=>{e.preventDefault();const v=digits($('pin').value);
  if(mode==='new'){if(!/^\d{4,12}$/.test(v))return bad('رمز باید ۴ تا ۱۲ رقم باشد.');first=v;return open('again')}
  if(mode==='again'){if(v!==first){open('new');return bad('دو رمز یکی نبود. دوباره بسازید.')}
-  const salt=crypto.randomUUID();try{localStorage.setItem(KEY,JSON.stringify({salt,hash:await hash(v,salt)}))}catch{return bad('رمز ذخیره نشد.')}return close()}
+  const salt=crypto.randomUUID();try{localStorage.setItem(KEY,JSON.stringify({salt,hash:await hash(v,salt),len:v.length}))}catch{return bad('رمز ذخیره نشد.')}return close()}
  if(Date.now()<until)return bad('چند بار اشتباه شد. ۳۰ ثانیه صبر کنید.');
  const p=get();if(p&&await hash(v,p.salt)!==p.hash){if(++fails>=5){fails=0;until=Date.now()+30000}return bad('رمز اشتباه است.')}
  fails=0;if(mode==='off')localStorage.removeItem(KEY);close()};
+// باز شدن خودکار، بدون دکمهٔ تأیید
+$('pin').oninput=async()=>{if(mode!=='unlock'&&mode!=='off')return;const typed=$('pin').value,v=digits(typed),p=get();if(!p)return;
+ if(p.len){if(v.length===p.len)$('lockform').requestSubmit($('lockok'));return}
+ // رمزهای قدیمی که طولشان ثبت نشده: بی‌صدا بررسی و طول ذخیره می‌شود
+ if(v.length<4||Date.now()<until||await hash(v,p.salt)!==p.hash||$('pin').value!==typed)return;
+ try{localStorage.setItem(KEY,JSON.stringify({...p,len:v.length}))}catch{}
+ $('lockform').requestSubmit()};
 $('forgot').onclick=()=>{if(!sure){sure=true;$('forgot').textContent='⚠️ همهٔ ثبت‌ها پاک می‌شود. برای تأیید دوباره بزنید';return}
  localStorage.removeItem(KEY);localStorage.removeItem('money');location.reload()};
 $('lockcancel').onclick=close;

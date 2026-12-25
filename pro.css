@@ -82,19 +82,14 @@ body[data-page=wallets] #curs,body[data-page=home] #curs,body[data-page=set] #cu
 .sitebtn:active{transform:scale(.9)}.sitebtn svg{width:26px;height:26px}
 #p-wallets #install{display:block;width:100%;padding:13px;margin-bottom:10px;border-radius:20px;background:linear-gradient(135deg,#6b4cf0,#1e88e5);color:#fff;font-weight:800;font-size:15px}#p-wallets #install[hidden]{display:none}
 
-/* کیف‌های سه‌بعدی ۲×۲ */
-#wlist{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-bottom:18px;perspective:900px}
-#wlist .wallet{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-width:0;margin:0;padding:12px 8px 14px;text-align:center;border-radius:28px;position:relative;
- background:linear-gradient(155deg,color-mix(in srgb,var(--tint) 62%,#fff),var(--tint) 55%,color-mix(in srgb,var(--tint) 68%,#000))!important;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff;border:1px solid #ffffff70!important;
- box-shadow:inset 0 2px 0 #ffffff80,inset 0 -4px 10px #00000030,0 7px 0 color-mix(in srgb,var(--tint) 55%,#000),0 16px 24px #1a1f5c55!important;
- transform:rotateX(9deg);transition:transform .15s,box-shadow .15s}
-#wlist .wallet:active{transform:rotateX(0) translateY(6px) scale(.97);box-shadow:inset 0 2px 0 #ffffff80,0 1px 0 color-mix(in srgb,var(--tint) 55%,#000),0 6px 12px #1a1f5c55!important}
-.art{position:relative;display:grid;place-items:center;width:100%;height:104px;perspective:500px}
-.art::after{content:"";position:absolute;bottom:2px;width:64px;height:10px;border-radius:50%;background:#0005;filter:blur(5px)}
-.art img{width:96px;height:96px;position:relative;z-index:1;filter:drop-shadow(0 10px 8px #0006);translate:0 0;animation:float 3.2s ease-in-out var(--d) infinite}
-@keyframes float{50%{translate:0 -6px}}
-.art i{position:absolute;top:0;right:2px;z-index:2;font-style:normal;font-weight:800;font-size:15px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#ffffffe8;color:var(--tint);box-shadow:0 4px 8px #0004}
-#wlist .wname{flex:none;font-size:15px;text-shadow:0 1px 3px #0006}
-#wlist b.amt{font-size:19px;max-width:100%;overflow-wrap:anywhere;text-shadow:0 1px 3px #0006}
+/* کیف‌های دوبعدی ۲×۲ */
+#wlist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#wlist .wallet{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-width:0;margin:0;padding:12px 8px 14px;text-align:center;border-radius:24px;position:relative;
+ background:var(--tint)!important;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff;border:0!important;box-shadow:none!important;transition:transform .15s}
+#wlist .wallet:active{transform:scale(.96)}
+.art{display:grid;place-items:center;width:100%;height:104px}
+.art img{width:60px;height:60px;box-sizing:content-box;padding:18px;border-radius:50%;background:#fff}
+.art i{position:absolute;top:10px;right:10px;font-style:normal;font-weight:800;font-size:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#ffffff33}
+#wlist .wname{flex:none;font-size:15px}
+#wlist b.amt{font-size:19px;max-width:100%;overflow-wrap:anywhere}
 #wlist .wallet small{color:#fff;opacity:.92;font-size:11px}
-@media (prefers-reduced-motion:reduce){.art img{animation:none}}

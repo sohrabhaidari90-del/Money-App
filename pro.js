@@ -109,19 +109,19 @@ const prevExtra=extra;extra=()=>{prevExtra();total_()};
 // صفحهٔ کیف‌ها؛ هر ارز صفحهٔ خودش را دارد
 add('main','afterbegin','<div class="page" id="p-wallets" hidden><h1>کیف‌های من</h1><div class="card sum" id="wsum" hidden></div><div id="wlist"></div><div class="card mut" id="wrates" hidden></div></div>');
 const money=(n,c)=>(CUR[c].d?Math.round(n*100)/100:Math.round(n)).toLocaleString('fa-IR',{maximumFractionDigits:2});
-// تصویرهای سه‌بعدی کیف‌ها؛ هر ۵ ثانیه عوض می‌شوند
+// تصویرهای دوبعدی کیف‌ها؛ هر ۵ ثانیه عوض می‌شوند
 const ART={T:['bag','coin','purse','bank','gem','crown'],AFN:['purse','bag','coin','gift','trophy','gem'],USD:['usd','wings','card','bag','coin','bank'],EUR:['eur','coin','card','gem','purse','crown']};
 let turn=0;
 const artOf=c=>ART[c][turn%ART[c].length];
-Object.values(ART).flat().forEach(n=>{new Image().src='art/'+n+'.png'});
+Object.values(ART).flat().forEach(n=>{new Image().src='art/'+n+'.svg'});
 setInterval(()=>{if(document.hidden||$('p-wallets').hidden)return;turn++;
- document.querySelectorAll('.wallet').forEach((w,k)=>{const img=w.querySelector('img'),next='art/'+artOf(w.dataset.w)+'.png';
+ document.querySelectorAll('.wallet').forEach((w,k)=>{const img=w.querySelector('img'),next='art/'+artOf(w.dataset.w)+'.svg';
   if(!img.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){img.src=next;return}
-  img.animate([{transform:'rotateY(0) scale(1)'},{transform:'rotateY(90deg) scale(.6)'}],{duration:280,delay:k*120,easing:'ease-in',fill:'forwards'}).onfinish=e=>{img.src=next;e.target.cancel();
-   img.animate([{transform:'rotateY(-90deg) scale(.6)'},{transform:'rotateY(12deg) scale(1.12)',offset:.7},{transform:'rotateY(0) scale(1)'}],{duration:450,easing:'ease-out'})}})},5000);
+  img.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:250,delay:k*120,fill:'forwards'}).onfinish=e=>{img.src=next;e.target.cancel();
+   img.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:350,easing:'ease-out'})}})},5000);
 function wallets(){
  const data=Object.keys(CUR).map(c=>{const l=all.filter(x=>x.cur===c),t=k=>l.filter(x=>x.type===k).reduce((a,x)=>a+signed(x),0),i=t('in'),o=t('out'),v=t('save');return{c,i,o,v,b:i-o-v,n:l.length}});
- $('wlist').innerHTML=data.map((w,k)=>`<button type="button" class="wallet" data-w="${w.c}" style="--d:${k*-1.3}s"><span class="art"><img src="art/${artOf(w.c,k)}.png" alt="" width="96" height="96"><i>${CUR[w.c].s}</i></span><span class="wname">${CUR[w.c].n}</span><b class="amt" dir="ltr">${money(w.b,w.c)}</b><small>${w.v?`پس‌انداز <span class="amt">${money(w.v,w.c)}</span>`:w.n?w.n.toLocaleString('fa-IR')+' ثبت':'خالی'}</small></button>`).join('');
+ $('wlist').innerHTML=data.map((w,k)=>`<button type="button" class="wallet" data-w="${w.c}" style="--d:${k*-1.3}s"><span class="art"><img src="art/${artOf(w.c,k)}.svg" alt="" width="96" height="96"><i>${CUR[w.c].s}</i></span><span class="wname">${CUR[w.c].n}</span><b class="amt" dir="ltr">${money(w.b,w.c)}</b><small>${w.v?`پس‌انداز <span class="amt">${money(w.v,w.c)}</span>`:w.n?w.n.toLocaleString('fa-IR')+' ثبت':'خالی'}</small></button>`).join('');
  const shownRates=others.filter(c=>rateOf(c));$('wrates').hidden=!shownRates.length;
  $('wrates').innerHTML=shownRates.map(c=>`<div class="between"><span>۱ ${CUR[c].n}</span><b>${money(rateOf(c),'T')} تومان</b></div>`).join('')+(rates.auto&&rates.src?`<div>نرخ ${shDate(rates.src)} · منبع: tgju</div>`:'')+'<a class="sitebtn" href="https://www.tgju.org/" target="_blank" rel="noopener" aria-label="دیدن نرخ‌ها در سایت tgju" title="دیدن نرخ‌ها در سایت tgju"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>';
  const used=data.filter(w=>w.b),box=$('wsum');box.hidden=!used.some(w=>w.c!=='T');

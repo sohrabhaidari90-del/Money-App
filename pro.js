@@ -5,9 +5,7 @@ const goodDebt=x=>x&&/^\w+$/.test(x.id)&&typeof x.name==='string'&&Number.isFini
 let debts=load('money-debts',[]).filter(goodDebt),budget=Number(load('money-budget',0))||0,lastGoal=null;
 const add=(sel,where,html)=>document.querySelector(sel).insertAdjacentHTML(where,html);
 
-document.body.insertAdjacentHTML('afterbegin','<div class="aurora" aria-hidden="true"><i></i><i></i><i></i>'+[...Array(14)].map((_,n)=>`<b style="left:${n*7+3}%;animation-delay:${-n*1.7}s;animation-duration:${11+n%5*2}s"></b>`).join('')+'</div>');
-if(!sessionStorage.getItem('splash')){sessionStorage.setItem('splash','1');document.body.insertAdjacentHTML('beforeend','<div id="splash" aria-hidden="true"><img src="icon-192.png" alt=""><b style="font-size:24px">کیف پول من</b></div>');setTimeout(()=>$('splash').remove(),1800)}
-
+document.body.insertAdjacentHTML('afterbegin','<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
 add('#hint','afterend','<div class="chips" id="chips">'+[[10000,'۱۰ هزار'],[50000,'۵۰ هزار'],[100000,'۱۰۰ هزار'],[500000,'۵۰۰ هزار'],[1000000,'۱ میلیون']].map(([v,t])=>`<button type="button" data-v="${v}">+ ${t}</button>`).join('')+'</div>');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('amount').value=fa(num($('amount').value)+Number(b.dataset.v));$('amount').dispatchEvent(new Event('input'))};
 
@@ -46,20 +44,33 @@ function pro(){
  const big=sel.filter(x=>x.type==='out').sort((x,y)=>y.amount-x.amount)[0];if(big)tips.push('🛒 بزرگ‌ترین مصرف: '+big.cat+'، '+fa(big.amount)+' تومان');
  if(i)tips.push(a>i?'⚠️ مصرف این ماه از درآمد بیشتر شده.':'🏦 '+fa(total(sel,'save')/i*100)+'٪ درآمد این ماه پس‌انداز شده.');
  $('tips').innerHTML=tips.length?tips.map(t=>`<div class="tip">${esc(t)}</div>`).join(''):'<div class="mut">بعد از چند ثبت، تحلیل اینجا می‌آید.</div>';
+ $('remind').hidden=!(items.length>=3&&Date.now()-load('money-backup-at',0)>7*864e5);
+ // تاریخچه، گروه‌بندی بر اساس روز
+ let last='';document.querySelectorAll('#list .row').forEach(r=>{const d=r.querySelector('.mid .mut'),t=d.textContent;d.hidden=true;if(t!==last){last=t;const h=document.createElement('div');h.className='day-h';h.textContent=t;r.before(h)}});
  const reached=goal>0&&sum('save')>=goal;if(lastGoal===false&&reached)confetti();lastGoal=reached;
 }
 const base=extra;extra=()=>{base();pro()};
 
 const file=(filename,data)=>downloads&&downloads.save({filename,data}).catch(()=>{});
-$('export').onclick=()=>file('money-backup-'+iso(new Date())+'.json',JSON.stringify({items,goal,debts,budget}));
+$('export').onclick=async()=>{try{await downloads.save({filename:'money-backup-'+iso(new Date())+'.json',data:JSON.stringify({items,goal,debts,budget})});save('money-backup-at',Date.now());render()}catch{}};
 $('csv').onclick=()=>{const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',N={in:'درآمد',out:'مصرف',save:'پس‌انداز'};
  file('money-'+iso(new Date())+'.csv','\ufeff'+['تاریخ,تاریخ شمسی,نوع,دسته,مبلغ (تومان),توضیح',...[...items].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[q(x.date),q(shDate(x.date)),q(N[x.type]),q(x.cat),signed(x),q(x.note||'')].join(','))].join('\r\n'))};
 $('import').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());for(const x of d.items.filter(valid))await store.put(x);if(Number.isFinite(d.goal))await store.goal(d.goal);
  if(Array.isArray(d.debts)){debts=d.debts.filter(goodDebt);keepDebts()}if(Number.isFinite(d.budget)){budget=d.budget;save('money-budget',budget)}render();$('status').textContent='✅ پشتیبان بازگردانده شد.'}catch{$('status').textContent='⚠️ این فایل خوانده نشد.'}e.target.value=''};
 
-addEventListener('pointerdown',e=>{if(!e.target.closest('button'))return;const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),600)});
-const hero=document.querySelector('.hero');
-hero.onpointermove=e=>{const r=hero.getBoundingClientRect();hero.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg)`};
-hero.onpointerleave=hero.onpointerup=hero.onpointercancel=()=>hero.style.transform='';
+// خلاصهٔ درآمد و مصرف داخل کارت موجودی
+document.querySelector('.hero').append(document.querySelector('.stats'));
+let timer;
+function toast(text,label,act){$('toast')?.remove();clearTimeout(timer);const t=document.createElement('div');t.id='toast';t.setAttribute('role','status');const m=document.createElement('span');m.textContent=text;t.append(m);
+ if(label){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t.remove();act()};t.append(b)}document.body.append(t);timer=setTimeout(()=>t.remove(),6000)}
+new MutationObserver(()=>{const m=$('status').textContent;if(m)toast(m)}).observe($('status'),{childList:true});
+const submit=$('form').onsubmit;
+$('form').onsubmit=e=>{const ok=store&&num($('amount').value)&&$('date').value,was=editing;submit(e);if(ok){toast(was?'✅ تغییر ذخیره شد':'✅ ثبت شد');go('home')}};
+// حذف فوری با امکان برگرداندن
+const listClick=$('list').onclick;
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.d)return listClick(e);
+ const x=items.find(y=>y.id===b.dataset.d);if(!x)return;if(editing===x.id)reset();store.del(x.id);toast('🗑️ حذف شد','برگرداندن',()=>store.put(x))};
+add('.quick','afterend','<section class="card" id="remind" hidden><h2>💾 پشتیبان بگیرید</h2><div class="mut">ثبت‌ها فقط روی همین گوشی است. اگر گوشی گم شود، از بین می‌رود.</div><button class="go" id="bnow" style="margin-top:8px">دانلود پشتیبان</button></section>');
+$('bnow').onclick=()=>$('export').click();
 debtsView();render();
 })();

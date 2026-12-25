@@ -78,3 +78,5 @@ body.blur .sum b{filter:blur(8px)}
 #back{font-weight:700;font-size:13px;padding:5px 14px;margin-bottom:8px;border-radius:20px;background:var(--glass);border:1px solid var(--edge)}
 body[data-page=wallets] #curs,body[data-page=home] #curs,body[data-page=set] #curs{display:none}
 @media (prefers-reduced-transparency:reduce){.card,.hero,.wallet,.quick button{background:var(--card)!important;backdrop-filter:none}}
+.sitebtn{display:grid;place-items:center;width:46px;height:46px;margin:10px auto 0;border-radius:50%;background:linear-gradient(135deg,#6b4cf0,#1e88e5 60%,#16b8a6);border:1px solid var(--edge);box-shadow:inset 0 1px 0 #ffffff80,0 6px 16px #1e88e555;transition:transform .18s}
+.sitebtn:active{transform:scale(.9)}.sitebtn svg{width:26px;height:26px}

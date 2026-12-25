@@ -5,7 +5,7 @@ const goodDebt=x=>x&&/^\w+$/.test(x.id)&&typeof x.name==='string'&&Number.isFini
 let debts=load('money-debts',[]).filter(goodDebt),budget=Number(load('money-budget',0))||0,lastGoal=null;
 const add=(sel,where,html)=>document.querySelector(sel).insertAdjacentHTML(where,html);
 
-document.body.insertAdjacentHTML('afterbegin','<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
+document.body.insertAdjacentHTML('afterbegin','<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b></div>');
 add('#hint','afterend','<div class="chips" id="chips">'+[[10000,'۱۰ هزار'],[50000,'۵۰ هزار'],[100000,'۱۰۰ هزار'],[500000,'۵۰۰ هزار'],[1000000,'۱ میلیون']].map(([v,t])=>`<button type="button" data-v="${v}">+ ${t}</button>`).join('')+'</div>');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('amount').value=fa(num($('amount').value)+Number(b.dataset.v));$('amount').dispatchEvent(new Event('input'))};
 

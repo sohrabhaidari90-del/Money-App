@@ -43,3 +43,28 @@ nav .fab{background:var(--acc)!important;margin-top:0;flex:0 0 52px;height:52px;
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
 @media (prefers-reduced-transparency:reduce){.card,nav,.hero{background:var(--card)!important;backdrop-filter:none}}
+
+/* نسخهٔ شفاف‌تر */
+:root,:root[data-theme=light]{--bg:#dfe4ff;--glass:#ffffff47;--edge:#ffffffcc;--mute:#33354a;--line:#ffffff52;--in:#0f6b2c;--out:#b8001d;--save:#874200;--shade:0 18px 40px #31217a2e}
+:root[data-theme=dark]{--bg:#0a0820;--glass:#ffffff0f;--edge:#ffffff38;--mute:#cfcfe0;--line:#ffffff17;--in:#3ee06a;--out:#ff8078;--save:#ffc15c;--shade:0 18px 40px #0008}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0820;--glass:#ffffff0f;--edge:#ffffff38;--mute:#cfcfe0;--line:#ffffff17;--in:#3ee06a;--out:#ff8078;--save:#ffc15c;--shade:0 18px 40px #0008}}
+.aurora{background:linear-gradient(160deg,#8ec5ff55,#c4a1ff55 45%,#ffb3d155)}
+.aurora i{opacity:.85}
+/* گوی‌های رنگی تا شکست نور از پشت شیشه دیده شود */
+.aurora b{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0,var(--a) 22%,var(--z) 100%);animation:orbit 14s ease-in-out infinite alternate}
+.aurora b:nth-of-type(1){--a:#ff9a5a;--z:#ff2d78;width:190px;height:190px;top:12%;right:-50px}
+.aurora b:nth-of-type(2){--a:#5ee7ff;--z:#3b52ff;width:150px;height:150px;top:46%;left:-45px;animation-delay:-5s}
+.aurora b:nth-of-type(3){--a:#d58bff;--z:#6a2cff;width:220px;height:220px;bottom:-40px;right:12%;animation-delay:-9s}
+@keyframes orbit{to{transform:translate(34px,-60px) scale(1.12)}}
+:root[data-theme=dark] .aurora{background:none}:root[data-theme=dark] .aurora b{opacity:.75}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .aurora{background:none}:root:not([data-theme=light]) .aurora b{opacity:.75}}
+.card,.quick button,.tools>*,.hero,nav,#toast{backdrop-filter:blur(16px) saturate(190%)!important;-webkit-backdrop-filter:blur(16px) saturate(190%)!important;background:linear-gradient(145deg,#ffffff38,#ffffff05 45%,#ffffff1c),var(--glass)!important;box-shadow:var(--shade),inset 1px 1.5px 0 var(--edge),inset -1px -1px 0 #ffffff33,inset 0 0 24px #ffffff1f!important}
+:root[data-theme=dark] :is(.card,.quick button,.tools>*,.hero,nav,#toast){background:linear-gradient(145deg,#ffffff17,#ffffff03 45%,#ffffff0a),var(--glass)!important;box-shadow:var(--shade),inset 1px 1.5px 0 #ffffff40,inset -1px -1px 0 #ffffff14!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.card,.quick button,.tools>*,.hero,nav,#toast){background:linear-gradient(145deg,#ffffff17,#ffffff03 45%,#ffffff0a),var(--glass)!important;box-shadow:var(--shade),inset 1px 1.5px 0 #ffffff40,inset -1px -1px 0 #ffffff14!important}}
+/* نوار پایین و پیام‌ها کمی پرتر، تا نوشته خوانا بماند */
+nav,#toast{backdrop-filter:blur(26px) saturate(200%)!important;-webkit-backdrop-filter:blur(26px) saturate(200%)!important}
+/* خوانایی در حالت شب */
+:root[data-theme=dark] nav,:root[data-theme=dark] #toast{background:#14122acc!important}
+:root[data-theme=dark] .hero .stat{background:#0006!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav,:root:not([data-theme=light]) #toast{background:#14122acc!important}:root:not([data-theme=light]) .hero .stat{background:#0006!important}}
+@media (prefers-reduced-transparency:reduce){:is(.card,.hero,nav,#toast){background:var(--bg)!important}.aurora{display:none}}

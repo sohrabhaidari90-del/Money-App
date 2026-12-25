@@ -123,7 +123,13 @@ add('#p-home','afterbegin','<button type="button" id="back">→ همهٔ کیف�
 $('back').onclick=()=>go('wallets');
 const homeBtn=document.querySelector('nav [data-go=home]');homeBtn.dataset.go='wallets';homeBtn.onclick=()=>go('wallets');
 homeBtn.querySelector('span').textContent='کیف‌ها';
-const baseGo=go;go=p=>{baseGo(p);document.body.dataset.page=p};
+// دکمهٔ برگشت گوشی: یک صفحه عقب، نه خروج از برنامه
+const baseGo=go,show=p=>{baseGo(p);document.body.dataset.page=p};
+let stack=['wallets'];history.replaceState({s:stack},'');
+go=p=>{const at=stack.indexOf(p);show(p);
+ if(at<0){stack=[...stack,p];history.pushState({s:stack},'')}
+ else if(at<stack.length-1){const n=stack.length-1-at;stack=stack.slice(0,at+1);history.go(-n)}};
+addEventListener('popstate',e=>{const was=document.body.dataset.page;stack=e.state?.s||['wallets'];const p=stack[stack.length-1];if(was==='add'&&p!=='add'&&editing)reset();show(p)});
 const baseShow=showCur;showCur=()=>{baseShow();document.body.dataset.cur=cur;$('wtitle').textContent='کیف '+unit();
  $('damount').placeholder='مبلغ به '+unit()};
 rateFields();window.setRates=r=>{rates=r;save('money-rates',rates);rateFields()};

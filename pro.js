@@ -78,11 +78,12 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!b.data
 add('.quick','afterend','<section class="card" id="remind" hidden><h2>💾 پشتیبان بگیرید</h2><div class="mut">ثبت‌ها فقط روی همین گوشی است. اگر گوشی گم شود، از بین می‌رود.</div><button class="go" id="bnow" style="margin-top:8px">دانلود پشتیبان</button></section>');
 $('bnow').onclick=()=>$('export').click();
 // اسکرول انتخاب ارز
-add('.top','afterend','<div id="curs" role="group" aria-label="واحد پول">'+Object.entries(CUR).map(([k,c])=>`<button type="button" data-c="${k}"><b>${c.s}</b>${c.n}</button>`).join('')+'</div>');
+add('main','afterbegin','<div id="curs" role="group" aria-label="واحد پول">'+Object.entries(CUR).map(([k,c])=>`<button type="button" data-c="${k}"><b>${c.s}</b>${c.n}</button>`).join('')+'</div>');
 function showCur(){$('unit').textContent=unit();document.querySelectorAll('#curs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
  for(const id of ['amount','damount','budget','goal'])$(id).inputMode=CUR[cur].d?'decimal':'numeric';chips()}
-$('curs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.c===cur)return;cur=b.dataset.c;try{localStorage.setItem('money-cur',cur)}catch{}
- view();view2();lastGoal=null;reset();for(const id of ['damount','budget','goal'])$(id).value='';showCur();debtsView();render()};
+function setCur(k){if(k===cur)return;cur=k;try{localStorage.setItem('money-cur',cur)}catch{}
+ view();view2();lastGoal=null;reset();for(const id of ['damount','budget','goal'])$(id).value='';for(const id in shown)delete shown[id];for(const id of ['balance','tin','tout','tsave'])$(id).textContent=fa(0);showCur();debtsView();render()}
+$('curs').onclick=e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c)};
 // نرخ‌ها را کاربر وارد می‌کند: هر واحد چند تومان
 let rates=load('money-rates',{});
 const latin=v=>String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.');
@@ -105,6 +106,26 @@ $('rform').onsubmit=e=>{e.preventDefault();const next={at:iso(new Date())};
  for(const c of others){const n=Number(latin($('r'+c).value).replace(/[^\d.]/g,''));if(n>0)next[c]=n}
  rates=next;if(save('money-rates',rates)){rateFields();render();$('status').textContent='✅ نرخ‌ها ذخیره شد'}};
 const prevExtra=extra;extra=()=>{prevExtra();total_()};
+// صفحهٔ کیف‌ها؛ هر ارز صفحهٔ خودش را دارد
+add('main','afterbegin','<div class="page" id="p-wallets" hidden><h1>کیف‌های من</h1><div class="card sum" id="wsum" hidden></div><div id="wlist"></div></div>');
+const money=(n,c)=>(CUR[c].d?Math.round(n*100)/100:Math.round(n)).toLocaleString('fa-IR',{maximumFractionDigits:2});
+function wallets(){
+ const data=Object.keys(CUR).map(c=>{const l=all.filter(x=>x.cur===c),t=k=>l.filter(x=>x.type===k).reduce((a,x)=>a+signed(x),0),i=t('in'),o=t('out'),v=t('save');return{c,i,o,v,b:i-o-v,n:l.length}});
+ $('wlist').innerHTML=data.map(w=>`<button type="button" class="wallet" data-w="${w.c}"><span class="coinmark">${CUR[w.c].s}</span><span class="wname">${CUR[w.c].n}<small>${w.n?w.n.toLocaleString('fa-IR')+' ثبت':'خالی'}</small></span><span class="wbal"><b class="amt" dir="ltr">${money(w.b,w.c)}</b>${w.v?`<small>پس‌انداز <span class="amt">${money(w.v,w.c)}</span></small>`:''}</span><span class="go-in">‹</span></button>`).join('');
+ const used=data.filter(w=>w.b),box=$('wsum');box.hidden=!used.some(w=>w.c!=='T');
+ if(box.hidden)return;
+ const missing=used.filter(w=>!rateOf(w.c));
+ box.innerHTML=missing.length?'<div class="mut">برای دیدن جمع همه، نرخ '+missing.map(w=>CUR[w.c].n).join(' و ')+' را در تنظیمات وارد کنید.</div>':'<div class="mut">جمع همهٔ کیف‌ها (بدون پس‌انداز)</div><b class="amt">'+money(used.reduce((a,w)=>a+w.b*rateOf(w.c),0),'T')+'</b> تومان'}
+$('wlist').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;setCur(b.dataset.w);go('home')};
+const walletExtra=extra;extra=()=>{walletExtra();wallets()};
+document.querySelector('#p-home .top h1').id='wtitle';
+add('#p-home','afterbegin','<button type="button" id="back">→ همهٔ کیف‌ها</button>');
+$('back').onclick=()=>go('wallets');
+const homeBtn=document.querySelector('nav [data-go=home]');homeBtn.dataset.go='wallets';homeBtn.onclick=()=>go('wallets');
+homeBtn.querySelector('span').textContent='کیف‌ها';
+const baseGo=go;go=p=>{baseGo(p);document.body.dataset.page=p};
+const baseShow=showCur;showCur=()=>{baseShow();document.body.dataset.cur=cur;$('wtitle').textContent='کیف '+unit();
+ $('damount').placeholder='مبلغ به '+unit()};
 rateFields();window.setRates=r=>{rates=r;save('money-rates',rates);rateFields()};
-showCur();debtsView();render();
+showCur();debtsView();render();go('wallets');
 })();

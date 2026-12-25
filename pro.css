@@ -55,3 +55,26 @@ nav .fab{background:var(--acc)!important;margin-top:0;flex:0 0 46px;height:46px;
 /* نرخ ارز */
 .rate{display:flex;align-items:center;gap:8px;margin-bottom:8px}.rate .field{flex:1;min-width:0;margin:0;text-align:center}.rate span:first-child{width:80px}
 #total{font-size:12px;color:var(--mute);margin-top:4px}#total b{font-size:14px}body.blur #total .amt{filter:blur(8px)}
+
+/* شیشه */
+:root,:root[data-theme=light]{--glass:#ffffff66;--edge:#ffffffcc;--g1:#8ea6ff;--g2:#ff9fcb;--g3:#86e0ff}
+:root[data-theme=dark]{--glass:#ffffff12;--edge:#ffffff2e;--g1:#3b2fa0;--g2:#76206a;--g3:#0c5578}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:#ffffff12;--edge:#ffffff2e;--g1:#3b2fa0;--g2:#76206a;--g3:#0c5578}}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:260px;height:260px;border-radius:50%;top:90px;left:-70px;background:linear-gradient(140deg,var(--g2),var(--g1));opacity:.75;box-shadow:58vw 46vh 0 -40px var(--g3)}
+.page{animation-fill-mode:backwards}
+.card,.hero,.wallet,.quick button{background:linear-gradient(145deg,var(--glass),transparent 140%),var(--glass)!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--edge)!important;box-shadow:inset 0 1px 0 var(--edge),0 8px 28px #1a1f5c26!important}
+body[data-cur=T]{--tint:#7c5cfc}body[data-cur=AFN]{--tint:#16a37a}body[data-cur=USD]{--tint:#1e88e5}body[data-cur=EUR]{--tint:#e08a00}
+#p-home .hero{background:linear-gradient(150deg,color-mix(in srgb,var(--tint) 38%,transparent),var(--glass))!important}
+/* کیف‌ها */
+.wallet{--tint:#7c5cfc;display:flex;align-items:center;gap:12px;width:100%;padding:16px 14px;margin-bottom:10px;border-radius:24px;text-align:right}
+.wallet[data-w=AFN]{--tint:#16a37a}.wallet[data-w=USD]{--tint:#1e88e5}.wallet[data-w=EUR]{--tint:#e08a00}
+.wallet{background:linear-gradient(120deg,color-mix(in srgb,var(--tint) 34%,transparent),var(--glass) 70%)!important}
+.coinmark{width:44px;height:44px;flex:none;border-radius:15px;display:grid;place-items:center;background:var(--tint);color:#fff;font-weight:800;font-size:18px}
+.wname{flex:1;font-weight:800;font-size:15px}.wallet small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.wbal{text-align:left;min-width:0;overflow-wrap:anywhere}.wbal b{font-size:19px}
+.go-in{font-size:22px;color:var(--mute)}
+.sum{text-align:center}.sum b{font-size:26px}
+body.blur .sum b{filter:blur(8px)}
+#back{font-weight:700;font-size:13px;padding:5px 14px;margin-bottom:8px;border-radius:20px;background:var(--glass);border:1px solid var(--edge)}
+body[data-page=wallets] #curs,body[data-page=home] #curs,body[data-page=set] #curs{display:none}
+@media (prefers-reduced-transparency:reduce){.card,.hero,.wallet,.quick button{background:var(--card)!important;backdrop-filter:none}}

@@ -90,9 +90,9 @@ const latin=v=>String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)
 const rateOf=c=>c==='T'?1:Number(rates[c])>0?Number(rates[c]):0;
 const others=Object.keys(CUR).filter(c=>c!=='T');
 add('.hero #today','afterend','<div id="total"></div>');
-add('#p-set h1','afterend','<form class="card" id="rform" autocomplete="off"><h2>💱 نرخ ارز</h2>'+others.map(c=>`<label class="rate"><span>۱ ${CUR[c].n} =</span><input class="field" id="r${c}" inputmode="decimal" placeholder="نرخ"><span>تومان</span></label>`).join('')+'<button class="go">ذخیرهٔ نرخ‌ها</button><div class="mut" id="rdate"></div></form>');
+add('#p-set h1','afterend','<form class="card" id="rform" autocomplete="off"><h2>💱 نرخ ارز</h2>'+others.map(c=>`<label class="rate"><span>۱ ${CUR[c].n} =</span><input class="field" id="r${c}" inputmode="decimal" placeholder="نرخ"><span>تومان</span></label>`).join('')+'<button class="go">ذخیرهٔ دستی</button><button type="button" class="go" id="rnet" style="margin-top:8px">🔄 گرفتن نرخ از اینترنت</button><div class="mut" id="rdate"></div></form>');
 function rateFields(){for(const c of others)$('r'+c).value=rateOf(c)?Number(rates[c]).toLocaleString('fa-IR',{maximumFractionDigits:4}):'';
- $('rdate').textContent=rates.at?'آخرین تغییر: '+shDate(rates.at):'نرخ روز را خودتان وارد کنید.'}
+ $('rdate').textContent=rates.auto?'نرخ بازار آزاد از tgju (priceto.day)'+(rates.src?'، '+shDate(rates.src):'')+'. افغانی از نرخ جهانی دالر حساب می‌شود.':rates.at?'نرخ دستی، آخرین تغییر: '+shDate(rates.at):'نرخ روز از اینترنت گرفته می‌شود.'}
 function total_(){
  const bal={};for(const x of all){const v=x.type==='in'?x.amount:x.type==='out'?-x.amount:-signed(x);bal[x.cur]=(bal[x.cur]||0)+v}
  const saved={};for(const x of all)if(x.type==='save')saved[x.cur]=(saved[x.cur]||0)+signed(x);
@@ -107,11 +107,13 @@ $('rform').onsubmit=e=>{e.preventDefault();const next={at:iso(new Date())};
  rates=next;if(save('money-rates',rates)){rateFields();render();$('status').textContent='✅ نرخ‌ها ذخیره شد'}};
 const prevExtra=extra;extra=()=>{prevExtra();total_()};
 // صفحهٔ کیف‌ها؛ هر ارز صفحهٔ خودش را دارد
-add('main','afterbegin','<div class="page" id="p-wallets" hidden><h1>کیف‌های من</h1><div class="card sum" id="wsum" hidden></div><div id="wlist"></div></div>');
+add('main','afterbegin','<div class="page" id="p-wallets" hidden><h1>کیف‌های من</h1><div class="card sum" id="wsum" hidden></div><div id="wlist"></div><div class="card mut" id="wrates" hidden></div></div>');
 const money=(n,c)=>(CUR[c].d?Math.round(n*100)/100:Math.round(n)).toLocaleString('fa-IR',{maximumFractionDigits:2});
 function wallets(){
  const data=Object.keys(CUR).map(c=>{const l=all.filter(x=>x.cur===c),t=k=>l.filter(x=>x.type===k).reduce((a,x)=>a+signed(x),0),i=t('in'),o=t('out'),v=t('save');return{c,i,o,v,b:i-o-v,n:l.length}});
  $('wlist').innerHTML=data.map(w=>`<button type="button" class="wallet" data-w="${w.c}"><span class="coinmark">${CUR[w.c].s}</span><span class="wname">${CUR[w.c].n}<small>${w.n?w.n.toLocaleString('fa-IR')+' ثبت':'خالی'}</small></span><span class="wbal"><b class="amt" dir="ltr">${money(w.b,w.c)}</b>${w.v?`<small>پس‌انداز <span class="amt">${money(w.v,w.c)}</span></small>`:''}</span><span class="go-in">‹</span></button>`).join('');
+ const shownRates=others.filter(c=>rateOf(c));$('wrates').hidden=!shownRates.length;
+ $('wrates').innerHTML=shownRates.map(c=>`<div class="between"><span>۱ ${CUR[c].n}</span><b>${money(rateOf(c),'T')} تومان</b></div>`).join('')+(rates.auto&&rates.src?`<div>نرخ ${shDate(rates.src)} · منبع: tgju</div>`:'');
  const used=data.filter(w=>w.b),box=$('wsum');box.hidden=!used.some(w=>w.c!=='T');
  if(box.hidden)return;
  const missing=used.filter(w=>!rateOf(w.c));
@@ -132,6 +134,28 @@ go=p=>{const at=stack.indexOf(p);show(p);
 addEventListener('popstate',e=>{const was=document.body.dataset.page;stack=e.state?.s||['wallets'];const p=stack[stack.length-1];if(was==='add'&&p!=='add'&&editing)reset();show(p)});
 const baseShow=showCur;showCur=()=>{baseShow();document.body.dataset.cur=cur;$('wtitle').textContent='کیف '+unit();
  $('damount').placeholder='مبلغ به '+unit()};
+// نرخ آنلاین: دالر و یورو از بازار آزاد (ریال)، افغانی از نسبت جهانی آن به دالر
+const getJSON=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(10000),cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+const good=n=>Number.isFinite(n)&&n>0;
+let busy=false;
+async function online(manual){if(busy)return;busy=true;
+ const API='https://api.priceto.day/v1/latest/irr/';
+ const [u,e,w]=await Promise.allSettled([getJSON(API+'usd'),getJSON(API+'euro'),getJSON('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json')]);
+ const toman=r=>r.status==='fulfilled'&&good(r.value.price)?r.value.price/10:0;
+ const usd=toman(u),eur=toman(e),afn=w.status==='fulfilled'?Number(w.value.usd?.afn):0;busy=false;
+ // اگر در این فاصله نرخ دستی ذخیره شده، دست نمی‌خورد
+ if(!manual&&rates.at&&!rates.auto)return;
+ if(!usd){if(manual)$('status').textContent='⚠️ نرخ گرفته نشد. بعداً دوباره امتحان کنید.';return}
+ rates={...rates,USD:usd,at:iso(new Date()),auto:true,got:Date.now()};
+ const t=new Date(u.value.time);if(!isNaN(t))rates.src=iso(t);
+ if(eur)rates.EUR=eur;if(good(afn))rates.AFN=Math.round(usd/afn*100)/100;
+ save('money-rates',rates);rateFields();render();
+ if(manual)$('status').textContent=eur&&good(afn)?'✅ نرخ‌ها تازه شد':'⚠️ بعضی نرخ‌ها گرفته نشد.'}
+$('rnet').onclick=()=>{$('status').textContent='⏳ در حال گرفتن نرخ…';online(true)};
+// خودکار، حداکثر ساعتی یک بار؛ نرخ دستی شما عوض نمی‌شود
+const auto=()=>{if((!rates.at||rates.auto)&&!(Date.now()-rates.got<36e5))online(false)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
+auto();
 rateFields();window.setRates=r=>{rates=r;save('money-rates',rates);rateFields()};
 showCur();debtsView();render();go('wallets');
 })();

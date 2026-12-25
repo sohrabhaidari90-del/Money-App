@@ -104,6 +104,8 @@ h2{font-size:15px;margin-bottom:10px}
 <select class="field" id="filter" aria-label="فیلتر"><option value="">همه</option><option value="in">درآمد</option><option value="out">مصرف</option><option value="save">پس‌انداز</option></select>
 <div id="list" class="mut">هنوز چیزی ثبت نشده. اولین پول وارده‌تان را بالا ثبت کنید.</div></section>
 <div class="tools">
+<button id="pinbtn">🔒 گذاشتن رمز</button>
+<button id="locknow" hidden>🚪 قفل کن</button>
 <button id="install" hidden>📲 نصب اپ</button>
 <button id="export" hidden>💾 دانلود پشتیبان</button>
 <label>📂 بازگرداندن پشتیبان<input type="file" id="import" accept=".json" hidden></label>
@@ -189,6 +191,54 @@ start();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;$('install').hidden=false});
 $('install').onclick=async()=>{prompt_.prompt();await prompt_.userChoice;$('install').hidden=true};
+</script>
+<style>
+#lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;gap:10px;overflow:auto}
+#lock[hidden]{display:none}#lock input{text-align:center;font-size:24px;letter-spacing:8px;width:240px}
+#lock .lk{font-size:54px;animation:bob 2.8s ease-in-out infinite}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
+</style>
+<div id="lock" role="dialog" aria-modal="true" hidden>
+<form id="lockform" autocomplete="off">
+<div class="lk">🔐</div><h2 id="locktitle"></h2>
+<input class="field" id="pin" type="password" inputmode="numeric" maxlength="12" aria-label="رمز">
+<div id="lockmsg" class="mut" style="min-height:26px;max-width:260px;margin:0 auto 8px"></div>
+<button class="go" id="lockok">تأیید</button>
+</form>
+<button id="lockcancel" class="mut">انصراف</button>
+<button id="forgot" class="mut">رمز را فراموش کرده‌ام</button>
+</div>
+<script>
+(()=>{
+const KEY='money-pin';
+const digits=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const hash=async(pin,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pin)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let mode,first,fails=0,until=0,away=0,sure=false;
+const rest=on=>[...document.body.children].forEach(e=>{if(e.id!=='lock'&&e.tagName!=='SCRIPT')e.inert=on});
+const paint=()=>{const p=get();$('pinbtn').textContent=p?'🔓 برداشتن رمز':'🔒 گذاشتن رمز';$('locknow').hidden=!p};
+function open(m){mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
+ $('locktitle').textContent={unlock:'رمز ورود',new:'رمز تازه بسازید',again:'رمز را دوباره بنویسید',off:'رمز فعلی را بنویسید'}[m];
+ $('lockmsg').textContent=m==='new'?'۴ تا ۱۲ رقم. آن را فراموش نکنید.':'';
+ $('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('pin').focus()}
+function close(){$('lock').hidden=true;rest(false);paint()}
+function bad(t){$('lockmsg').textContent=t;$('pin').value='';const f=$('lockform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
+$('lockform').onsubmit=async e=>{e.preventDefault();const v=digits($('pin').value);
+ if(mode==='new'){if(!/^\d{4,12}$/.test(v))return bad('رمز باید ۴ تا ۱۲ رقم باشد.');first=v;return open('again')}
+ if(mode==='again'){if(v!==first){open('new');return bad('دو رمز یکی نبود. دوباره بسازید.')}
+  const salt=crypto.randomUUID();try{localStorage.setItem(KEY,JSON.stringify({salt,hash:await hash(v,salt)}))}catch{return bad('رمز ذخیره نشد.')}return close()}
+ if(Date.now()<until)return bad('چند بار اشتباه شد. ۳۰ ثانیه صبر کنید.');
+ const p=get();if(p&&await hash(v,p.salt)!==p.hash){if(++fails>=5){fails=0;until=Date.now()+30000}return bad('رمز اشتباه است.')}
+ fails=0;if(mode==='off')localStorage.removeItem(KEY);close()};
+$('forgot').onclick=()=>{if(!sure){sure=true;$('forgot').textContent='⚠️ همهٔ ثبت‌ها پاک می‌شود. برای تأیید دوباره بزنید';return}
+ localStorage.removeItem(KEY);localStorage.removeItem('money');location.reload()};
+$('lockcancel').onclick=close;
+$('pinbtn').onclick=()=>open(get()?'off':'new');
+$('locknow').onclick=()=>open('unlock');
+// قفل دوباره اگر اپ بیش از ۳۰ ثانیه در پس‌زمینه بماند
+document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(get()&&away&&Date.now()-away>30000)open('unlock')});
+paint();if(get())open('unlock');
+})();
 </script>
 </body>
 </html>

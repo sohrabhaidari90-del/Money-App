@@ -55,13 +55,13 @@ function pro(){
 const base=extra;extra=()=>{base();pro()};
 
 const file=(filename,data)=>downloads&&downloads.save({filename,data}).catch(()=>{});
-$('export').onclick=async()=>{try{await downloads.save({filename:'money-backup-'+iso(new Date())+'.json',data:JSON.stringify({items:all,goals,debts:allDebts,budgets})});save('money-backup-at',Date.now());render()}catch{}};
+$('export').onclick=async()=>{try{await downloads.save({filename:'money-backup-'+iso(new Date())+'.json',data:JSON.stringify({items:all,goals,debts:allDebts,budgets,rates:load('money-rates',{})})});save('money-backup-at',Date.now());render()}catch{}};
 $('csv').onclick=()=>{const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',N={in:'درآمد',out:'مصرف',save:'پس‌انداز'};
  file('money-'+iso(new Date())+'.csv','\ufeff'+['تاریخ,تاریخ شمسی,نوع,دسته,مبلغ,ارز,توضیح',...[...all].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[q(x.date),q(shDate(x.date)),q(N[x.type]),q(x.cat),signed(x),q(CUR[x.cur].n),q(x.note||'')].join(','))].join('\r\n'))};
 $('import').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());for(const x of d.items.filter(valid))await store.put({...x,cur:CUR[x.cur]?x.cur:'T'});
  for(const [c,n] of Object.entries(d.goals||{T:d.goal||0}))if(CUR[c]&&Number.isFinite(n))await store.goal(n,c);
  if(Array.isArray(d.debts)){allDebts=d.debts.filter(goodDebt).map(x=>({...x,cur:CUR[x.cur]?x.cur:'T'}));save('money-debts',allDebts)}
- budgets=d.budgets||(Number.isFinite(d.budget)?{T:d.budget}:budgets);save('money-budget',budgets);view2();debtsView();render();$('status').textContent='✅ پشتیبان بازگردانده شد.'}catch{$('status').textContent='⚠️ این فایل خوانده نشد.'}e.target.value=''};
+ budgets=d.budgets||(Number.isFinite(d.budget)?{T:d.budget}:budgets);save('money-budget',budgets);if(d.rates&&typeof d.rates==='object')setRates(d.rates);view2();debtsView();render();$('status').textContent='✅ پشتیبان بازگردانده شد.'}catch{$('status').textContent='⚠️ این فایل خوانده نشد.'}e.target.value=''};
 
 // خلاصهٔ درآمد و مصرف داخل کارت موجودی
 document.querySelector('.hero').append(document.querySelector('.stats'));
@@ -83,5 +83,28 @@ function showCur(){$('unit').textContent=unit();document.querySelectorAll('#curs
  for(const id of ['amount','damount','budget','goal'])$(id).inputMode=CUR[cur].d?'decimal':'numeric';chips()}
 $('curs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.c===cur)return;cur=b.dataset.c;try{localStorage.setItem('money-cur',cur)}catch{}
  view();view2();lastGoal=null;reset();for(const id of ['damount','budget','goal'])$(id).value='';showCur();debtsView();render()};
+// نرخ‌ها را کاربر وارد می‌کند: هر واحد چند تومان
+let rates=load('money-rates',{});
+const latin=v=>String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.');
+const rateOf=c=>c==='T'?1:Number(rates[c])>0?Number(rates[c]):0;
+const others=Object.keys(CUR).filter(c=>c!=='T');
+add('.hero #today','afterend','<div id="total"></div>');
+add('#p-set h1','afterend','<form class="card" id="rform" autocomplete="off"><h2>💱 نرخ ارز</h2>'+others.map(c=>`<label class="rate"><span>۱ ${CUR[c].n} =</span><input class="field" id="r${c}" inputmode="decimal" placeholder="نرخ"><span>تومان</span></label>`).join('')+'<button class="go">ذخیرهٔ نرخ‌ها</button><div class="mut" id="rdate"></div></form>');
+function rateFields(){for(const c of others)$('r'+c).value=rateOf(c)?Number(rates[c]).toLocaleString('fa-IR',{maximumFractionDigits:4}):'';
+ $('rdate').textContent=rates.at?'آخرین تغییر: '+shDate(rates.at):'نرخ روز را خودتان وارد کنید.'}
+function total_(){
+ const bal={};for(const x of all){const v=x.type==='in'?x.amount:x.type==='out'?-x.amount:-signed(x);bal[x.cur]=(bal[x.cur]||0)+v}
+ const saved={};for(const x of all)if(x.type==='save')saved[x.cur]=(saved[x.cur]||0)+signed(x);
+ const used=Object.keys(CUR).filter(c=>bal[c]||saved[c]),box=$('total');
+ if(!used.some(c=>c!==cur)){box.textContent='';return}
+ const missing=[...new Set([...used,cur])].filter(c=>!rateOf(c));
+ if(missing.length){box.textContent='برای دیدن مجموع، نرخ '+missing.map(c=>CUR[c].n).join(' و ')+' را در تنظیمات وارد کنید.';return}
+ const conv=o=>used.reduce((a,c)=>a+(o[c]||0)*rateOf(c),0)/rateOf(cur),b=conv(bal);
+ box.innerHTML=`<div>مجموع همهٔ ارزها ≈ <b class="amt" style="--c:var(--ink)">${fa(b)}</b> ${unit()}</div><div>با پس‌انداز ≈ <span class="amt" style="--c:var(--ink)">${fa(b+conv(saved))}</span> ${unit()}</div>`}
+$('rform').onsubmit=e=>{e.preventDefault();const next={at:iso(new Date())};
+ for(const c of others){const n=Number(latin($('r'+c).value).replace(/[^\d.]/g,''));if(n>0)next[c]=n}
+ rates=next;if(save('money-rates',rates)){rateFields();render();$('status').textContent='✅ نرخ‌ها ذخیره شد'}};
+const prevExtra=extra;extra=()=>{prevExtra();total_()};
+rateFields();window.setRates=r=>{rates=r;save('money-rates',rates);rateFields()};
 showCur();debtsView();render();
 })();

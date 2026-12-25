@@ -203,7 +203,7 @@ $('install').onclick=async()=>{prompt_.prompt();await prompt_.userChoice;$('inst
 <div class="lk">🔐</div><h2 id="locktitle"></h2>
 <input class="field" id="pin" type="password" inputmode="numeric" maxlength="12" aria-label="رمز">
 <div id="lockmsg" class="mut" style="min-height:26px;max-width:260px;margin:0 auto 8px"></div>
-<button class="go" id="lockok">تأیید</button>
+<button class="go" id="lockok" hidden>تأیید</button>
 </form>
 <button id="lockcancel" class="mut">انصراف</button>
 <button id="forgot" class="mut">رمز را فراموش کرده‌ام</button>
@@ -220,7 +220,7 @@ const paint=()=>{const p=get();$('pinbtn').textContent=p?'🔓 برداشتن ر
 function open(m){mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
  $('locktitle').textContent={unlock:'رمز ورود',new:'رمز تازه بسازید',again:'رمز را دوباره بنویسید',off:'رمز فعلی را بنویسید'}[m];
  $('lockmsg').textContent=m==='new'?'۴ تا ۱۲ رقم. آن را فراموش نکنید.':'';
- $('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=(m==='unlock'||m==='off')&&!!get()?.len;$('pin').focus()}
+ $('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=m==='unlock'||m==='off';$('pin').focus()}
 function close(){$('lock').hidden=true;rest(false);paint()}
 function bad(t){$('lockmsg').textContent=t;$('pin').value='';const f=$('lockform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
 $('lockform').onsubmit=async e=>{e.preventDefault();const v=digits($('pin').value);

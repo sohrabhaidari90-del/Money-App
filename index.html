@@ -348,11 +348,14 @@ async function bioUnlock(){const id=bioId();if(!id||asking||mode!=='unlock'||$('
   if(mode==='unlock'&&verified(a.response.authenticatorData)){fails=0;close()}}
  catch{$('lockmsg').textContent='اثر انگشت تأیید نشد. دوباره بزنید یا رمز را بنویسید.'}asking=false}
 const paint=()=>{const p=get();$('biobtn').hidden=!(p&&canBio);$('biobtn').textContent=bioId()?'👆 خاموش کردن اثر انگشت':'👆 فعال کردن اثر انگشت';$('pinbtn').textContent=p?'🔓 برداشتن رمز':'🔒 گذاشتن رمز';$('locknow').hidden=!p};
-function open(m){mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
+// بعد از رفرش دوباره قفل نشود؛ بستن برنامه یا ۳۰ ثانیه دوری قفل می‌کند
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
+const refreshed=()=>performance.getEntriesByType('navigation')[0]?.type==='reload'&&ss('money-open')==='1'&&Date.now()-Number(ss('money-away')||0)<30000;
+function open(m){if(m==='unlock')ss('money-open',null);mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
  $('locktitle').textContent={unlock:'رمز ورود',new:'رمز تازه بسازید',again:'رمز را دوباره بنویسید',off:'رمز فعلی را بنویسید'}[m];
  $('lockmsg').textContent=m==='new'?'۴ تا ۱۲ رقم. آن را فراموش نکنید.':'';
  $('biokey').hidden=!(m==='unlock'&&canBio&&bioId());$('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=m==='unlock'||m==='off';$('pin').focus()}
-function close(){$('lock').hidden=true;rest(false);paint()}
+function close(){ss('money-open','1');$('lock').hidden=true;rest(false);paint()}
 function bad(t){$('lockmsg').textContent=t;$('pin').value='';const f=$('lockform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
 $('lockform').onsubmit=async e=>{e.preventDefault();const v=digits($('pin').value);
  if(mode==='new'){if(!/^\d{4,12}$/.test(v))return bad('رمز باید ۴ تا ۱۲ رقم باشد.');first=v;return open('again')}
@@ -377,8 +380,8 @@ $('biokey').onclick=bioUnlock;
 $('biobtn').onclick=async()=>{try{if(bioId()){localStorage.removeItem(BIO);$('status').textContent='اثر انگشت خاموش شد'}else{await bioOn();$('status').textContent='✅ اثر انگشت فعال شد'}}catch{$('status').textContent='⚠️ اثر انگشت فعال نشد.'}paint()};
 window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable().then(ok=>{canBio=ok;paint();if(ok&&mode==='unlock'&&!$('lock').hidden&&bioId()){$('biokey').hidden=false;bioUnlock()}});
 // قفل دوباره اگر اپ بیش از ۳۰ ثانیه در پس‌زمینه بماند
-document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(get()&&away&&Date.now()-away>30000){open('unlock');bioUnlock()}});
-paint();if(get())open('unlock');
+document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();ss('money-away',away)}else if(get()&&away&&Date.now()-away>30000){open('unlock');bioUnlock()}});
+paint();if(get()&&!refreshed())open('unlock');
 })();
 </script>
 <style>.ico{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.28em}

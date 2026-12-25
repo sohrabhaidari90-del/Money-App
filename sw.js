@@ -1,4 +1,4 @@
-const C='money-v16',F=['./','index.html','pro.css','pro.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='money-v17',F=['./','index.html','pro.css','pro.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 // network first, so updates arrive; cache when offline

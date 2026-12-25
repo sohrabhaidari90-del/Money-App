@@ -1,0 +1,27 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Build
+        run: |
+          export KEYSTORE="$RUNNER_TEMP/release.keystore" KEYPASS="$(openssl rand -hex 16)"
+          keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KEYPASS" -keypass "$KEYPASS" -alias app -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Money
+          gradle -p android assembleRelease
+          cp android/app/build/outputs/apk/release/app-release.apk Money.apk
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "apk-$GITHUB_RUN_NUMBER" Money.apk --title "کیف پول $GITHUB_RUN_NUMBER" --notes "فایل Money.apk را دانلود و نصب کنید." --latest

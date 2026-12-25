@@ -109,19 +109,37 @@ const prevExtra=extra;extra=()=>{prevExtra();total_()};
 // صفحهٔ کیف‌ها؛ هر ارز صفحهٔ خودش را دارد
 add('main','afterbegin','<div class="page" id="p-wallets" hidden><h1>کیف‌های من</h1><div class="card sum" id="wsum" hidden></div><div id="wlist"></div><div class="card mut" id="wrates" hidden></div></div>');
 const money=(n,c)=>(CUR[c].d?Math.round(n*100)/100:Math.round(n)).toLocaleString('fa-IR',{maximumFractionDigits:2});
-// تصویرهای دوبعدی کیف‌ها؛ هر ۵ ثانیه عوض می‌شوند
-const ART={T:['bag','coin','purse','bank','gem','crown'],AFN:['purse','bag','coin','gift','trophy','gem'],USD:['usd','wings','card','bag','coin','bank'],EUR:['eur','coin','card','gem','purse','crown']};
-let turn=0;
-const artOf=c=>ART[c][turn%ART[c].length];
-Object.values(ART).flat().forEach(n=>{new Image().src='art/'+n+'.svg'});
+// عکس جاهای تاریخی هر سرزمین از ویکی‌پدیا؛ هیچ عکسی بین دو کیف تکرار نمی‌شود
+const PLACES={
+ T:[['Persepolis','تخت جمشید'],['Naqsh-e Jahan Square','میدان نقش جهان'],['Azadi Tower','برج آزادی'],['Nasir-ol-Molk Mosque','مسجد نصیرالملک'],['Arg-e Bam','ارگ بم'],['Golestan Palace','کاخ گلستان'],['Tomb of Cyrus','آرامگاه کوروش']],
+ AFN:[['Minaret of Jam','منار جام'],['Blue Mosque, Mazar-i-Sharif','روضهٔ مزار شریف'],['Herat Citadel','ارگ هرات'],['Band-e Amir National Park','بند امیر'],['Darul Aman Palace','قصر دارالامان'],['Gardens of Babur','باغ بابر'],['Great Mosque of Herat','مسجد جامع هرات'],['Buddhas of Bamyan','بامیان']],
+ USD:[['Statue of Liberty','مجسمهٔ آزادی'],['Mount Rushmore','کوه راشمور'],['White House','کاخ سفید'],['Independence Hall','تالار استقلال'],['Golden Gate Bridge','پل گلدن گیت'],['United States Capitol','کنگرهٔ آمریکا'],['Lincoln Memorial','یادبود لینکلن']],
+ EUR:[['Colosseum','کولوسئوم'],['Eiffel Tower','برج ایفل'],['Parthenon','پارتنون'],['Brandenburg Gate','دروازهٔ براندنبورگ'],['Alhambra','الحمرا'],['Sagrada Família','ساگرادا فامیلیا'],['Leaning Tower of Pisa','برج پیزا']]};
+let turn=0,photos=load('money-places',{}),loading=false;
+const ready=c=>PLACES[c].filter(([t])=>photos[t]);
+const photoOf=c=>{const l=ready(c);if(!l.length)return null;const [t,name]=l[turn%l.length];return{url:photos[t].url,name}};
+const setPhoto=w=>{const p=photoOf(w.dataset.w);if(!p)return;const img=w.querySelector('img');img.hidden=false;img.src=p.url;w.querySelector('.place').textContent=p.name};
+const credits=()=>{const l=Object.values(photos);$('credits').hidden=!l.length;
+ $('credits').querySelector('div').innerHTML=Object.values(PLACES).flat().filter(([t])=>photos[t]?.file).map(([t,n])=>`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photos[t].file)}" target="_blank" rel="noopener">${n}</a>`).join('، ')};
+add('#wlist','afterend','<details id="credits" class="mut" hidden><summary>عکس‌ها از Wikimedia Commons</summary><div></div></details>');
+async function getPhotos(){
+ const titles=Object.values(PLACES).flat().map(p=>p[0]);
+ if(loading||titles.every(t=>photos[t]))return;loading=true;
+ try{const q=(await getJSON('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|name&pithumbsize=500&pilimit=50&titles='+encodeURIComponent(titles.join('|')))).query;
+  const moved=Object.fromEntries([...(q.normalized||[]),...(q.redirects||[])].map(r=>[r.from,r.to]));
+  const pages=Object.fromEntries(Object.values(q.pages).map(p=>[p.title,p])),used=new Set();
+  for(const t of titles){let n=t;for(let i=0;i<3&&moved[n];i++)n=moved[n];const p=pages[n],url=p?.thumbnail?.source;
+   if(url&&!used.has(url)){used.add(url);photos[t]={url,file:p.pageimage}}}
+  save('money-places',photos);document.querySelectorAll('.wallet').forEach(setPhoto);credits()}
+ catch{}loading=false}
 setInterval(()=>{if(document.hidden||$('p-wallets').hidden)return;turn++;
- document.querySelectorAll('.wallet').forEach((w,k)=>{const img=w.querySelector('img'),next='art/'+artOf(w.dataset.w)+'.svg';
-  if(!img.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){img.src=next;return}
-  img.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:250,delay:k*120,fill:'forwards'}).onfinish=e=>{img.src=next;e.target.cancel();
-   img.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:350,easing:'ease-out'})}})},5000);
+ document.querySelectorAll('.wallet').forEach((w,k)=>{const p=photoOf(w.dataset.w);if(!p)return;const next=new Image();next.crossOrigin='anonymous';
+  next.onload=()=>setTimeout(()=>{setPhoto(w);w.querySelector('img').animate?.([{opacity:0,transform:'scale(1.15)'},{opacity:1,transform:'scale(1)'}],{duration:600,easing:'ease-out'})},k*150);
+  next.src=p.url})},5000);
+credits();addEventListener('online',getPhotos);
 function wallets(){
  const data=Object.keys(CUR).map(c=>{const l=all.filter(x=>x.cur===c),t=k=>l.filter(x=>x.type===k).reduce((a,x)=>a+signed(x),0),i=t('in'),o=t('out'),v=t('save');return{c,i,o,v,b:i-o-v,n:l.length}});
- $('wlist').innerHTML=data.map((w,k)=>`<button type="button" class="wallet" data-w="${w.c}" style="--d:${k*-1.3}s"><span class="art"><img src="art/${artOf(w.c,k)}.svg" alt="" width="96" height="96"><i>${CUR[w.c].s}</i></span><span class="wname">${CUR[w.c].n}</span><b class="amt" dir="ltr">${money(w.b,w.c)}</b><small>${w.v?`پس‌انداز <span class="amt">${money(w.v,w.c)}</span>`:w.n?w.n.toLocaleString('fa-IR')+' ثبت':'خالی'}</small></button>`).join('');
+ $('wlist').innerHTML=data.map(w=>{const p=photoOf(w.c);return `<button type="button" class="wallet" data-w="${w.c}"><span class="photo"><em>${CUR[w.c].s}</em><img crossorigin="anonymous" alt="" ${p?`src="${p.url}"`:'hidden'} onerror="this.hidden=true"><i>${CUR[w.c].s}</i><span class="place">${p?p.name:''}</span></span><span class="wname">${CUR[w.c].n}</span><b class="amt" dir="ltr">${money(w.b,w.c)}</b><small>${w.v?`پس‌انداز <span class="amt">${money(w.v,w.c)}</span>`:w.n?w.n.toLocaleString('fa-IR')+' ثبت':'خالی'}</small></button>`}).join('');
  const shownRates=others.filter(c=>rateOf(c));$('wrates').hidden=!shownRates.length;
  $('wrates').innerHTML=shownRates.map(c=>`<div class="between"><span>۱ ${CUR[c].n}</span><b>${money(rateOf(c),'T')} تومان</b></div>`).join('')+(rates.auto&&rates.src?`<div>نرخ ${shDate(rates.src)} · منبع: tgju</div>`:'')+'<a class="sitebtn" href="https://www.tgju.org/" target="_blank" rel="noopener" aria-label="دیدن نرخ‌ها در سایت tgju" title="دیدن نرخ‌ها در سایت tgju"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>';
  const used=data.filter(w=>w.b),box=$('wsum');box.hidden=!used.some(w=>w.c!=='T');
@@ -165,7 +183,7 @@ $('rnet').onclick=()=>{$('status').textContent='⏳ در حال گرفتن نر�
 // خودکار، حداکثر ساعتی یک بار؛ نرخ دستی شما عوض نمی‌شود
 const auto=()=>{if((!rates.at||rates.auto)&&!(Date.now()-rates.got<36e5))online(false)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
-auto();
+auto();getPhotos();
 rateFields();window.setRates=r=>{rates=r;save('money-rates',rates);rateFields()};
 showCur();debtsView();render();go('wallets');
 })();

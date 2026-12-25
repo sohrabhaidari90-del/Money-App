@@ -166,6 +166,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <button type="button" class="tab" data-th="auto" style="--c:var(--acc)">📱 خودکار</button></div></section><section class="card"><h2>⚙ ابزارها</h2><div class="tools">
 
 <button id="pinbtn">🔒 گذاشتن رمز</button>
+<button id="biobtn" hidden></button>
 <button id="locknow" hidden>🚪 قفل کن</button>
 <button id="install" hidden>📲 نصب اپ</button>
 <button id="export" hidden>💾 دانلود پشتیبان</button>
@@ -311,6 +312,7 @@ $('install').onclick=async()=>{prompt_.prompt();await prompt_.userChoice;$('inst
 <style>
 #lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;gap:10px;overflow:auto}
 #lock[hidden]{display:none}#lock input{text-align:center;font-size:24px;letter-spacing:8px;width:240px}
+#biokey{display:grid;justify-items:center;gap:2px;margin:0 auto;color:var(--acc);font-weight:700;font-size:13px}#biokey[hidden]{display:none}#biokey svg{width:56px;height:56px}
 #lock .lk{font-size:54px;animation:bob 2.8s ease-in-out infinite}
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
 </style>
@@ -321,6 +323,7 @@ $('install').onclick=async()=>{prompt_.prompt();await prompt_.userChoice;$('inst
 <div id="lockmsg" class="mut" style="min-height:26px;max-width:260px;margin:0 auto 8px"></div>
 <button class="go" id="lockok" hidden>تأیید</button>
 </form>
+<button id="biokey" type="button" hidden aria-label="باز کردن با اثر انگشت"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6.5a9 9 0 0114 0M3.5 12a8.5 8.5 0 0117 0c0 2-.2 3.5-.6 5M6.5 18.5c.8-2 1-4 1-6.5a4.5 4.5 0 019 0c0 3-.3 6-1.6 9M12 12c0 4-.7 7-2.3 9"/></svg><span>اثر انگشت</span></button>
 <button id="lockcancel" class="mut">انصراف</button>
 <button id="forgot" class="mut">رمز را فراموش کرده‌ام</button>
 </div>
@@ -332,11 +335,23 @@ const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return nul
 const hash=async(pin,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pin)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 let mode,first,fails=0,until=0,away=0,sure=false;
 const rest=on=>[...document.body.children].forEach(e=>{if(e.id!=='lock'&&e.tagName!=='SCRIPT')e.inert=on});
-const paint=()=>{const p=get();$('pinbtn').textContent=p?'🔓 برداشتن رمز':'🔒 گذاشتن رمز';$('locknow').hidden=!p};
+// اثر انگشت: قفل خود گوشی (WebAuthn). رمز همیشه راه دوم است
+const BIO='money-bio';let canBio=false,asking=false;
+const bioId=()=>{try{return localStorage.getItem(BIO)}catch{return null}};
+const rnd=()=>crypto.getRandomValues(new Uint8Array(32));
+const verified=buf=>!!(new Uint8Array(buf)[32]&4);
+async function bioOn(){
+ const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:'کیف پول من'},user:{id:rnd(),name:'کیف پول من',displayName:'کیف پول من'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
+ localStorage.setItem(BIO,btoa(String.fromCharCode(...new Uint8Array(c.rawId))))}
+async function bioUnlock(){const id=bioId();if(!id||asking||mode!=='unlock'||$('lock').hidden)return;asking=true;
+ try{const a=await navigator.credentials.get({publicKey:{challenge:rnd(),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(id),c=>c.charCodeAt(0))}],userVerification:'required',timeout:60000}});
+  if(mode==='unlock'&&verified(a.response.authenticatorData)){fails=0;close()}}
+ catch{$('lockmsg').textContent='اثر انگشت تأیید نشد. دوباره بزنید یا رمز را بنویسید.'}asking=false}
+const paint=()=>{const p=get();$('biobtn').hidden=!(p&&canBio);$('biobtn').textContent=bioId()?'👆 خاموش کردن اثر انگشت':'👆 فعال کردن اثر انگشت';$('pinbtn').textContent=p?'🔓 برداشتن رمز':'🔒 گذاشتن رمز';$('locknow').hidden=!p};
 function open(m){mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
  $('locktitle').textContent={unlock:'رمز ورود',new:'رمز تازه بسازید',again:'رمز را دوباره بنویسید',off:'رمز فعلی را بنویسید'}[m];
  $('lockmsg').textContent=m==='new'?'۴ تا ۱۲ رقم. آن را فراموش نکنید.':'';
- $('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=m==='unlock'||m==='off';$('pin').focus()}
+ $('biokey').hidden=!(m==='unlock'&&canBio&&bioId());$('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=m==='unlock'||m==='off';$('pin').focus()}
 function close(){$('lock').hidden=true;rest(false);paint()}
 function bad(t){$('lockmsg').textContent=t;$('pin').value='';const f=$('lockform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
 $('lockform').onsubmit=async e=>{e.preventDefault();const v=digits($('pin').value);
@@ -345,7 +360,7 @@ $('lockform').onsubmit=async e=>{e.preventDefault();const v=digits($('pin').valu
   const salt=crypto.randomUUID();try{localStorage.setItem(KEY,JSON.stringify({salt,hash:await hash(v,salt),len:v.length}))}catch{return bad('رمز ذخیره نشد.')}return close()}
  if(Date.now()<until)return bad('چند بار اشتباه شد. ۳۰ ثانیه صبر کنید.');
  const p=get();if(p&&await hash(v,p.salt)!==p.hash){if(++fails>=5){fails=0;until=Date.now()+30000}return bad('رمز اشتباه است.')}
- fails=0;if(mode==='off')localStorage.removeItem(KEY);close()};
+ fails=0;if(mode==='off'){localStorage.removeItem(KEY);localStorage.removeItem(BIO)}close()};
 // باز شدن خودکار، بدون دکمهٔ تأیید
 $('pin').oninput=async()=>{if(mode!=='unlock'&&mode!=='off')return;const typed=$('pin').value,v=digits(typed),p=get();if(!p)return;
  if(p.len){if(v.length===p.len)$('lockform').requestSubmit($('lockok'));return}
@@ -354,12 +369,15 @@ $('pin').oninput=async()=>{if(mode!=='unlock'&&mode!=='off')return;const typed=$
  try{localStorage.setItem(KEY,JSON.stringify({...p,len:v.length}))}catch{}
  $('lockform').requestSubmit()};
 $('forgot').onclick=()=>{if(!sure){sure=true;$('forgot').textContent='⚠️ همهٔ ثبت‌ها پاک می‌شود. برای تأیید دوباره بزنید';return}
- localStorage.removeItem(KEY);['money','money-debts','money-budget'].forEach(k=>localStorage.removeItem(k));location.reload()};
+ localStorage.removeItem(KEY);localStorage.removeItem(BIO);['money','money-debts','money-budget'].forEach(k=>localStorage.removeItem(k));location.reload()};
 $('lockcancel').onclick=close;
 $('pinbtn').onclick=()=>open(get()?'off':'new');
 $('locknow').onclick=()=>open('unlock');
+$('biokey').onclick=bioUnlock;
+$('biobtn').onclick=async()=>{try{if(bioId()){localStorage.removeItem(BIO);$('status').textContent='اثر انگشت خاموش شد'}else{await bioOn();$('status').textContent='✅ اثر انگشت فعال شد'}}catch{$('status').textContent='⚠️ اثر انگشت فعال نشد.'}paint()};
+window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable().then(ok=>{canBio=ok;paint();if(ok&&mode==='unlock'&&!$('lock').hidden&&bioId()){$('biokey').hidden=false;bioUnlock()}});
 // قفل دوباره اگر اپ بیش از ۳۰ ثانیه در پس‌زمینه بماند
-document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(get()&&away&&Date.now()-away>30000)open('unlock')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(get()&&away&&Date.now()-away>30000){open('unlock');bioUnlock()}});
 paint();if(get())open('unlock');
 })();
 </script>

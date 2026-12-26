@@ -7,7 +7,7 @@ const art=name=>`<img src="art/${name}.png" alt="" width="68" height="68">`;
 const opener=(id,pic,title,text)=>`<button type="button" class="card botcard" id="${id}"><span class="face">${art(pic)}</span><span class="botx"><b>${title}</b><small>${text}</small></span></button>`;
 $('wrates').insertAdjacentHTML('afterend',opener('opencrypto','robot','ربات خبر ارز دیجیتال','خبرهای اثرگذار بر بازار، قیمت و حال‌وهوای بازار'));
 const page=(id,title,body)=>document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="page" id="p-${id}" hidden><h1>${title}</h1>${body}</div>`);
-page('crypto','ربات خبر ارز دیجیتال',`<div class="bhero"><span class="borb"><img src="art/robot.png" alt="" width="72" height="72"></span><div><span class="live">تحلیلگر بازار</span><small class="mut" id="when"></small></div><button type="button" id="look"></button></div><div class="between bar"><div class="seg" data-raw>${[['fa','فارسی'],['en','English'],['ps','پښتو']].map(([k,t])=>`<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k===LANG}">${t}</button>`).join('')}</div><button type="button" id="refresh">تازه‌سازی تحلیل</button></div><a id="binance" href="https://www.binance.com/en/trade/BTC_USDT" target="_blank" rel="noopener"><span>رفتن به بایننس</span> <bdi data-raw>BTC</bdi></a><div class="card stale" id="stale" hidden></div><div id="verdict"></div><div id="botmarket"></div><div id="coins"></div><div class="card" id="mood" hidden></div><div id="news"></div><div class="card" id="botguide"></div><div class="card mut">تحلیل از روی قیمت گذشته و کلمه‌های خبر ساخته می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.</div>`);
+page('crypto','ربات خبر ارز دیجیتال',`<div class="bhero"><span class="borb"><img src="art/robot.png" alt="" width="72" height="72"></span><div><span class="live">تحلیلگر بازار</span><small class="mut" id="when"></small></div><button type="button" id="look"></button></div><div class="between bar"><div class="seg" data-raw>${[['fa','فارسی'],['en','English'],['ps','پښتو']].map(([k,t])=>`<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k===LANG}">${t}</button>`).join('')}</div><button type="button" id="refresh">تازه‌سازی تحلیل</button></div><a id="binance" href="https://www.binance.com/en/trade/BTC_USDT" target="_blank" rel="noopener"><span>باز کردن اپ بایننس</span> <bdi data-raw>BTC</bdi></a><div class="card stale" id="stale" hidden></div><div id="verdict"></div><div id="botmarket"></div><div id="coins"></div><div class="card" id="mood" hidden></div><div id="news"></div><div class="card" id="botguide"></div><div class="card mut">تحلیل از روی قیمت گذشته و کلمه‌های خبر ساخته می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.</div>`);
 const sources=(id,list)=>$('p-'+id).insertAdjacentHTML('beforeend',`<div class="card src"><span>منبع داده</span>${list.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener" data-raw>${t}</a>`).join('')}</div>`);
 sources('crypto',[['CoinDesk','https://www.coindesk.com/'],['Cointelegraph','https://cointelegraph.com/'],['Binance','https://www.binance.com/'],['Alternative.me','https://alternative.me/crypto/fear-and-greed-index/']]);
 const msg=t=>`<div class="card mut">${t}</div>`;
@@ -82,6 +82,9 @@ async function depth(){const c=coins[pick];if(!c)return;const sym=c.sym;
   el.innerHTML=`<div class="sub"><span>سفارش‌های همین لحظه</span></div><div class="press"><u style="width:${v}%"></u></div><div class="between mut"><span><span>خریداران</span> <b class="pos">${n(v)}${LANG==='en'?'%':'٪'}</b></span><span><span>فروشندگان</span> <b class="neg">${n(100-v)}${LANG==='en'?'%':'٪'}</b></span></div>`}catch{}}
 const guide=[['RSI چیست؟','سرعت بالا یا پایین رفتن قیمت را از ۰ تا ۱۰۰ نشان می‌دهد. بالای ۷۰ یعنی تند بالا رفته و زیر ۳۰ یعنی تند پایین آمده.'],['MACD چیست؟','دو میانگین قیمت را مقایسه می‌کند تا ببیند فشار خرید بیشتر است یا فشار فروش.'],['شمع‌ها چه می‌گویند؟','هر شمع یک روز است. سبز یعنی قیمت آخر روز بالاتر از اول روز بوده و سرخ یعنی پایین‌تر.'],['باند بولینگر چیست؟','محدودهٔ عادی حرکت قیمت است. بیرون رفتن از آن یعنی حرکت غیرعادی بوده است.'],['چند قانون ایمنی','با پول قرضی یا پول خرج خانه وارد بازار نشوید. رمز و کد تأیید خود را به هیچ‌کس ندهید. هر کس سود تضمینی وعده بدهد، احتمالاً کلاهبردار است.']];
 const dayOf=c=>{const v=parseFloat(day[c.sym]?.priceChangePercent);return Number.isFinite(v)?v:c.day};
+// در اندروید اپ بایننس باز می‌شود؛ اگر نصب نباشد، سایت آن
+const android=/Android/i.test(navigator.userAgent);
+const binanceLink=sym=>{const path=`www.binance.com/en/trade/${sym}_USDT`;return android?`intent://${path}#Intent;scheme=https;package=com.binance.dev;S.browser_fallback_url=${encodeURIComponent('https://'+path)};end`:'https://'+path};
 const money=v=>'$'+n(v,v<10?4:v<1000?2:0);
 const pct=v=>`<span dir="ltr" class="${v<0?'neg':'pos'}">${v<0?'▼':'▲'} ${n(Math.abs(v),1)}%</span>`;
 const GREEN='#2ee6a6',RED='#ff5d7a',GOLD='#ffc44d',BLUE='#5aa9ff';
@@ -127,7 +130,7 @@ function drawVerdict(){if(!list&&!coins.length){$('verdict').innerHTML='';return
 function drawCoins(){if(!coins.length){$('coins').innerHTML=msg('قیمت‌ها گرفته نشد.');return}
  const scrolled=$('coins').querySelector('.tiles')?.scrollLeft||0;
  pick=Math.min(pick,coins.length-1);const c=coins[pick];
- $('binance').href=`https://www.binance.com/en/trade/${c.sym}_USDT`;$('binance').querySelector('bdi').textContent=c.sym;
+ $('binance').href=binanceLink(c.sym);$('binance').querySelector('bdi').textContent=c.sym;
  const g=chart(c,days,kind,band),
   stat=(label,value)=>`<div class="stat"><span>${label}</span>${value}</div>`;
  $('coins').innerHTML=`<div class="tiles">${coins.map((k,i)=>`<button type="button" class="tile" data-coin="${i}" aria-pressed="${i===pick}"><b data-raw>${esc(k.sym)}</b><span data-chg="${esc(k.sym)}">${pct(dayOf(k))}</span><small dir="ltr" data-live="${esc(k.sym)}">${money(k.shown??k.price)}</small>${spark(k.rows.slice(-30).map(r=>r.c),k.week<0?RED:GREEN)}</button>`).join('')}</div>`+
@@ -166,6 +169,7 @@ function stampTime(){if(store.at)$('when').innerHTML=`<span>آخرین تحلی�
 function warn(failed){const old=store.at&&Date.now()-store.at>18e5,el=$('stale');el.hidden=!(failed||old);
  if(!el.hidden)el.innerHTML=`<b>⚠️ داده‌ها تازه نیستند.</b><div>${failed?'بعضی منابع جواب ندادند. اینترنت را بررسی کنید.':'در حال گرفتن دادهٔ تازه…'}</div>`+(store.at?`<div><span>آخرین دریافت کامل</span> <bdi>${new Date(store.at).toLocaleString(DLOC()+'-u-ca-persian',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</bdi></div>`:'')}
 setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='crypto'&&!typing())crypto_()},60000);
+$('binance').href=binanceLink('BTC');if(android)$('binance').removeAttribute('target');
 $('botguide').innerHTML='<div class="sub"><span>این‌ها یعنی چه؟</span></div>'+guide.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 // نمایش فوری از حافظه
 try{if(store.candles){useCandles(store.candles);useTicks(store.ticks||[]);world=store.world||null;if(store.news)useNews(store.news);if(store.fear)useFear(store.fear);

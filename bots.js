@@ -9,6 +9,9 @@ $('wrates').insertAdjacentHTML('afterend',opener('openfoot','ball','ربات ت�
 const page=(id,title,body)=>document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="page" id="p-${id}" hidden><h1>${title}</h1>${body}</div>`);
 page('foot','ربات تحلیل فوتبال','<div class="chips" id="leagues"></div><div id="games"></div><div class="card mut">پیش‌بینی آماری از روی گل‌های این فصل است. مصدومیت و ترکیب تیم را نمی‌داند و تضمین نیست. برای شرط‌بندی به آن تکیه نکنید.</div>');
 page('crypto','ربات خبر ارز دیجیتال','<div class="card" id="mood"></div><div class="coins" id="coins"></div><div id="news"></div><div class="card mut">تأثیر خبر از روی کلمه‌های کلیدی حدس زده می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.</div>');
+const sources=(id,list)=>$('p-'+id).insertAdjacentHTML('beforeend',`<div class="card src"><span>منبع داده</span>${list.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener" data-raw>${t}</a>`).join('')}</div>`);
+sources('foot',[['ESPN','https://www.espn.com/soccer/']]);
+sources('crypto',[['CoinDesk','https://www.coindesk.com/'],['Cointelegraph','https://cointelegraph.com/'],['Binance','https://www.binance.com/'],['Alternative.me','https://alternative.me/crypto/fear-and-greed-index/']]);
 const msg=t=>`<div class="card mut">${t}</div>`;
 
 // فوتبال: مدل پواسون از گل زده و خورده
@@ -46,8 +49,9 @@ let got=0,busy=false;
 function rate(a){const s=(a.title+' '+(a.description||'')).toLowerCase(),t=a.title.toLowerCase();
  const weight=Object.entries(BOTS.impact).reduce((x,[re,w])=>x+(new RegExp(re).test(s)?w:0),0),count=re=>(t.match(new RegExp(re,'g'))||[]).length,dir=count(BOTS.up)-count(BOTS.down);
  return{...a,weight,dir:Math.sign(dir)}}
-async function headlines(){try{const d=await get(BOTS.news);if(d.articles?.length)return d.articles.map(a=>({title:a.title,link:a.link,description:a.description,source:a.source,date:a.pubDate}))}catch{}
- const d=await get(BOTS.backup);return d.items.map(a=>({title:a.title,link:a.link,description:String(a.description||'').replace(/<[^>]*>/g,' '),source:'Cointelegraph',date:a.pubDate}))}
+async function headlines(){const all=await Promise.allSettled(BOTS.news.map(async([source,url])=>{const d=await get(BOTS.rss+encodeURIComponent(url));
+  return d.items.map(a=>({title:a.title,link:a.link,description:String(a.description||'').replace(/<[^>]*>/g,' '),source,date:a.pubDate}))}));
+ const ok=all.filter(r=>r.status==='fulfilled');if(!ok.length)throw 0;return ok.flatMap(r=>r.value)}
 async function crypto_(){if(busy||Date.now()-got<3e5)return;busy=true;$('news').innerHTML=msg('در حال تحلیل…');$('mood').hidden=true;
  const [news,prices,fng]=await Promise.allSettled([headlines(),get('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(BOTS.coins))),get('https://api.alternative.me/fng/')]);
  $('coins').innerHTML=prices.status==='fulfilled'?prices.value.map(c=>`<div class="card coinbox"><b data-raw>${esc(c.symbol.replace('USDT',''))}</b><span dir="ltr">$${n(c.lastPrice,2)}</span><small dir="ltr" class="${c.priceChangePercent<0?'neg':'pos'}">${c.priceChangePercent<0?'▼':'▲'} ${n(Math.abs(c.priceChangePercent),2)}%</small></div>`).join(''):'';

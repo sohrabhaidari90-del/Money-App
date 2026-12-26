@@ -96,3 +96,4 @@ body[data-page=foot] #curs,body[data-page=crypto] #curs{display:none}
 .news{display:block;color:inherit;text-decoration:none}.news b{display:block;font-size:13px;text-align:left}
 .tags{display:flex;gap:6px;margin-bottom:6px}.tags em{font-style:normal;font-size:10px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--line)}
 .pair{display:inline-flex;gap:4px}
+.src{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px}.src a{color:var(--acc);font-weight:700}

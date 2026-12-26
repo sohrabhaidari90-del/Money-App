@@ -73,7 +73,7 @@ html[dir=ltr] #legend i{margin:0 6px 0 0}
 @keyframes gleam{35%,100%{left:130%}}
 .rhead .note{width:64px;height:34px}
 /* ربات تحلیل */
-#bot{display:flex;align-items:center;gap:12px}
+
 .face{flex:none;width:64px;height:64px;color:var(--acc);animation:hover 3s ease-in-out infinite}.face svg{width:100%;height:100%}
 @keyframes hover{50%{transform:translateY(-5px)}}
 .face .eyes{transform-origin:32px 31px;animation:blink 4s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
@@ -82,3 +82,17 @@ html[dir=ltr] #legend i{margin:0 6px 0 0}
 .botx i{display:inline-block;margin-top:4px;padding:0 10px;border-radius:99px;background:var(--line);font-style:normal;font-size:11px;font-weight:700}
 .face{width:84px;height:84px}.face img{width:100%;height:100%;filter:drop-shadow(0 8px 8px #1a1f3c44)}
 #p-set #credits{margin-top:10px;text-align:start}#credits summary{cursor:pointer}
+/* ربات‌ها */
+.botcard{display:flex;align-items:center;gap:12px;width:100%;text-align:start}
+.botcard .face{width:68px;height:68px}
+body[data-page=foot] #curs,body[data-page=crypto] #curs{display:none}
+#leagues button[aria-pressed=true]{background:var(--acc);color:#fff}
+:root[data-theme=dark] #leagues button[aria-pressed=true]{color:#14161f}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0}
+.team img{width:40px;height:40px;object-fit:contain}.team b{display:block;font-size:12px}
+.odds{display:flex;height:10px;border-radius:9px;overflow:hidden;margin:6px 0}.odds i:nth-child(1){background:var(--in)}.odds i:nth-child(2){background:var(--mute)}.odds i:nth-child(3){background:var(--out)}
+.coins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.coinbox{margin:0;display:flex;flex-direction:column;align-items:center}
+.pos{color:var(--in)}.neg{color:var(--out)}
+.news{display:block;color:inherit;text-decoration:none}.news b{display:block;font-size:13px;text-align:left}
+.tags{display:flex;gap:6px;margin-bottom:6px}.tags em{font-style:normal;font-size:10px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--line)}
+.pair{display:inline-flex;gap:4px}

@@ -107,7 +107,7 @@ $('rform').onsubmit=e=>{e.preventDefault();const next={at:iso(new Date())};
  rates=next;if(save('money-rates',rates)){rateFields();render();$('status').textContent='✅ نرخ‌ها ذخیره شد'}};
 const prevExtra=extra;extra=()=>{prevExtra();total_()};
 // صفحهٔ کیف‌ها؛ هر ارز صفحهٔ خودش را دارد
-add('main','afterbegin','<div class="page" id="p-wallets" hidden><div class="whead"><h1>کیف‌های من</h1></div><div id="wlist"></div><div id="dots"></div><div class="card sum" id="wsum" hidden></div><div class="card" id="wrates"></div><div class="card" id="bot"><span class="face" aria-hidden="true"><img src="art/robot.png" alt="" width="84" height="84"></span><span class="botx"><b>ربات تحلیل بازار</b><small>تحلیل هوشمند بازار مالی در به‌روزرسانی‌های بعدی اضافه می‌شود.</small><i>به‌زودی</i></span></div></div>');
+add('main','afterbegin','<div class="page" id="p-wallets" hidden><div class="whead"><h1>کیف‌های من</h1></div><div id="wlist"></div><div id="dots"></div><div class="card sum" id="wsum" hidden></div><div class="card" id="wrates"></div></div>');
 const money=(n,c)=>(CUR[c].d?Math.round(n*100)/100:Math.round(n)).toLocaleString(LOC,{maximumFractionDigits:2});
 // عکس جاهای تاریخی هر سرزمین از ویکی‌پدیا؛ هیچ عکسی بین دو کیف تکرار نمی‌شود
 const PLACES={

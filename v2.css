@@ -244,3 +244,13 @@ body.boxed #p-crypto .card:not(.full) *{animation-play-state:paused}
 #p-crypto .rank{display:grid;grid-template-columns:52px 1fr 1fr 40px 38px;align-items:center;gap:4px;width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--inset);color:var(--ink);font:inherit;font-size:12px;text-align:center}
 .rank b{text-align:left}.rank small{display:block;font-size:9px;color:var(--mute)}.rank em{font-style:normal;font-weight:800;font-size:15px}
 .verdict .news{text-align:start;margin-top:8px}.note2{margin-top:12px;font-size:11px}
+/* تازه‌سازی و خوانایی */
+body[data-page=crypto]{overscroll-behavior-y:contain}
+#sync{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}#sync:empty{display:none}
+#sync>span{display:flex;gap:4px;align-items:center;font-size:11px;padding:3px 10px;border-radius:999px;background:var(--inset);color:var(--mute)}#sync i{font-style:normal;font-weight:800}
+#sync .ok i{color:var(--in)}#sync .bad i{color:var(--out)}#sync .wait i{display:inline-block;animation:turn 1s linear infinite}
+#p-crypto .fx button[data-refresh] b{display:inline-block}#p-crypto.loading .fx button[data-refresh] b{animation:turn .9s linear infinite}
+#p-crypto .card.full.still,#p-crypto .still .badge,#p-crypto .still .key strong,#p-crypto .still .say p,#p-crypto .still .needle,#p-crypto .still .draw,#p-crypto .still .ring{animation:none!important}
+#p-crypto .full{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.8}
+#p-crypto .stat span{font-size:11px}#p-crypto .stat b{font-size:14px}.factor small,#botmenu small,.full .mut{font-size:12px}.rank small{font-size:10px}
+.full .chart text{font-size:10px}

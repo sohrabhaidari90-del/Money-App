@@ -505,6 +505,13 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 این امتیاز فقط خلاصهٔ داده‌ها است؛ پیش‌بینی یا توصیهٔ خرید و فروش نیست.|This score only summarises the data; it is not a forecast or advice to buy or sell.|دا نمره یوازې د معلوماتو لنډیز دی؛ وړاندوینه یا د پېرلو او پلورلو مشوره نه ده.
 بیشتر نشانه‌ها رو به بالا هستند. باز هم با احتیاط.|Most signals point up. Still, be careful.|ډېری نښې پورته ښيي. بیا هم احتیاط وکړئ.
 بیشتر نشانه‌ها رو به پایین هستند. عجله نکنید.|Most signals point down. Don't rush.|ډېری نښې ښکته ښيي. بیړه مه کوئ.
+قیمت‌ها|Prices|بیې
+خبرها|News|خبرونه
+کل بازار|Whole market|ټول بازار
+بیشترین ریزش ۹۰ روز|Biggest fall in 90 days|په ۹۰ ورځو کې تر ټولو ډېره ټیټېدنه
+فاصله از میانگین ۲۵ روز|Distance from 25 day average|له ۲۵ ورځو اوسط څخه واټن
+حجم دیروز نسبت به معمول|Yesterday's volume vs usual|د پرون حجم د معمول په پرتله
+همراهی با بیت‌کوین|Moves with Bitcoin|له بېټکوین سره ملګرتیا
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

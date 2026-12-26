@@ -39,7 +39,7 @@ function details(k){const d=window.botData(),{coins,list,fear,world,pick,n,pct,b
  return out.length?`<div class="stats">${out.join('')}</div>`:''}
 // صفحه‌هایی که الان داده دارند، به ترتیب
 const pages=()=>Object.keys(SEC).filter(k=>{const c=SEC[k]();return c&&!c.hidden&&c.childElementCount});
-function strip(card){card.classList.remove('full');if(card.id==='news')card.classList.remove('card');delete card.dataset.kind;delete card.dataset.sub;card.querySelectorAll(':scope>.fx,:scope>.banner,:scope>.more,:scope>.dots').forEach(e=>e.remove())}
+function strip(card){card.classList.remove('full','still');if(card.id==='news')card.classList.remove('card');delete card.dataset.kind;delete card.dataset.sub;card.querySelectorAll(':scope>.fx,:scope>.banner,:scope>.more,:scope>.dots').forEach(e=>e.remove())}
 function show(k){open=k;read=0;apply();const c=find();if(c)c.scrollTop=0}
 function step(way){const list=pages(),i=list.indexOf(open);if(i<0||list.length<2)return;const old=find();if(old)strip(old);show(list[(i+way+list.length)%list.length])}
 // عدد اصلی و حرف ربات برای هر صفحه
@@ -59,7 +59,7 @@ function story(k){const {coins,list,fear,world,pick,n,pct,big,money}=window.botD
 function apply(){const card=find();if(!card||card.querySelector(':scope>.fx'))return;
  const k=open,[color,pic,title,sub]=THEMES[k];card.classList.add('card','full');card.dataset.kind=THEME_FX[k]||k;if(SUB.includes(k))card.dataset.sub=k;card.style.setProperty('--tone',color);
  const [value,note,words]=story(k);
- card.insertAdjacentHTML('afterbegin',`<div class="fx"><button type="button" data-step="-1" aria-label="قبلی">${LANG==='en'?'‹':'›'}</button><button type="button" data-close>✕ بستن</button><button type="button" data-step="1" aria-label="بعدی">${LANG==='en'?'›':'‹'}</button></div><div class="banner"><div class="sky">${particles()}</div><span class="badge">${svg(pic)}</span><b>${title}</b><small>${sub}</small>${value?`<div class="key"><strong dir="auto">${value}</strong><small>${note}</small></div>`:''}</div><div class="dots">${pages().map(p=>`<i${p===k?' class="on"':''}></i>`).join('')}</div><div class="dots say"><img src="art/robot.png" alt="" width="40" height="40"><p>${words}</p></div>`);
+ card.insertAdjacentHTML('afterbegin',`<div class="fx"><button type="button" data-step="-1" aria-label="قبلی">${LANG==='en'?'‹':'›'}</button><button type="button" data-close>✕ بستن</button><button type="button" data-refresh aria-label="تازه‌سازی تحلیل"><b>⟳</b></button><button type="button" data-step="1" aria-label="بعدی">${LANG==='en'?'›':'‹'}</button></div><div class="banner"><div class="sky">${particles()}</div><span class="badge">${svg(pic)}</span><b>${title}</b><small>${sub}</small>${value?`<div class="key"><strong dir="auto">${value}</strong><small>${note}</small></div>`:''}</div><div class="dots">${pages().map(p=>`<i${p===k?' class="on"':''}></i>`).join('')}</div><div class="dots say"><img src="art/robot.png" alt="" width="40" height="40"><p>${words}</p></div>`);
  const extra=details(k);if(extra)card.insertAdjacentHTML('beforeend',`<div class="more"><div class="sub"><span>در یک نگاه</span></div>${extra}</div>`);return true}
 // کاشی‌ها
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon[p]}</svg>`;
@@ -72,6 +72,7 @@ function shut(){if(!open)return;open=null;document.body.classList.remove('boxed'
 page.addEventListener('click',e=>{
  const turn=e.target.closest('[data-step]');if(turn)return step(+turn.dataset.step);
  if(e.target.closest('[data-close]'))return history.back();
+ if(e.target.closest('[data-refresh]'))return document.getElementById('refresh').click();
  if(e.target.closest('.fx'))return;
  const goto=e.target.closest('[data-goto]');if(goto&&open){const old=find();if(old)strip(old);return show(goto.dataset.goto)}
  const tile=e.target.closest('[data-open]');if(!tile||open||!SEC[tile.dataset.open]())return;
@@ -84,6 +85,6 @@ page.addEventListener('touchend',e=>{if(!from||!open)return;const dx=e.changedTo
 addEventListener('popstate',()=>{if(open){shut();scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}});
 // اگر کادر با دادهٔ تازه دوباره ساخته شد، تمام‌صفحه بماند
 page.addEventListener('scroll',e=>{if(e.target.classList?.contains('full'))read=e.target.scrollTop},true);
-new MutationObserver(()=>{if(apply()&&read)find().scrollTop=read;if(window.botData)fresh()}).observe(page,{childList:true,subtree:true});
+new MutationObserver(()=>{if(apply()){const c=find();c.classList.add('still');c.scrollTop=read}if(window.botData)fresh()}).observe(page,{childList:true,subtree:true});
 if(window.botData)fresh();
 })();

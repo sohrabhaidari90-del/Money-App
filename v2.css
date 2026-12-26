@@ -120,7 +120,7 @@ body[data-page=crypto] #curs{display:none}
 #cross{stroke:var(--ink);stroke-dasharray:4 3;opacity:.7}
 .draw{stroke-dasharray:1;animation:draw .5s ease-out both}@keyframes draw{from{stroke-dashoffset:1}}
 .legend span{display:inline-block;font-size:10px;margin-inline-end:12px;color:var(--mute)}.legend span::before{content:"";display:inline-block;width:12px;height:3px;background:var(--c);margin-inline-end:4px;vertical-align:middle}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.stat{background:var(--inset);border-radius:12px;padding:6px 10px}.stat span{display:block;font-size:10px;color:var(--mute)}
+#p-crypto .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}#p-crypto .stat{background:var(--inset);border-radius:12px;padding:6px 10px}#p-crypto .stat span{display:block;font-size:10px;color:var(--mute)}
 #news .seg{margin-bottom:8px}#p-crypto .news{border-inline-start:4px solid var(--line)!important}#p-crypto .news.up{border-inline-start-color:var(--in)!important}#p-crypto .news.down{border-inline-start-color:var(--out)!important}
 @media(prefers-reduced-motion:reduce){#p-crypto *{animation:none!important}}
 body[data-page=crypto]{--base:#0a0f1f;padding:0;max-width:none;margin:0;background:var(--base)!important;min-height:100vh}
@@ -206,3 +206,20 @@ body.boxed #p-crypto .card:not(.full) *{animation-play-state:paused}
 .dots.say{justify-content:flex-start;align-items:center;gap:10px}.say img{animation:hover 3s ease-in-out infinite}
 .say p{margin:0;font-size:13px;padding:9px 14px;border-radius:18px;background:color-mix(in srgb,var(--tone) 20%,var(--inset));border:1px solid color-mix(in srgb,var(--tone) 40%,transparent);animation:speak .7s .2s both}
 @keyframes speak{from{opacity:0;transform:translateY(8px) scale(.96)}}
+/* سربرگ صفحهٔ کیف */
+#p-home .top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;margin-bottom:8px}
+#p-home .top>div:first-child,#p-home .top>div:last-child{display:contents}
+#p-home #hello{grid-area:1/1;justify-self:start}#p-home #nowdate{grid-area:1/2;justify-self:end}
+#p-home #wtitle{grid-area:2/1;margin:0}#p-home #themeq{grid-area:2/2;justify-self:end}
+/* تاریخچه: دکمه‌های فیلتر و جمع */
+#p-hist .card>h2,#p-hist #filter{display:none}
+.fchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.fchips button{border:1px solid var(--line);border-radius:999px;padding:7px 2px;font:inherit;font-size:12px;font-weight:600;background:transparent;color:var(--ink)}
+.fchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.fsum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center;font-size:11px;color:var(--mute)}
+.fsum div{background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:14px;padding:6px 2px}.fsum b{display:block;font-size:13px;color:var(--c);overflow-wrap:anywhere}
+/* تاریخ شمسی در صفحهٔ ثبت */
+.days{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;color:var(--mute)}
+.days button{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font:inherit;color:var(--ink);background:transparent}
+.days button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.days span{margin-inline-start:auto}

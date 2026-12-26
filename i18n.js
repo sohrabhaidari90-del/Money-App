@@ -464,6 +464,7 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 طمع در بازار زیاد است. مراقب باشید.|Greed is high in the market. Be careful.|په بازار کې حرص ډېر دی. پام وکړئ.
 بازار فعلاً آرام است.|The market is calm for now.|بازار اوس آرام دی.
 اول بفهمید، بعد تصمیم بگیرید.|Understand first, then decide.|لومړی پوه شئ، بیا پرېکړه وکړئ.
+امروز|Today|نن
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

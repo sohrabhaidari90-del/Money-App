@@ -7,7 +7,7 @@ const art=name=>`<img src="art/${name}.png" alt="" width="68" height="68">`;
 const opener=(id,pic,title,text)=>`<button type="button" class="card botcard" id="${id}"><span class="face">${art(pic)}</span><span class="botx"><b>${title}</b><small>${text}</small></span></button>`;
 $('wrates').insertAdjacentHTML('afterend',opener('opencrypto','robot','ربات خبر ارز دیجیتال','خبرهای اثرگذار بر بازار، قیمت و حال‌وهوای بازار'));
 const page=(id,title,body)=>document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="page" id="p-${id}" hidden><h1>${title}</h1>${body}</div>`);
-page('crypto','ربات خبر ارز دیجیتال','<button type="button" class="card" id="refresh">تازه‌سازی تحلیل</button><div id="verdict"></div><div class="card" id="mood"></div><div id="coins"></div><div id="news"></div><div class="card mut">تحلیل از روی قیمت گذشته و کلمه‌های خبر ساخته می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.</div>');
+page('crypto','ربات خبر ارز دیجیتال',`<div class="bhero"><span class="borb"><img src="art/robot.png" alt="" width="72" height="72"></span><div><span class="live">تحلیلگر بازار</span><small class="mut" id="when"></small></div></div><div class="between bar"><div class="seg" data-raw>${[['fa','فارسی'],['en','English'],['ps','پښتو']].map(([k,t])=>`<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k===LANG}">${t}</button>`).join('')}</div><button type="button" id="refresh">تازه‌سازی تحلیل</button></div><div id="verdict"></div><div id="coins"></div><div class="card" id="mood" hidden></div><div id="news"></div><div class="card mut">تحلیل از روی قیمت گذشته و کلمه‌های خبر ساخته می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.</div>`);
 const sources=(id,list)=>$('p-'+id).insertAdjacentHTML('beforeend',`<div class="card src"><span>منبع داده</span>${list.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener" data-raw>${t}</a>`).join('')}</div>`);
 sources('crypto',[['CoinDesk','https://www.coindesk.com/'],['Cointelegraph','https://cointelegraph.com/'],['Binance','https://www.binance.com/'],['Alternative.me','https://alternative.me/crypto/fear-and-greed-index/']]);
 const msg=t=>`<div class="card mut">${t}</div>`;
@@ -30,48 +30,101 @@ async function headlines(){const all=await Promise.allSettled(BOTS.news.map(asyn
 
 // تحلیل قیمت از روی شمع‌های روزانه
 const mean=x=>x.reduce((s,v)=>s+v,0)/x.length;
-function study(k){const close=k.map(c=>+c[4]);if(close.length<30)return null;
- const price=close.at(-1),short=mean(close.slice(-7)),long=mean(close.slice(-25));
- let up=0,down=0;for(let i=1;i<close.length;i++){const d=close[i]-close[i-1],g=Math.max(d,0),l=Math.max(-d,0);
-  if(i<=14){up+=g/14;down+=l/14}else{up=(up*13+g)/14;down=(down*13+l)/14}}
- const month=k.slice(-30);
- return{price,day:(price/close.at(-2)-1)*100,week:(price/close.at(-8)-1)*100,
-  trend:price>short&&short>long?1:price<short&&short<long?-1:0,
-  rsi:up+down?100*up/(up+down):50,
-  low:Math.min(...month.map(c=>+c[3])),high:Math.max(...month.map(c=>+c[2])),
-  swing:mean(k.slice(-14).map(c=>(c[2]-c[3])/c[4]*100))}}
+const sma=(x,p)=>x.map((_,i)=>i<p-1?null:mean(x.slice(i-p+1,i+1)));
+const ema=(x,p)=>{const k=2/(p+1);let e=x[0];return x.map(v=>e=v*k+e*(1-k))};
+function rsiLine(close){let up=0,down=0;return close.map((v,i)=>{if(!i)return null;const d=v-close[i-1],g=Math.max(d,0),l=Math.max(-d,0);
+  if(i<=14){up+=g/14;down+=l/14}else{up=(up*13+g)/14;down=(down*13+l)/14}
+  return i<14?null:up+down?100*up/(up+down):50})}
+function study(k){if(k.length<30)return null;
+ const rows=k.map(c=>({t:+c[0],o:+c[1],h:+c[2],l:+c[3],c:+c[4],v:+c[5]})),close=rows.map(r=>r.c),
+  short=sma(close,7),long=sma(close,25),rsi=rsiLine(close),fast=ema(close,12),slow=ema(close,26),
+  macd=close.map((_,i)=>fast[i]-slow[i]),signal=ema(macd,9),price=close.at(-1),month=rows.slice(-30);
+ return{rows,short,long,rsiAll:rsi,hist:macd.map((v,i)=>v-signal[i]),price,day:(price/close.at(-2)-1)*100,week:(price/close.at(-8)-1)*100,
+  trend:price>short.at(-1)&&short.at(-1)>long.at(-1)?1:price<short.at(-1)&&short.at(-1)<long.at(-1)?-1:0,
+  rsi:rsi.at(-1),low:Math.min(...month.map(r=>r.l)),high:Math.max(...month.map(r=>r.h)),
+  swing:mean(rows.slice(-14).map(r=>(r.h-r.l)/r.c*100))}}
+
+// نمودارها
+const money=v=>'$'+n(v,v<10?4:v<1000?2:0);
 const pct=v=>`<span dir="ltr" class="${v<0?'neg':'pos'}">${v<0?'▼':'▲'} ${n(Math.abs(v),1)}%</span>`;
-const usd=v=>`<b dir="ltr">$${n(v,v<10?4:v<1000?2:0)}</b>`;
-const row=(label,value)=>`<div class="between"><span class="mut">${label}</span>${value}</div>`;
-function coinCard(sym,c){return `<section class="card coinbox"><div class="between"><b class="sym" data-raw>${esc(sym)}</b>${usd(c.price)}</div>`+
- row('۲۴ ساعت',pct(c.day))+row('۷ روز',pct(c.week))+
- row('روند',`<b class="${c.trend>0?'pos':c.trend<0?'neg':''}">${c.trend>0?'صعودی':c.trend<0?'نزولی':'بدون روند روشن'}</b>`)+
- row('قدرت حرکت (RSI)',`<b>${n(c.rsi)}</b>`)+
- `<div class="explain">${c.rsi>70?'خیلی سریع بالا رفته است؛ احتمال برگشت یا توقف هست.':c.rsi<30?'خیلی سریع پایین آمده است؛ احتمال برگشت یا توقف هست.':'سرعت حرکت قیمت عادی است.'}</div>`+
- row('کف ۳۰ روز',usd(c.low))+row('سقف ۳۰ روز',usd(c.high))+
- row('نوسان روزانه',`<b>${c.swing>6?'زیاد':c.swing>3?'متوسط':'کم'}</b>`)+'</section>'}
-function summary(list,coins){if(!list&&!coins.length)return'';
+const GREEN='#2ee6a6',RED='#ff5d7a',GOLD='#ffc44d',BLUE='#5aa9ff';
+const scale=(min,max,top,bottom)=>v=>bottom-(v-min)/(max-min||1)*(bottom-top);
+const path=(values,x,y)=>{let pen=false;return values.map((v,i)=>{if(v==null){pen=false;return''}const c=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true;return c}).join('')};
+function spark(values,color){const x=i=>i*100/(values.length-1),y=scale(Math.min(...values),Math.max(...values),2,26);
+ return `<svg viewBox="0 0 100 28" preserveAspectRatio="none" class="spark" aria-hidden="true"><path d="${path(values,x,y)}" fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`}
+function gauge(value,color){const a=Math.PI*(1-value/100),x=100+64*Math.cos(a),y=100-64*Math.sin(a),
+  arc=(from,to,c)=>{const p=v=>`${100+80*Math.cos(Math.PI*(1-v/100))} ${100-80*Math.sin(Math.PI*(1-v/100))}`;return `<path d="M${p(from)}A80 80 0 0 1 ${p(to)}" fill="none" stroke="${c}" stroke-width="14"/>`};
+ return `<svg viewBox="0 0 200 112" class="gauge" aria-hidden="true">${arc(0,32,RED)}${arc(34,66,GOLD)}${arc(68,100,GREEN)}<line class="needle" x1="100" y1="100" x2="${x}" y2="${y}" stroke="${color}" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="${color}"/></svg>`}
+const W=340;
+function chart(c,days,kind){const from=c.rows.length-Math.min(days,c.rows.length),rows=c.rows.slice(from),cut=a=>a.slice(from),step=(W-8)/rows.length,x=i=>4+step*(i+.5),
+  min=Math.min(...rows.map(r=>r.l)),max=Math.max(...rows.map(r=>r.h)),y=scale(min,max,8,168),vol=Math.max(...rows.map(r=>r.v))||1,w=Math.max(1,step*.65);
+ let svg=`<svg viewBox="0 0 ${W} 214" class="chart" id="price" direction="ltr">`+
+  [0,.25,.5,.75,1].map(f=>{const v=min+(max-min)*f;return `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${W-2}" y="${y(v)-2}" text-anchor="end">${money(v)}</text>`}).join('')+
+  rows.map((r,i)=>`<rect x="${x(i)-w/2}" y="${212-r.v/vol*36}" width="${w}" height="${r.v/vol*36}" fill="${r.c>=r.o?GREEN:RED}" opacity=".35"/>`).join('');
+ if(kind==='line'){const d=path(rows.map(r=>r.c),x,y);svg+=`<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BLUE}" stop-opacity=".45"/><stop offset="1" stop-color="${BLUE}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${x(rows.length-1)} 172L${x(0)} 172Z" fill="url(#fade)"/><path d="${d}" fill="none" stroke="${BLUE}" stroke-width="2.2" class="draw" pathLength="1"/>`}
+ else svg+=rows.map((r,i)=>{const col=r.c>=r.o?GREEN:RED;return `<line x1="${x(i)}" x2="${x(i)}" y1="${y(r.h)}" y2="${y(r.l)}" stroke="${col}"/><rect x="${x(i)-w/2}" y="${y(Math.max(r.o,r.c))}" width="${w}" height="${Math.max(1,Math.abs(y(r.o)-y(r.c)))}" fill="${col}"/>`}).join('');
+ const ma=(a,col)=>`<path d="${path(cut(a).map(v=>v==null?null:Math.min(max,Math.max(min,v))),x,y)}" fill="none" stroke="${col}" stroke-width="1.3" class="draw" pathLength="1"/>`;
+ svg+=ma(c.short,GOLD)+ma(c.long,'#c58bff')+`<line id="cross" x1="0" x2="0" y1="0" y2="214" hidden/></svg>`;
+ const rsi=cut(c.rsiAll),ry=scale(0,100,4,56),hist=cut(c.hist),hm=Math.max(...hist.map(Math.abs))||1;
+ const under=`<div class="sub"><span>RSI</span><b>${n(c.rsi)}</b></div><svg viewBox="0 0 ${W} 60" class="chart" direction="ltr"><rect x="0" width="${W}" y="${ry(70)}" height="${ry(30)-ry(70)}" fill="#ffffff0a"/>`+
+  [30,70].map(v=>`<line x1="0" x2="${W}" y1="${ry(v)}" y2="${ry(v)}" class="grid"/><text x="${W-2}" y="${ry(v)-2}" text-anchor="end">${n(v)}</text>`).join('')+
+  `<path d="${path(rsi,x,ry)}" fill="none" stroke="${BLUE}" stroke-width="1.6" class="draw" pathLength="1"/></svg>`+
+  `<div class="sub"><span>MACD</span><b class="${hist.at(-1)<0?'neg':'pos'}">${hist.at(-1)<0?'فشار فروش':'فشار خرید'}</b></div><svg viewBox="0 0 ${W} 50" class="chart" direction="ltr">`+
+  hist.map((v,i)=>`<rect x="${x(i)-w/2}" y="${v>0?25-v/hm*23:25}" width="${w}" height="${Math.abs(v)/hm*23}" fill="${v>0?GREEN:RED}"/>`).join('')+'</svg>';
+ return{svg,under,rows,x,step}}
+
+let coins=[],list=null,fear=[],pick=0,days=30,kind='candle',filter=0,updated='';
+const chips=(name,now,items)=>`<div class="seg" data-seg="${name}">${items.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===now}">${t}</button>`).join('')}</div>`;
+function drawVerdict(){if(!list&&!coins.length){$('verdict').innerHTML='';return}
  const good=(list||[]).filter(a=>a.dir>0),bad=(list||[]).filter(a=>a.dir<0),sum=x=>x.reduce((s,a)=>s+a.weight,0),
   rising=coins.filter(c=>c.trend>0).length,falling=coins.filter(c=>c.trend<0).length,
-  news=(sum(good)-sum(bad))/(sum(good)+sum(bad)||1),trend=coins.length?(rising-falling)/coins.length:0,score=news+trend;
- return `<section class="card verdict"><div class="between"><span>جمع‌بندی بازار</span><b class="${score>.5?'pos':score<-.5?'neg':''}">${score>.5?'بیشتر مثبت':score<-.5?'بیشتر منفی':'نامشخص'}</b></div>`+
-  (list?`<div class="mut">خبرها: ${n(good.length)} مثبت، ${n(bad.length)} منفی</div>`:'')+
-  (coins.length?`<div class="mut">روند قیمت: ${n(rising)} صعودی، ${n(falling)} نزولی</div>`:'')+
+  news=(sum(good)-sum(bad))/(sum(good)+sum(bad)||1),trend=coins.length?(rising-falling)/coins.length:0,score=news+trend,
+  meter=(label,v)=>`<div class="meter"><span>${label}</span><i><u style="width:${Math.max(6,(v+1)*50)}%;background:${v>.2?GREEN:v<-.2?RED:GOLD}"></u></i></div>`;
+ $('verdict').innerHTML=`<section class="card verdict"><div class="sub"><span>جمع‌بندی بازار</span></div>${gauge(Math.min(98,Math.max(2,50+score*25)),'#fff')}<strong class="${score>.5?'pos':score<-.5?'neg':''}">${score>.5?'بیشتر مثبت':score<-.5?'بیشتر منفی':'نامشخص'}</strong>`+
+  (list?meter('حال خبرها',news)+`<div class="mut">خبرها: ${n(good.length)} مثبت، ${n(bad.length)} منفی</div>`:'')+
+  (coins.length?meter('روند قیمت',trend)+`<div class="mut">روند قیمت: ${n(rising)} صعودی، ${n(falling)} نزولی</div>`:'')+
   `<div class="explain">${score>.5?'خبرها یا روند قیمت فعلاً به سمت بالا اشاره دارند. این تضمین ادامهٔ رشد نیست.':score<-.5?'خبرها یا روند قیمت فعلاً به سمت پایین اشاره دارند. عجله نکنید.':'نشانه‌ها با هم نمی‌خوانند. صبر کردن هم یک تصمیم است.'}</div></section>`}
+function drawCoins(){if(!coins.length){$('coins').innerHTML=msg('قیمت‌ها گرفته نشد.');return}
+ pick=Math.min(pick,coins.length-1);const c=coins[pick],g=chart(c,days,kind),
+  stat=(label,value)=>`<div class="stat"><span>${label}</span>${value}</div>`;
+ $('coins').innerHTML=`<div class="tiles">${coins.map((k,i)=>`<button type="button" class="tile" data-coin="${i}" aria-pressed="${i===pick}"><b data-raw>${esc(k.sym)}</b>${pct(k.day)}<small dir="ltr">${money(k.price)}</small>${spark(k.rows.slice(-30).map(r=>r.c),k.week<0?RED:GREEN)}</button>`).join('')}</div>`+
+  `<section class="card pro"><div class="between"><b class="sym" data-raw>${esc(c.sym)} / USDT</b><b class="big" dir="ltr">${money(c.price)}</b></div>`+
+  `<div class="between">${chips('days',days,[[30,'۳۰ روز'],[90,'۹۰ روز']])}${chips('kind',kind,[['candle','شمعی'],['line','خطی']])}</div>`+
+  `<div class="tip" id="tip">برای دیدن جزئیات هر روز، روی نمودار انگشت بکشید.</div>${g.svg}<div class="legend"><span style="--c:${GOLD}">میانگین ۷ روز</span><span style="--c:#c58bff">میانگین ۲۵ روز</span></div>${g.under}`+
+  `<div class="stats">${stat('۲۴ ساعت',pct(c.day))}${stat('۷ روز',pct(c.week))}${stat('روند',`<b class="${c.trend>0?'pos':c.trend<0?'neg':''}">${c.trend>0?'صعودی':c.trend<0?'نزولی':'بدون روند روشن'}</b>`)}${stat('نوسان روزانه',`<b>${c.swing>6?'زیاد':c.swing>3?'متوسط':'کم'}</b>`)}${stat('کف ۳۰ روز',`<b dir="ltr">${money(c.low)}</b>`)}${stat('سقف ۳۰ روز',`<b dir="ltr">${money(c.high)}</b>`)}</div>`+
+  `<div class="explain">${c.rsi>70?'خیلی سریع بالا رفته است؛ احتمال برگشت یا توقف هست.':c.rsi<30?'خیلی سریع پایین آمده است؛ احتمال برگشت یا توقف هست.':'سرعت حرکت قیمت عادی است.'}</div></section>`;
+ const svg=$('price'),cross=svg.querySelector('#cross');
+ const move=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(g.rows.length-1,Math.floor(((e.clientX-b.left)/b.width*W-4)/g.step))),r=g.rows[i];
+  cross.removeAttribute('hidden');cross.setAttribute('x1',g.x(i));cross.setAttribute('x2',g.x(i));
+  $('tip').innerHTML=`<bdi>${new Date(r.t).toLocaleDateString(DLOC()+'-u-ca-persian',{day:'numeric',month:'short'})}</bdi> <span>باز</span> <b>${money(r.o)}</b> <span>بسته</span> <b class="${r.c<r.o?'neg':'pos'}">${money(r.c)}</b> <span>بالا</span> <b>${money(r.h)}</b> <span>پایین</span> <b>${money(r.l)}</b>`};
+ svg.onpointerdown=svg.onpointermove=move}
+const moodName=v=>v<25?'ترس شدید':v<45?'ترس':v<56?'خنثی':v<75?'طمع':'طمع شدید';
+function drawMood(){const v=fear.at(-1);$('mood').hidden=v==null;if(v==null)return;
+ $('mood').innerHTML=`<div class="sub"><span>شاخص ترس و طمع</span></div>${gauge(v,'#fff')}<strong>${n(v)} · <span>${moodName(v)}</span></strong>`+(fear.length>1?`<div class="mut">۳۰ روز گذشته</div>${spark(fear,BLUE)}`:'')}
 const ago=h=>!Number.isFinite(h)?'':h<1?'همین حالا':h<24?`${n(Math.floor(h))} ساعت پیش`:`${n(Math.floor(h/24))} روز پیش`;
-const card=a=>`<a class="card news" href="${esc(a.link)}" target="_blank" rel="noopener"><span class="tags"><em class="${a.dir>0?'pos':a.dir<0?'neg':''}">${a.dir>0?'▲ احتمال اثر مثبت':a.dir<0?'▼ احتمال اثر منفی':'● اثر نامشخص'}</em><em>${a.weight>=7?'اهمیت بالا':'اهمیت متوسط'}</em>${a.coins.map(c=>`<em data-raw>${esc(c)}</em>`).join('')}</span><b data-raw dir="ltr">${esc(a.title)}</b><small class="mut"><bdi data-raw>${esc(a.source)}</bdi> · <bdi>${ago(a.age)}</bdi></small></a>`;
-async function crypto_(force){if(busy||!force&&Date.now()-got<3e5)return;busy=true;
- $('news').innerHTML=msg('در حال تحلیل…');$('coins').innerHTML=$('verdict').innerHTML='';$('mood').hidden=true;
- const [news,fng,...candles]=await Promise.allSettled([headlines(),get('https://api.alternative.me/fng/'),
-  ...BOTS.coins.map(s=>get('https://data-api.binance.vision/api/v3/klines?interval=1d&limit=90&symbol='+s))]);
- const coins=candles.flatMap((r,i)=>{const c=r.status==='fulfilled'&&Array.isArray(r.value)&&study(r.value);return c?[{...c,sym:BOTS.coins[i].replace('USDT','')}]:[]});
- const list=news.status==='fulfilled'?news.value.filter(a=>/^https:/.test(a.link)).map(rate).filter(a=>a.weight>=4).sort((a,b)=>b.rank-a.rank).slice(0,15):null;
- $('verdict').innerHTML=summary(list,coins);
- $('coins').innerHTML=coins.map(c=>coinCard(c.sym,c)).join('')||msg('قیمت‌ها گرفته نشد.');
- const v=fng.status==='fulfilled'?Number(fng.value.data?.[0]?.value):NaN;
- if(Number.isFinite(v)){$('mood').hidden=false;$('mood').innerHTML=`<div class="between"><b>شاخص ترس و طمع</b><b>${n(v)}</b></div><div class="track"><div class="fill" style="width:${v}%"></div></div><div class="mut">${v<25?'ترس شدید':v<45?'ترس':v<56?'خنثی':v<75?'طمع':'طمع شدید'}</div>`}
- $('news').innerHTML=list?list.map(card).join('')||msg('فعلاً خبر اثرگذاری پیدا نشد.'):msg('خبرها گرفته نشد. اینترنت را بررسی کنید و دوباره باز کنید.');
- if(list&&coins.length)got=Date.now();busy=false}
+const card=a=>`<a class="card news ${a.dir>0?'up':a.dir<0?'down':''}" href="${esc(a.link)}" target="_blank" rel="noopener"><span class="tags"><em class="${a.dir>0?'pos':a.dir<0?'neg':''}">${a.dir>0?'▲ احتمال اثر مثبت':a.dir<0?'▼ احتمال اثر منفی':'● اثر نامشخص'}</em><em>${a.weight>=7?'اهمیت بالا':'اهمیت متوسط'}</em>${a.coins.map(c=>`<em data-raw>${esc(c)}</em>`).join('')}</span><b data-raw dir="ltr">${esc(a.title)}</b><small class="mut"><bdi data-raw>${esc(a.source)}</bdi> · <bdi>${ago(a.age)}</bdi></small></a>`;
+function drawNews(){if(!list){$('news').innerHTML=msg('خبرها گرفته نشد. اینترنت را بررسی کنید و دوباره باز کنید.');return}
+ const shown=list.filter(a=>!filter||a.dir===filter);
+ $('news').innerHTML=`<div class="sub"><span>خبرهای مهم</span></div>${chips('filter',filter,[[0,'همه'],[1,'مثبت'],[-1,'منفی']])}`+(shown.map(card).join('')||msg('فعلاً خبر اثرگذاری پیدا نشد.'))}
+async function crypto_(force){if(busy||!force&&Date.now()-got<3e5)return;busy=true;$('refresh').disabled=true;$('p-crypto').classList.add('loading');
+ if(!coins.length&&!list)$('verdict').innerHTML=msg('در حال تحلیل…');
+ const [news,fng,...candles]=await Promise.allSettled([headlines(),get('https://api.alternative.me/fng/?limit=30'),
+  ...BOTS.coins.map(s=>get('https://data-api.binance.vision/api/v3/klines?interval=1d&limit=120&symbol='+s))]);
+ coins=candles.flatMap((r,i)=>{const c=r.status==='fulfilled'&&Array.isArray(r.value)&&study(r.value);return c?[{...c,sym:BOTS.coins[i].replace('USDT','')}]:[]});
+ list=news.status==='fulfilled'?news.value.filter(a=>/^https:/.test(a.link)).map(rate).filter(a=>a.weight>=4).sort((a,b)=>b.rank-a.rank).slice(0,15):null;
+ fear=fng.status==='fulfilled'?(fng.value.data||[]).map(d=>Number(d.value)).filter(Number.isFinite).reverse():[];
+ drawVerdict();drawCoins();drawMood();drawNews();
+ updated=new Date().toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});$('when').innerHTML=`<span>آخرین تحلیل</span> <bdi>${updated}</bdi>`;
+ if(list&&coins.length)got=Date.now();busy=false;$('refresh').disabled=false;$('p-crypto').classList.remove('loading')}
+$('p-crypto').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.coin){pick=+b.dataset.coin;drawCoins()}
+ else if(b.parentElement.dataset.seg){const k=b.parentElement.dataset.seg,v=b.dataset.v;
+  if(k==='days'){days=+v;drawCoins()}else if(k==='kind'){kind=v;drawCoins()}else{filter=+v;drawNews()}}
+ else if(b.dataset.lang&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
 $('refresh').onclick=()=>crypto_(true);
 $('opencrypto').onclick=()=>{go('crypto');crypto_()};
+
+// بعد از تغییر زبان به همان صفحه برگرد
+let back=null;try{back=sessionStorage.getItem('money-page');sessionStorage.removeItem('money-page')}catch{}
+if(back&&document.getElementById('p-'+back)){go(back);if(back==='crypto')crypto_()}
 })();

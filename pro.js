@@ -38,7 +38,7 @@ $('todebt').onclick=()=>go('debt');
 $('setbudget').onclick=()=>{budget=num($('budget').value);$('budget').value='';budgets[cur]=budget;save('money-budget',budgets);render()};
 
 function confetti(){for(let n=0;n<70;n++){const c=document.createElement('i');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()*.8}s`;document.body.append(c);setTimeout(()=>c.remove(),3600)}}
-const monthOf=off=>{const k=mkey(monthDate(off));return items.filter(x=>mkey(new Date(x.date+'T12:00'))===k)};
+const monthOf=off=>{const k=mkey(monthDate(off));return items.filter(x=>real(x)&&mkey(new Date(x.date+'T12:00'))===k)};
 const total=(l,t)=>l.filter(x=>x.type===t).reduce((a,x)=>a+signed(x),0);
 function pro(){
  const now=monthOf(0),spent=total(now,'out');
@@ -76,7 +76,9 @@ $('form').onsubmit=e=>{const ok=store&&num($('amount').value)&&$('date').value,w
 // حذف فوری با امکان برگرداندن
 const listClick=$('list').onclick;
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.d)return listClick(e);
- const x=items.find(y=>y.id===b.dataset.d);if(!x)return;if(editing===x.id)reset();store.del(x.id);toast('🗑️ حذف شد','برگرداندن',()=>store.put(x))};
+ const x=items.find(y=>y.id===b.dataset.d);if(!x)return;if(editing===x.id)reset();
+ // دو طرف یک انتقال با هم حذف و برگردانده می‌شوند
+ const pair=x.move?all.filter(y=>y.move===x.move):[x];(async()=>{for(const y of pair)await store.del(y.id)})();toast('🗑️ حذف شد','برگرداندن',async()=>{for(const y of pair)await store.put(y)})};
 add('.quick','afterend','<section class="card" id="remind" hidden><h2>💾 پشتیبان بگیرید</h2><div class="mut">ثبت‌ها فقط روی همین گوشی است. اگر گوشی گم شود، از بین می‌رود.</div><button class="go" id="bnow" style="margin-top:8px">دانلود پشتیبان</button></section>');
 $('bnow').onclick=()=>$('export').click();
 // اسکرول انتخاب ارز

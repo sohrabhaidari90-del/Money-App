@@ -142,3 +142,15 @@ body[data-look=light] #p-crypto .chart text{fill:#5d6788}
 #p-crypto #botqty,#p-crypto #botbuy{width:100%;margin:4px 0 8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--inset);color:var(--ink);font:inherit;direction:ltr}
 #p-crypto .stale{border-color:#ffc44d!important;font-size:12px;text-align:center}
 #binance{display:block;text-align:center;background:#f0b90b;color:#181a20;font-weight:800;border-radius:16px;padding:11px;margin-bottom:12px;text-decoration:none}
+/* ابزارهای پیشرفته */
+.toolicon{display:grid;place-items:center;flex:none;width:68px;height:68px;border-radius:22px;background:var(--acc);color:#fff;font-size:34px}
+body[data-page=tools] #curs{display:none}
+#p-tools .go{width:100%;margin-top:8px}#rclist button{color:var(--out);font-size:12px}
+.sig .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
+.worth{font-size:13px;text-align:center}.worth b{font-size:28px}
+.stack{display:flex;height:12px;border-radius:9px;overflow:hidden;margin:8px 0}
+.score{width:130px;height:130px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--col) calc(var(--p)*1%),var(--line) 0);position:relative}.score::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--card)}.score b{position:relative;font-size:32px}
+.meter2{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:12px;margin:5px 0}.meter2 i{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter2 u{display:block;height:100%}
+.trend{display:block;width:100%;touch-action:pan-y;direction:ltr}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}.heat i{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--out);color:var(--ink);font-style:normal;font-size:10px}
+.fine{color:var(--in)}.bad{color:var(--out)}

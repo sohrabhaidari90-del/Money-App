@@ -372,6 +372,46 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 آخرین دریافت کامل|Last full update|وروستی بشپړ تازه کول
 © ۲۰۲۶ sohrabhaidari90-del. همهٔ حقوق محفوظ است.|© 2026 sohrabhaidari90-del. All rights reserved.|© ۲۰۲۶ sohrabhaidari90-del. ټول حقونه خوندي دي.
 چند بار اشتباه شد. کمی صبر کنید.|Too many wrong attempts. Wait a while.|څو ځله غلط شو. لږ صبر وکړئ.
+ابزارهای پیشرفته|Advanced tools|پرمختللي وسایل
+تبدیل پول بین کیف‌ها و ثبت خودکار ماهانه|Convert between wallets and automatic monthly entries|د بټوو ترمنځ تبادله او میاشتنی اتومات ثبت
+تبدیل و انتقال|Convert and transfer|تبادله او لېږد
+از کیف|From wallet|له بټوې
+به کیف|To wallet|بټوې ته
+موجودی:|Balance:|موجودي:
+مبلغی که می‌رسد (قابل تغییر)|Amount received (editable)|رسېدونکې اندازه (بدلېدای شي)
+انتقال بده|Transfer|ولېږدوه
+نرخ ارز ثبت نشده است. مبلغ رسیده را خودتان بنویسید.|No exchange rate saved. Enter the received amount yourself.|نرخ ثبت نه دی. رسېدلې اندازه پخپله ولیکئ.
+دو کیف متفاوت را انتخاب کنید.|Choose two different wallets.|دوه بېلې بټوې وټاکئ.
+مبلغ را درست بنویسید.|Enter a valid amount.|سمه اندازه ولیکئ.
+موجودی این کیف کافی نیست.|Not enough money in this wallet.|په دې بټوه کې پیسې کافي نه دي.
+انتقال ثبت شد.|Transfer saved.|لېږد ثبت شو.
+انتقال|Transfer|لېږد
+برای تغییر انتقال، آن را حذف و دوباره ثبت کنید.|To change a transfer, delete it and enter it again.|د لېږد بدلولو لپاره یې ړنګ او بیا ثبت کړئ.
+ثبت خودکار ماهانه|Automatic monthly entries|میاشتنی اتومات ثبت
+ماهانه|Monthly|میاشتنی
+روز ماه (۱ تا ۳۱)|Day of month (1 to 31)|د میاشتې ورځ (۱ تر ۳۱)
+روز ماه|Day of month|د میاشتې ورځ
+افزودن|Add|زیاتول
+هر ماه وقتی اپ را باز کنید ثبت می‌شود.|Recorded each month when you open the app.|هره میاشت چې اپ پرانیزئ ثبتېږي.
+دارایی کل|Total net worth|ټوله شتمني
+ارزهای بدون نرخ در مجموع حساب نشده‌اند.|Currencies without a rate are not in the total.|بې نرخه اسعار په ټولګه کې نشته.
+نمرهٔ سلامت مالی|Financial health score|د مالي روغتیا نمره
+پس‌انداز این ماه|Savings this month|د دې میاشتې سپما
+مصرف کمتر از درآمد|Spending below income|لګښت له عاید لږ
+رعایت بودجه|Staying in budget|بودیجې مراعات
+ذخیرهٔ روز مبادا|Emergency reserve|بېړنۍ زېرمه
+برای نمرهٔ کامل، بودجهٔ ماهانه تعیین کنید.|Set a monthly budget to get a full score.|د بشپړې نمرې لپاره میاشتنۍ بودیجه وټاکئ.
+پیش‌بینی آخر ماه|Month-end forecast|د میاشتې پای اټکل
+مصرف تا امروز|Spent so far|تر نن پورې لګښت
+با همین سرعت، مصرف کل ماه|Month total at this pace|په همدې سرعت ټول لګښت
+باقی‌ماندهٔ درآمد در آخر ماه|Income left at month end|د میاشتې پای کې پاتې عاید
+سقف مصرف روزانه تا آخر ماه|Daily limit until month end|تر پایه ورځنی حد
+روند موجودی|Balance trend|د موجودۍ لوری
+۱۸۰ روز|180 days|۱۸۰ ورځې
+روی نمودار انگشت بکشید.|Slide your finger on the chart.|په ګراف ګوته کش کړئ.
+نقشهٔ مصرف ۳۵ روز|35-day spending map|د ۳۵ ورځو د لګښت نقشه
+خانهٔ پررنگ‌تر یعنی مصرف بیشتر.|A stronger square means more spending.|تېز خانه یعنې ډېر لګښت.
+در اول ماه این پیش‌بینی دقیق نیست.|This forecast is rough early in the month.|د میاشتې په پیل کې دا اټکل دقیق نه دی.
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

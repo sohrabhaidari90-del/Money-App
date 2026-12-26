@@ -141,3 +141,4 @@ body[data-look=light][data-page=crypto] nav{--card:#fff;--line:#dde2f3;--mute:#5
 body[data-look=light] #p-crypto .chart text{fill:#5d6788}
 #p-crypto #botqty,#p-crypto #botbuy{width:100%;margin:4px 0 8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--inset);color:var(--ink);font:inherit;direction:ltr}
 #p-crypto .stale{border-color:#ffc44d!important;font-size:12px;text-align:center}
+#binance{display:block;text-align:center;background:#f0b90b;color:#181a20;font-weight:800;border-radius:16px;padding:11px;margin-bottom:12px;text-decoration:none}

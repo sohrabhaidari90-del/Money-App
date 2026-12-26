@@ -358,6 +358,7 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 با پول قرضی یا پول خرج خانه وارد بازار نشوید. رمز و کد تأیید خود را به هیچ‌کس ندهید. هر کس سود تضمینی وعده بدهد، احتمالاً کلاهبردار است.|Don't trade with borrowed money or household money. Never give anyone your password or verification code. Anyone promising guaranteed profit is probably a scammer.|په پور یا د کور په خرڅ پیسو معامله مه کوئ. خپل پټنوم او تایید کوډ چا ته مه ورکوئ. هر څوک چې تضمیني ګټه ژمنه کړي، ښايي ټګ وي.
 🌙 شب|🌙 Night|🌙 شپه
 ☀️ روز|☀️ Day|☀️ ورځ
+رفتن به بایننس|Open Binance|بایننس ته ورتلل
 دارایی من|My holdings|زما شتمني
 چقدر از این ارز دارم:|How much of this coin I have:|له دې اسعارو څومره لرم:
 قیمت خرید هر واحد (دلار):|Buy price per coin (USD):|د هر واحد د پېرلو بیه (ډالر):

@@ -465,6 +465,19 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 بازار فعلاً آرام است.|The market is calm for now.|بازار اوس آرام دی.
 اول بفهمید، بعد تصمیم بگیرید.|Understand first, then decide.|لومړی پوه شئ، بیا پرېکړه وکړئ.
 امروز|Today|نن
+مثبت، خنثی و منفی|Positive, neutral, negative|مثبت، بې طرفه او منفي
+سود و ضرر ارزهای شما|Profit and loss on your coins|ستاسو د اسعارو ګټه او زیان
+پیش از خرید حساب کنید|Work it out before you buy|له پېرلو مخکې حساب وکړئ
+خبرهای اثرگذار بر بازار|News that moves the market|پر بازار اغېزناک خبرونه
+منابع داده|Data sources|د معلوماتو سرچینې
+معلومات از کجا می‌آید|Where the data comes from|معلومات له کومه راځي
+ارز انتخاب‌شده|Selected coin|ټاکل شوې اسعار
+هیچ نشانه‌ای به تنهایی کافی نیست.|No single signal is enough on its own.|هیڅ نښه یوازې بس نه ده.
+مقدار و قیمت خرید را بنویسید تا سود و ضرر را حساب کنم.|Enter your amount and buy price and I will work out profit and loss.|مقدار او د پېرلو بیه ولیکئ چې ګټه او زیان حساب کړم.
+فقط پولی را خرج کنید که طاقت از دست دادنش را دارید.|Only spend money you can afford to lose.|یوازې هغه پیسې ولګوئ چې له لاسه ورکول یې زغملی شئ.
+خبر اثرگذار|key news items|مهم خبرونه
+تیتر خبر را باز کنید و خودتان هم بخوانید.|Open the headline and read it yourself too.|سرلیک پرانیزئ او خپله یې هم ولولئ.
+همیشه معلومات را از منبع اصلی هم بررسی کنید.|Always check the information at the original source too.|معلومات تل په اصلي سرچینه کې هم وګورئ.
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

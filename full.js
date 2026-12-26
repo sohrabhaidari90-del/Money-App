@@ -1,23 +1,28 @@
-// لمس هر کادر ربات آن را تمام‌صفحه می‌کند؛ با «بستن» یا دکمهٔ برگشت گوشی بسته می‌شود
+// زیر دکمهٔ بایننس، هر بخش یک کاشی است و صفحهٔ جدای خودش را دارد
 (()=>{
 const page=document.getElementById('p-crypto');if(!page)return;
-const HOSTS='#verdict,#botmarket,#coins,#news,#botguide';
-// این‌ها کار خودشان را دارند و کادر را باز نمی‌کنند
-const OWN='button,a,input,select,label,summary,details,svg.chart,.tiles';
 let open=null,y=0;
 history.scrollRestoration='manual';
-const boxes=host=>[...host.querySelectorAll('.card')];
-const usable=c=>!c.matches('.mut,.src,.stale');
-const find=()=>{if(!open)return null;const host=document.getElementById(open.id);return !host?null:open.i<0?host:boxes(host)[open.i]};
+const q=s=>page.querySelector(s),coinCard=()=>q('#coins .card.pro');
+// کلید هر صفحه و کادری که نشان می‌دهد
+const SEC={verdict:()=>q('#verdict .card'),market:()=>window.botData().world?q('#botmarket .card:first-child'):null,week:()=>window.botData().coins.length?q('#botmarket .card:last-child'):null,
+ coins:coinCard,signals:coinCard,hold:coinCard,risk:coinCard,mood:()=>q('#mood'),news:()=>q('#news'),botguide:()=>q('#botguide'),sources:()=>q('.card.src')};
+const SUB=['signals','hold','risk'];
+const find=()=>open?SEC[open]():null;
 // هر بخش رنگ، نشان، افکت و جزئیات خودش را دارد
-const icon={radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18"/>',bars:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M9 8h4a2 2 0 010 4H9h5a2 2 0 010 4H9zM11 6v12"/>',pulse:'<path d="M2 13h5l2-7 4 13 3-9 2 3h4"/>',book:'<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/>'};
+const icon={flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',bag:'<path d="M5 8h14l1 12H4zM9 8a3 3 0 016 0"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h1M12 12h1M15 12h1M8 16h1M12 16h1M15 16h1"/>',paper:'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',link:'<path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18"/>',bars:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M9 8h4a2 2 0 010 4H9h5a2 2 0 010 4H9zM11 6v12"/>',pulse:'<path d="M2 13h5l2-7 4 13 3-9 2 3h4"/>',book:'<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/>'};
 const THEMES={verdict:['#8b6bff','radar','جمع‌بندی بازار','نگاه کلی ربات به خبرها و قیمت‌ها'],
  market:['#22b8cf','globe','کل بازار ارز دیجیتال','اندازه و حال تمام بازار'],
  week:['#f59f00','bars','مقایسهٔ ۷ روز','کدام ارز جلوتر است'],
  coins:['#3b82f6','coin','تحلیل ارز','قیمت، نمودار و نشانه‌ها'],
  mood:['#f06595','pulse','حال‌وهوای بازار','ترس و طمع معامله‌گران'],
- botguide:['#20c997','book','راهنمای ساده','معنی کلمه‌ها و اصول ایمنی']};
-const kind=()=>open.id==='botmarket'?(open.i===0&&window.botData().world?'market':'week'):open.id;
+ signals:['#a855f7','flag','نشانه‌های فنی','مثبت، خنثی و منفی'],
+ hold:['#10b981','bag','دارایی من','سود و ضرر ارزهای شما'],
+ risk:['#ef4444','calc','ماشین‌حساب ریسک','پیش از خرید حساب کنید'],
+ news:['#0ea5e9','paper','خبرهای مهم','خبرهای اثرگذار بر بازار'],
+ botguide:['#20c997','book','راهنمای ساده','معنی کلمه‌ها و اصول ایمنی'],
+ sources:['#94a3b8','link','منابع داده','معلومات از کجا می‌آید']};
+const THEME_FX={signals:'verdict',hold:'week',risk:'mood',news:'market',sources:'botguide'};
 const particles=()=>Array.from({length:12},(_,i)=>`<i style="--i:${i};--x:${(i*37)%100}%;--y:${(i*53)%90}%"></i>`).join('');
 const box=(label,value)=>`<div class="stat"><span>${label}</span><b>${value}</b></div>`;
 function details(k){const d=window.botData(),{coins,list,fear,world,pick,n,pct,big,money}=d,avg=x=>x.reduce((a,v)=>a+v,0)/x.length,
@@ -33,12 +38,11 @@ function details(k){const d=window.botData(),{coins,list,fear,world,pick,n,pct,b
  if(k==='mood'&&fear.length){const week=fear.slice(-7);out=[fear.length>1?box('دیروز',n(fear.at(-2))):'',box('میانگین هفته',n(avg(week))),box('کمترین ماه',n(Math.min(...fear))),box('بیشترین ماه',n(Math.max(...fear)))]
   return `<div class="stats">${out.join('')}</div><div class="scale"><u style="left:${fear.at(-1)}%"></u></div><div class="between mut" dir="ltr"><span>ترس</span><span>طمع</span></div>`}
  return out.length?`<div class="stats">${out.join('')}</div>`:''}
-// همهٔ صفحه‌ها به ترتیب، برای ورق زدن
-const pages=()=>[...page.querySelectorAll('#verdict .card,#botmarket .card,#coins .card.pro,#mood,#botguide')].filter(c=>usable(c)&&!c.hidden&&c.childElementCount);
-const where=card=>{const host=card.parentElement.closest(HOSTS);return host?{id:host.id,i:boxes(host).indexOf(card)}:{id:card.id,i:-1}};
-function strip(card){card.classList.remove('full');delete card.dataset.kind;card.querySelectorAll(':scope>.fx,:scope>.banner,:scope>.more,:scope>.dots').forEach(e=>e.remove())}
-function step(way){const list=pages(),now=find(),i=list.indexOf(now);if(i<0||list.length<2)return;
- const next=list[(i+way+list.length)%list.length];strip(now);open=where(next);apply();next.scrollTop=0}
+// صفحه‌هایی که الان داده دارند، به ترتیب
+const pages=()=>Object.keys(SEC).filter(k=>{const c=SEC[k]();return c&&!c.hidden&&c.childElementCount});
+function strip(card){card.classList.remove('full');if(card.id==='news')card.classList.remove('card');delete card.dataset.kind;delete card.dataset.sub;card.querySelectorAll(':scope>.fx,:scope>.banner,:scope>.more,:scope>.dots').forEach(e=>e.remove())}
+function show(k){open=k;apply();const c=find();if(c)c.scrollTop=0}
+function step(way){const list=pages(),i=list.indexOf(open);if(i<0||list.length<2)return;const old=find();if(old)strip(old);show(list[(i+way+list.length)%list.length])}
 // عدد اصلی و حرف ربات برای هر صفحه
 function story(k){const {coins,list,fear,world,pick,n,pct,big,money}=window.botData(),up=coins.filter(c=>c.trend>0).length,down=coins.filter(c=>c.trend<0).length;
  if(k==='verdict'&&coins.length)return[`${n(up)} / ${n(coins.length)}`,'ارز در روند صعودی',up>down?'بیشتر ارزها رو به بالا هستند. باز هم با احتیاط.':down>up?'بیشتر ارزها رو به پایین هستند. عجله نکنید.':'بازار هنوز جهت روشنی ندارد.'];
@@ -46,22 +50,31 @@ function story(k){const {coins,list,fear,world,pick,n,pct,big,money}=window.botD
  if(k==='week'&&coins.length){const best=[...coins].sort((a,b)=>b.week-a.week)[0];return[`<bdi data-raw>${best.sym}</bdi> ${pct(best.week)}`,'بهترین ارز این هفته',best.week<0?'این هفته حتی بهترین ارز هم پایین آمده است.':'گذشتهٔ خوب، تضمین آینده نیست.']}
  if(k==='coins'&&pick)return[money(pick.shown??pick.price),'قیمت همین لحظه',pick.trend>0?'روند این ارز فعلاً صعودی است.':pick.trend<0?'روند این ارز فعلاً نزولی است.':'روند این ارز فعلاً روشن نیست.'];
  if(k==='mood'&&fear.length){const v=fear.at(-1);return[n(v),'از ۱۰۰',v<45?'معامله‌گران ترسیده‌اند. تصمیم عجولانه نگیرید.':v>55?'طمع در بازار زیاد است. مراقب باشید.':'بازار فعلاً آرام است.']}
+ if(k==='signals'&&pick)return[`<bdi data-raw>${pick.sym}</bdi>`,'ارز انتخاب‌شده','هیچ نشانه‌ای به تنهایی کافی نیست.'];
+ if(k==='hold'&&pick)return['','','مقدار و قیمت خرید را بنویسید تا سود و ضرر را حساب کنم.'];
+ if(k==='risk'&&pick)return['','','فقط پولی را خرج کنید که طاقت از دست دادنش را دارید.'];
+ if(k==='news'&&list)return[n(list.length),'خبر اثرگذار','تیتر خبر را باز کنید و خودتان هم بخوانید.'];
+ if(k==='sources')return['','','همیشه معلومات را از منبع اصلی هم بررسی کنید.'];
  return['','','اول بفهمید، بعد تصمیم بگیرید.']}
 function apply(){const card=find();if(!card||card.querySelector(':scope>.fx'))return;
- const k=kind(),[color,pic,title,sub]=THEMES[k]||THEMES.verdict;card.classList.add('full');card.dataset.kind=k;card.style.setProperty('--tone',color);
+ const k=open,[color,pic,title,sub]=THEMES[k];card.classList.add('card','full');card.dataset.kind=THEME_FX[k]||k;if(SUB.includes(k))card.dataset.sub=k;card.style.setProperty('--tone',color);
  const [value,note,words]=story(k);
- card.insertAdjacentHTML('afterbegin',`<div class="fx"><button type="button" data-step="-1" aria-label="قبلی">${LANG==='en'?'‹':'›'}</button><button type="button" data-close>✕ بستن</button><button type="button" data-step="1" aria-label="بعدی">${LANG==='en'?'›':'‹'}</button></div><div class="banner"><div class="sky">${particles()}</div><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon[pic]}</svg></span><b>${title}</b><small>${sub}</small>${value?`<div class="key"><strong dir="auto">${value}</strong><small>${note}</small></div>`:''}</div><div class="dots">${pages().map(c=>`<i${c===card?' class="on"':''}></i>`).join('')}</div><div class="dots say"><img src="art/robot.png" alt="" width="40" height="40"><p>${words}</p></div>`);
+ card.insertAdjacentHTML('afterbegin',`<div class="fx"><button type="button" data-step="-1" aria-label="قبلی">${LANG==='en'?'‹':'›'}</button><button type="button" data-close>✕ بستن</button><button type="button" data-step="1" aria-label="بعدی">${LANG==='en'?'›':'‹'}</button></div><div class="banner"><div class="sky">${particles()}</div><span class="badge">${svg(pic)}</span><b>${title}</b><small>${sub}</small>${value?`<div class="key"><strong dir="auto">${value}</strong><small>${note}</small></div>`:''}</div><div class="dots">${pages().map(p=>`<i${p===k?' class="on"':''}></i>`).join('')}</div><div class="dots say"><img src="art/robot.png" alt="" width="40" height="40"><p>${words}</p></div>`);
  const extra=details(k);if(extra)card.insertAdjacentHTML('beforeend',`<div class="more"><div class="sub"><span>در یک نگاه</span></div>${extra}</div>`)}
+// کاشی‌ها
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon[p]}</svg>`;
+const menu=document.createElement('div');menu.id='botmenu';
+menu.innerHTML=Object.keys(SEC).map((k,i)=>{const [color,pic,title,sub]=THEMES[k];return `<button type="button" data-open="${k}" style="--tone:${color};--i:${i}"><span class="ico3">${svg(pic)}</span><b>${title}</b><small>${sub}</small><em dir="auto"></em></button>`}).join('');
+q('#binance').after(menu);
+// عدد زنده روی هر کاشی
+function fresh(){for(const b of menu.children){const k=b.dataset.open,value=['hold','risk','sources','botguide'].includes(k)?'':story(k)[0];const em=b.querySelector('em');if(em.dataset.h!==value){em.dataset.h=value;em.innerHTML=value}}}
 function shut(){if(!open)return;open=null;document.body.classList.remove('boxed');page.querySelectorAll('.full').forEach(strip)}
 page.addEventListener('click',e=>{
  const turn=e.target.closest('[data-step]');if(turn)return step(+turn.dataset.step);
  if(e.target.closest('[data-close]'))return history.back();
  if(e.target.closest('.fx'))return;
- const card=e.target.closest('.card');if(open||!card||!usable(card)||e.target.closest(OWN))return;
- const host=card.parentElement.closest(HOSTS);
- open=host?{id:host.id,i:boxes(host).indexOf(card)}:{id:card.id,i:-1};
- if(!open.id){open=null;return}
- y=scrollY;history.pushState({...history.state,full:true},'');document.body.classList.add('boxed');apply()});
+ const tile=e.target.closest('[data-open]');if(!tile||open||!SEC[tile.dataset.open]())return;
+ y=scrollY;history.pushState({...history.state,full:true},'');document.body.classList.add('boxed');show(tile.dataset.open)});
 // کشیدن انگشت به چپ یا راست: صفحهٔ بعدی یا قبلی
 let from=null;
 page.addEventListener('touchstart',e=>{from=open&&e.touches.length===1&&!e.target.closest('svg.chart,.tiles,input,select,.seg')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
@@ -69,5 +82,6 @@ page.addEventListener('touchend',e=>{if(!from||!open)return;const dx=e.changedTo
  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8)step((dx>0)===(LANG!=='en')?1:-1)},{passive:true});
 addEventListener('popstate',()=>{if(open){shut();scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}});
 // اگر کادر با دادهٔ تازه دوباره ساخته شد، تمام‌صفحه بماند
-new MutationObserver(apply).observe(page,{childList:true,subtree:true});
+new MutationObserver(()=>{apply();if(window.botData)fresh()}).observe(page,{childList:true,subtree:true});
+if(window.botData)fresh();
 })();

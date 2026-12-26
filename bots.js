@@ -1,7 +1,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;return r.json()};
+const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;return r.json()};
 const n=(v,d=0)=>Number(v).toLocaleString(LOC,{maximumFractionDigits:d});
 const art=name=>`<img src="art/${name}.png" alt="" width="68" height="68">`;
 const opener=(id,pic,title,text)=>`<button type="button" class="card botcard" id="${id}"><span class="face">${art(pic)}</span><span class="botx"><b>${title}</b><small>${text}</small></span></button>`;
@@ -140,20 +140,37 @@ const card=a=>`<a class="card news ${a.dir>0?'up':a.dir<0?'down':''}" href="${es
 function drawNews(){if(!list){$('news').innerHTML=msg('خبرها گرفته نشد. اینترنت را بررسی کنید و دوباره باز کنید.');return}
  const shown=list.filter(a=>!filter||a.dir===filter);
  $('news').innerHTML=`<div class="sub"><span>خبرهای مهم</span></div>${chips('filter',filter,[[0,'همه'],[1,'مثبت'],[-1,'منفی']])}`+(shown.map(card).join('')||msg('فعلاً خبر اثرگذاری پیدا نشد.'))}
-async function crypto_(force){if(busy||!force&&Date.now()-got<3e5)return;busy=true;$('refresh').disabled=true;$('p-crypto').classList.add('loading');
- if(!coins.length&&!list)$('verdict').innerHTML=msg('در حال تحلیل…');
- const [news,fng,ticks,glob,...candles]=await Promise.allSettled([headlines(),get('https://api.alternative.me/fng/?limit=30'),
-  get('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(BOTS.coins))),get('https://api.coingecko.com/api/v3/global'),
-  ...BOTS.coins.map(s=>get('https://data-api.binance.vision/api/v3/klines?interval=1d&limit=120&symbol='+s))]);
- coins=candles.flatMap((r,i)=>{const c=r.status==='fulfilled'&&Array.isArray(r.value)&&study(r.value);return c?[{...c,sym:BOTS.coins[i].replace('USDT','')}]:[]});
- list=news.status==='fulfilled'?news.value.filter(a=>/^https:/.test(a.link)).map(rate).filter(a=>a.weight>=4).sort((a,b)=>b.rank-a.rank).slice(0,15):null;
- fear=fng.status==='fulfilled'?(fng.value.data||[]).map(d=>Number(d.value)).filter(Number.isFinite).reverse():[];
- day=Object.fromEntries((Array.isArray(ticks.value)?ticks.value:[]).map(t=>[t.symbol.replace('USDT',''),t]));
- world=glob.status==='fulfilled'&&glob.value.data?.total_market_cap?glob.value.data:null;
- $('botguide').innerHTML='<div class="sub"><span>این‌ها یعنی چه؟</span></div>'+guide.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
- drawVerdict();drawMarket();drawCoins();drawMood();drawNews();
- updated=new Date().toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});$('when').innerHTML=`<span>آخرین تحلیل</span> <bdi>${updated}</bdi>`;
- if(list&&coins.length)got=Date.now();busy=false;$('refresh').disabled=false;$('p-crypto').classList.remove('loading')}
+// سرعت: آخرین داده‌ها فوراً نشان داده می‌شوند و هر بخش جداگانه، به محض رسیدن، تازه می‌شود
+const store={};
+const keep=(k,v)=>{store[k]=v;try{localStorage.setItem('money-bot',JSON.stringify(store))}catch{}};
+try{Object.assign(store,JSON.parse(localStorage.getItem('money-bot'))||{})}catch{}
+function useNews(items){list=items.filter(a=>/^https:/.test(a.link)).map(rate).filter(a=>a.weight>=4).sort((a,b)=>b.rank-a.rank).slice(0,15)}
+function useCandles(all){coins=all.flatMap(([sym,k])=>{const c=study(k);return c?[{...c,sym}]:[]})}
+const useTicks=t=>{day=Object.fromEntries(t.map(x=>[x.symbol.replace('USDT',''),x]))};
+const useFear=d=>{fear=d.map(x=>Number(x.value)).filter(Number.isFinite).reverse()};
+const typing=()=>document.activeElement?.id==='botamount';
+function prices(){drawVerdict();drawMarket();if(!typing())drawCoins()}
+function stampTime(){if(store.at)$('when').innerHTML=`<span>آخرین تحلیل</span> <bdi>${new Date(store.at).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}</bdi>`}
+$('botguide').innerHTML='<div class="sub"><span>این‌ها یعنی چه؟</span></div>'+guide.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+// نمایش فوری از حافظه
+try{if(store.candles){useCandles(store.candles);useTicks(store.ticks||[]);world=store.world||null;if(store.news)useNews(store.news);if(store.fear)useFear(store.fear);
+ prices();drawMood();if(list)drawNews();stampTime()}}catch{coins=[];list=null}
+async function crypto_(force){if(busy||!force&&Date.now()-got<12e4)return;busy=true;$('refresh').disabled=true;$('p-crypto').classList.add('loading');
+ if(!coins.length)$('coins').innerHTML=msg('در حال تحلیل…');if(!list)$('news').innerHTML=msg('در حال تحلیل…');
+ const symbols=encodeURIComponent(JSON.stringify(BOTS.coins)),api='https://data-api.binance.vision/api/v3/';
+ let fresh=0;
+ const jobs=[
+  Promise.allSettled(BOTS.coins.map(async s=>[s.replace('USDT',''),(await get(api+'klines?interval=1d&limit=120&symbol='+s)).map(c=>c.slice(0,6))])).then(r=>{const all=r.flatMap(x=>x.status==='fulfilled'?[x.value]:[]);
+   if(all.length){keep('candles',all);useCandles(all);fresh++}prices()}),
+  get(api+'ticker/24hr?symbols='+symbols).then(t=>{const small=t.map(({symbol,highPrice,lowPrice,quoteVolume,count})=>({symbol,highPrice,lowPrice,quoteVolume,count}));keep('ticks',small);useTicks(small);if(coins.length&&!typing())drawCoins()}),
+  headlines().then(items=>{const small=items.slice(0,60).map(a=>({...a,description:a.description.slice(0,300)}));keep('news',small);useNews(small);fresh++;drawNews();drawVerdict()},()=>{if(!list){list=null;drawNews()}}),
+  get('https://api.alternative.me/fng/?limit=30').then(d=>{keep('fear',d.data||[]);useFear(d.data||[]);drawMood()}),
+  get('https://api.coingecko.com/api/v3/global').then(d=>{if(d.data?.total_market_cap){world=d.data;keep('world',world);drawMarket()}})];
+ await Promise.allSettled(jobs);
+ if(fresh){keep('at',Date.now());stampTime()}
+ if(fresh===2)got=Date.now();busy=false;$('refresh').disabled=false;$('p-crypto').classList.remove('loading')}
+// آماده‌سازی در پس‌زمینه، تا با باز کردن ربات همه‌چیز حاضر باشد
+setTimeout(()=>{if(navigator.onLine&&!document.hidden)crypto_()},1500);
 $('p-crypto').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.coin){pick=+b.dataset.coin;drawCoins()}
  else if(b.parentElement.dataset.seg){const k=b.parentElement.dataset.seg,v=b.dataset.v;

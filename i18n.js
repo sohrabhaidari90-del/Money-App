@@ -512,6 +512,38 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 فاصله از میانگین ۲۵ روز|Distance from 25 day average|له ۲۵ ورځو اوسط څخه واټن
 حجم دیروز نسبت به معمول|Yesterday's volume vs usual|د پرون حجم د معمول په پرتله
 همراهی با بیت‌کوین|Moves with Bitcoin|له بېټکوین سره ملګرتیا
+دستیار تحلیل|Analysis assistant|د څېړنې مرستیال
+بپرسید 💬|Ask 💬|وپوښتئ 💬
+تنظیم هوش مصنوعی|AI settings|د مصنوعي ځیرکتیا تنظیمات
+برای جواب‌های هوش مصنوعی، کلید رایگان خودتان را از openrouter.ai بگیرید و اینجا بگذارید.|For AI answers, get your own free key from openrouter.ai and paste it here.|د مصنوعي ځیرکتیا ځوابونو لپاره له openrouter.ai خپله وړیا کیلي واخلئ او دلته یې کېږدئ.
+گرفتن کلید|Get a key|کیلي ترلاسه کړئ
+کلید|Key|کیلي
+دارایی‌های ارزی من هم برای تحلیل فرستاده شود|Also send my coin holdings for analysis|زما د اسعارو شتمني هم د څېړنې لپاره ولېږئ
+پاک کردن کلید|Delete key|کیلي پاکه کړئ
+سؤال‌ها و داده‌های بازار به OpenRouter و سازندهٔ مدل فرستاده می‌شود. معلومات شخصی ننویسید. کلید را به هیچ‌کس ندهید.|Your questions and market data are sent to OpenRouter and the model provider. Do not type personal information. Never share your key.|ستاسو پوښتنې او د بازار معلومات OpenRouter او د ماډل جوړوونکي ته لېږل کېږي. شخصي معلومات مه لیکئ. کیلي هیچا ته مه ورکوئ.
+وضع بازار چطور است؟|How is the market?|بازار څنګه دی؟
+بیت‌کوین را تحلیل کن|Analyse Bitcoin|بېټکوین وڅېړه
+ریسک‌ها چیست؟|What are the risks?|خطرونه څه دي؟
+سؤال خود را بنویسید|Type your question|خپله پوښتنه ولیکئ
+سؤال|Question|پوښتنه
+فرستادن|Send|ولېږئ
+هوش مصنوعی|Artificial intelligence|مصنوعي ځیرکتیا
+تحلیلگر داخلی (بدون کلید)|Built-in analyst (no key)|دننی شنونکی (بې کیلۍ)
+سلام! من دستیار تحلیل شما هستم. دربارهٔ بازار یا هر ارز بپرسید.|Hello! I am your analysis assistant. Ask about the market or any coin.|سلام! زه ستاسو د څېړنې مرستیال یم. د بازار یا هر اسعار په اړه وپوښتئ.
+برای گفتگوی آزاد با هوش مصنوعی، دکمهٔ تنظیم در بالا را بزنید.|For free chat with AI, tap the settings button at the top.|له مصنوعي ځیرکتیا سره د آزادې خبرې لپاره پورته د تنظیم تڼۍ ووهئ.
+هنوز دادهٔ بازار نرسیده است. اینترنت را بررسی کنید و ⟳ را بزنید.|Market data has not arrived yet. Check the internet and tap ⟳.|د بازار معلومات لا نه دي رسېدلي. انټرنېټ وګورئ او ⟳ ووهئ.
+قیمت|Price|بیه
+امتیاز از ۱۰۰|Score out of 100|له ۱۰۰ څخه نمره
+هنوز دارایی ثبت نکرده‌اید. از کاشی «دارایی من» ثبت کنید.|You have not entered holdings yet. Use the "My holdings" tile.|تاسو لا شتمني نه ده ثبت کړې. د «زما شتمني» له کاشي یې ثبت کړئ.
+پرنوسان‌ترین ارز|Most volatile coin|تر ټولو نوسان لرونکی اسعار
+من نمی‌گویم چه بخرید یا بفروشید. این وضع داده‌ها است تا خودتان تصمیم بگیرید.|I don't tell you what to buy or sell. This is what the data shows so you can decide.|زه نه وایم څه واخلئ یا وپلورئ. دا د معلوماتو حالت دی چې خپله پرېکړه وکړئ.
+قوی‌ترین امتیاز|Highest score|تر ټولو لوړه نمره
+ضعیف‌ترین امتیاز|Lowest score|تر ټولو ټیټه نمره
+برای تحلیل هر ارز، نام آن را بنویسید.|Type a coin's name to analyse it.|د هر اسعار د څېړنې لپاره یې نوم ولیکئ.
+کلید پذیرفته نشد. آن را دوباره بررسی کنید.|The key was not accepted. Check it again.|کیلي ونه منل شوه. بیا یې وګورئ.
+سهمیهٔ رایگان فعلاً تمام شده است. کمی بعد دوباره امتحان کنید.|The free quota is used up for now. Try again later.|وړیا ونډه اوس خلاصه ده. وروسته بیا هڅه وکړئ.
+به هوش مصنوعی وصل نشد. اینترنت را بررسی کنید.|Could not reach the AI. Check the internet.|مصنوعي ځیرکتیا ته ونه نښلېده. انټرنېټ وګورئ.
+جواب تحلیلگر داخلی:|Built-in analyst's answer:|د دنني شنونکي ځواب:
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

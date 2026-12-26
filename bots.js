@@ -249,7 +249,8 @@ let pull=null;
 $('p-crypto').addEventListener('touchstart',e=>{pull=scrollY<=0&&!document.body.classList.contains('boxed')&&!e.target.closest('input,svg.chart')?e.touches[0].clientY:null},{passive:true});
 $('p-crypto').addEventListener('touchend',e=>{if(pull!=null&&e.changedTouches[0].clientY-pull>110)crypto_(true);pull=null},{passive:true});
 // داده‌ها برای صفحه‌های تمام‌صفحه
-window.botData=()=>({summary,coins,list,fear,world,pick:coins[pick],day:dayOf,big,money,pct,n});
+const mine=()=>coins.flatMap(c=>{const h=holds[c.sym],q=h&&digits(h[0]),buy=h&&digits(h[1]),now=c.shown??c.price;return q>0&&buy>0?[{sym:c.sym,quantity:q,buyPrice:buy,value:q*now,change:(now/buy-1)*100}]:[]});
+window.botData=()=>({summary,score:coinScore,mine,coins,list,fear,world,pick:coins[pick],day:dayOf,big,money,pct,n});
 
 // انیمیشن ورود فقط بار اول؛ بعد از آن همه‌چیز آرام و بدون تکرار
 const calm=()=>setTimeout(()=>$('p-crypto').classList.add('calm'),900);

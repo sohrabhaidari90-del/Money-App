@@ -7,7 +7,7 @@ const art=name=>`<img src="art/${name}.png" alt="" width="68" height="68">`;
 const opener=(id,pic,title,text)=>`<button type="button" class="card botcard" id="${id}"><span class="face">${art(pic)}</span><span class="botx"><b>${title}</b><small>${text}</small></span></button>`;
 $('wrates').insertAdjacentHTML('afterend',opener('opencrypto','robot','ربات خبر ارز دیجیتال','خبرهای اثرگذار بر بازار، قیمت و حال‌وهوای بازار'));
 const page=(id,title,body)=>document.querySelector('main').insertAdjacentHTML('beforeend',`<div class="page" id="p-${id}" hidden><h1>${title}</h1>${body}</div>`);
-page('crypto','ربات خبر ارز دیجیتال',`<div class="bhero"><span class="borb"><img src="art/robot.png" alt="" width="72" height="72"></span><div><span class="live">تحلیلگر بازار</span><small class="mut" id="when"></small></div><button type="button" id="look"></button></div><div class="between bar"><div class="seg" data-raw>${[['fa','فارسی'],['en','English'],['ps','پښتو']].map(([k,t])=>`<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k===LANG}">${t}</button>`).join('')}</div><button type="button" id="refresh">تازه‌سازی تحلیل</button></div><div id="verdict"></div><div id="botmarket"></div><div id="coins"></div><div class="card" id="mood" hidden></div><div id="news"></div><div class="card" id="botguide"></div><div class="card mut">تحلیل از روی قیمت گذشته و کلمه‌های خبر ساخته می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.</div>`);
+page('crypto','ربات خبر ارز دیجیتال',`<div class="bhero"><span class="borb"><img src="art/robot.png" alt="" width="72" height="72"></span><div><span class="live">تحلیلگر بازار</span><small class="mut" id="when"></small></div><button type="button" id="look"></button></div><div class="between bar"><div class="seg" data-raw>${[['fa','فارسی'],['en','English'],['ps','پښتو']].map(([k,t])=>`<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${k===LANG}">${t}</button>`).join('')}</div><button type="button" id="refresh">تازه‌سازی تحلیل</button></div><div class="card stale" id="stale" hidden></div><div id="verdict"></div><div id="botmarket"></div><div id="coins"></div><div class="card" id="mood" hidden></div><div id="news"></div><div class="card" id="botguide"></div><div class="card mut">تحلیل از روی قیمت گذشته و کلمه‌های خبر ساخته می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.</div>`);
 const sources=(id,list)=>$('p-'+id).insertAdjacentHTML('beforeend',`<div class="card src"><span>منبع داده</span>${list.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener" data-raw>${t}</a>`).join('')}</div>`);
 sources('crypto',[['CoinDesk','https://www.coindesk.com/'],['Cointelegraph','https://cointelegraph.com/'],['Binance','https://www.binance.com/'],['Alternative.me','https://alternative.me/crypto/fear-and-greed-index/']]);
 const msg=t=>`<div class="card mut">${t}</div>`;
@@ -63,16 +63,25 @@ function details(c){const d=day[c.sym],all=c.rows.slice(-90),low=Math.min(...all
   back=k=>c.rows.length>k?pct((c.price/c.rows.at(-1-k).c-1)*100):'–',t=toman(c.shown??c.price);
  return `<div class="sub"><span>جزئیات بیشتر</span></div><div class="stats">${d?box('بیشترین ۲۴ ساعت',money(+d.highPrice))+box('کمترین ۲۴ ساعت',money(+d.lowPrice))+box('معاملهٔ ۲۴ ساعت',big(+d.quoteVolume))+box('تعداد معامله‌ها',n(d.count)):''}${box('۳۰ روز',back(30))}${box('۹۰ روز',back(90))}${box('فاصله از سقف ۹۰ روز',pct(((c.shown??c.price)/high-1)*100))}${t?box('قیمت به تومان',t):''}</div>`+
   `<div class="mut">جای قیمت بین کف و سقف ۹۰ روز</div><div class="range" dir="ltr"><u style="left:${at}%"></u></div><div class="between mut" dir="ltr"><span>${money(low)}</span><span>${money(high)}</span></div><div id="botdepth"></div>`+
+  `<div class="sub"><span>دارایی من</span></div><label class="mut" for="botqty">چقدر از این ارز دارم:</label><input id="botqty" inputmode="decimal" value="${esc(holds[c.sym]?.[0]??'')}"><label class="mut" for="botbuy">قیمت خرید هر واحد (دلار):</label><input id="botbuy" inputmode="decimal" value="${esc(holds[c.sym]?.[1]??'')}"><div id="bothold"></div>`+
   `<div class="sub"><span>ماشین‌حساب ریسک</span></div><label class="mut" for="botamount">اگر این مقدار دلار بخرم:</label><input id="botamount" inputmode="decimal" value="${esc(amount)}"><div id="botcalc"></div>`}
 function calc(){const c=coins[pick],el=$('botcalc');if(!c||!el)return;const a=digits(amount),p=c.shown??c.price,
   line=(label,change)=>`<div class="sig"><span>${label}</span><em class="${change<0?'neg':'pos'}" dir="ltr">${change<0?'−':'+'}$${n(Math.abs(a*change),2)}</em></div>`;
- el.innerHTML=`<div class="sig"><span>مقدار ارزی که می‌گیرید</span><em dir="ltr">${n(a/p,6)} <span data-raw>${esc(c.sym)}</span></em></div>`+line('اگر ۱۰٪ پایین بیاید',-.1)+line('اگر ۳۰٪ پایین بیاید',-.3)+line('اگر به کف ۳۰ روز برسد',c.low/p-1)+line('اگر به سقف ۳۰ روز برسد',c.high/p-1)}
+ el.innerHTML=`<div class="sig"><span>مقدار ارزی که می‌گیرید</span><em dir="ltr">${n(a/p,6)} <span data-raw>${esc(c.sym)}</span></em></div>`+line('اگر ۱۰٪ پایین بیاید',-.1)+line('اگر ۳۰٪ پایین بیاید',-.3)+line('اگر به کف ۳۰ روز برسد',Math.min(c.low,p)/p-1)+line('اگر به سقف ۳۰ روز برسد',Math.max(c.high,p)/p-1)}
+let holds={};try{holds=JSON.parse(localStorage.getItem('money-bot-hold'))||{}}catch{}
+function hold(){const c=coins[pick],el=$('bothold');if(!c||!el)return;let value=0,cost=0;
+ const line=(label,v,p)=>`<div class="sig"><span>${label}</span><em class="${p<0?'neg':'pos'}" dir="ltr">${v}</em></div>`,signed=v=>`${v<0?'−':'+'}$${n(Math.abs(v),2)}`;
+ for(const k of coins){const h=holds[k.sym],q=h&&digits(h[0]),buy=h&&digits(h[1]);if(q>0&&buy>0){value+=q*(k.shown??k.price);cost+=q*buy}}
+ const h=holds[c.sym],q=h&&digits(h[0]),buy=h&&digits(h[1]),now=c.shown??c.price;
+ el.innerHTML=(q>0&&buy>0?line('ارزش امروز',`$${n(q*now,2)}`,0)+line('سود یا ضرر',signed(q*(now-buy)),now-buy)+line('درصد',pct((now/buy-1)*100),now-buy):'')+
+  (cost>0?line('سود یا ضرر همهٔ ارزها',signed(value-cost),value-cost):'')}
 const books={};
 async function depth(){const c=coins[pick];if(!c)return;const sym=c.sym;
  try{if(!books[sym]||Date.now()-books[sym].at>30000){const d=await get('https://data-api.binance.vision/api/v3/depth?limit=100&symbol='+sym+'USDT'),sum=x=>x.reduce((s,[p,q])=>s+p*q,0),b=sum(d.bids),s=sum(d.asks);if(!(b+s>0))return;books[sym]={at:Date.now(),buy:b/(b+s)*100}}
   const el=$('botdepth'),v=books[sym].buy;if(!el||coins[pick]?.sym!==sym)return;
   el.innerHTML=`<div class="sub"><span>سفارش‌های همین لحظه</span></div><div class="press"><u style="width:${v}%"></u></div><div class="between mut"><span><span>خریداران</span> <b class="pos">${n(v)}${LANG==='en'?'%':'٪'}</b></span><span><span>فروشندگان</span> <b class="neg">${n(100-v)}${LANG==='en'?'%':'٪'}</b></span></div>`}catch{}}
 const guide=[['RSI چیست؟','سرعت بالا یا پایین رفتن قیمت را از ۰ تا ۱۰۰ نشان می‌دهد. بالای ۷۰ یعنی تند بالا رفته و زیر ۳۰ یعنی تند پایین آمده.'],['MACD چیست؟','دو میانگین قیمت را مقایسه می‌کند تا ببیند فشار خرید بیشتر است یا فشار فروش.'],['شمع‌ها چه می‌گویند؟','هر شمع یک روز است. سبز یعنی قیمت آخر روز بالاتر از اول روز بوده و سرخ یعنی پایین‌تر.'],['باند بولینگر چیست؟','محدودهٔ عادی حرکت قیمت است. بیرون رفتن از آن یعنی حرکت غیرعادی بوده است.'],['چند قانون ایمنی','با پول قرضی یا پول خرج خانه وارد بازار نشوید. رمز و کد تأیید خود را به هیچ‌کس ندهید. هر کس سود تضمینی وعده بدهد، احتمالاً کلاهبردار است.']];
+const dayOf=c=>{const v=parseFloat(day[c.sym]?.priceChangePercent);return Number.isFinite(v)?v:c.day};
 const money=v=>'$'+n(v,v<10?4:v<1000?2:0);
 const pct=v=>`<span dir="ltr" class="${v<0?'neg':'pos'}">${v<0?'▼':'▲'} ${n(Math.abs(v),1)}%</span>`;
 const GREEN='#2ee6a6',RED='#ff5d7a',GOLD='#ffc44d',BLUE='#5aa9ff';
@@ -109,7 +118,7 @@ const chips=(name,now,items)=>`<div class="seg" data-seg="${name}">${items.map((
 function drawVerdict(){if(!list&&!coins.length){$('verdict').innerHTML='';return}
  const good=(list||[]).filter(a=>a.dir>0),bad=(list||[]).filter(a=>a.dir<0),sum=x=>x.reduce((s,a)=>s+a.weight,0),
   rising=coins.filter(c=>c.trend>0).length,falling=coins.filter(c=>c.trend<0).length,
-  news=(sum(good)-sum(bad))/(sum(good)+sum(bad)||1),trend=coins.length?(rising-falling)/coins.length:0,score=news+trend,
+  news=(sum(good)-sum(bad))/(sum(good)+sum(bad)+8),trend=coins.length?(rising-falling)/coins.length:0,score=news+trend,
   meter=(label,v)=>`<div class="meter"><span>${label}</span><i><u style="width:${Math.max(6,(v+1)*50)}%;background:${v>.2?GREEN:v<-.2?RED:GOLD}"></u></i></div>`;
  $('verdict').innerHTML=`<section class="card verdict"><div class="sub"><span>جمع‌بندی بازار</span></div>${gauge(Math.min(98,Math.max(2,50+score*25)),'currentColor')}<strong class="${score>.5?'pos':score<-.5?'neg':''}">${score>.5?'بیشتر مثبت':score<-.5?'بیشتر منفی':'نامشخص'}</strong>`+
   (list?meter('حال خبرها',news)+`<div class="mut">خبرها: ${n(good.length)} مثبت، ${n(bad.length)} منفی</div>`:'')+
@@ -119,13 +128,14 @@ function drawCoins(){if(!coins.length){$('coins').innerHTML=msg('قیمت‌ها
  const scrolled=$('coins').querySelector('.tiles')?.scrollLeft||0;
  pick=Math.min(pick,coins.length-1);const c=coins[pick],g=chart(c,days,kind,band),
   stat=(label,value)=>`<div class="stat"><span>${label}</span>${value}</div>`;
- $('coins').innerHTML=`<div class="tiles">${coins.map((k,i)=>`<button type="button" class="tile" data-coin="${i}" aria-pressed="${i===pick}"><b data-raw>${esc(k.sym)}</b>${pct(k.day)}<small dir="ltr" data-live="${esc(k.sym)}">${money(k.shown??k.price)}</small>${spark(k.rows.slice(-30).map(r=>r.c),k.week<0?RED:GREEN)}</button>`).join('')}</div>`+
+ $('coins').innerHTML=`<div class="tiles">${coins.map((k,i)=>`<button type="button" class="tile" data-coin="${i}" aria-pressed="${i===pick}"><b data-raw>${esc(k.sym)}</b><span data-chg="${esc(k.sym)}">${pct(dayOf(k))}</span><small dir="ltr" data-live="${esc(k.sym)}">${money(k.shown??k.price)}</small>${spark(k.rows.slice(-30).map(r=>r.c),k.week<0?RED:GREEN)}</button>`).join('')}</div>`+
   `<section class="card pro"><div class="between"><b class="sym" data-raw>${esc(c.sym)} / USDT</b><b class="big" dir="ltr" data-live="${esc(c.sym)}">${money(c.shown??c.price)}</b></div>`+
   `<div class="between">${chips('days',days,[[30,'۳۰ روز'],[90,'۹۰ روز']])}${chips('kind',kind,[['candle','شمعی'],['line','خطی']])}${chips('band',band,[[0,'بدون باند'],[1,'باند بولینگر']])}</div>`+
   `<div class="tip" id="tip">برای دیدن جزئیات هر روز، روی نمودار انگشت بکشید.</div>${g.svg}<div class="legend"><span style="--c:${RED}">سقف ۳۰ روز</span><span style="--c:${GREEN}">کف ۳۰ روز</span><span style="--c:${GOLD}">میانگین ۷ روز</span><span style="--c:#c58bff">میانگین ۲۵ روز</span></div>${g.under}`+
-  `<div class="stats">${stat('۲۴ ساعت',pct(c.day))}${stat('۷ روز',pct(c.week))}${stat('روند',`<b class="${c.trend>0?'pos':c.trend<0?'neg':''}">${c.trend>0?'صعودی':c.trend<0?'نزولی':'بدون روند روشن'}</b>`)}${stat('نوسان روزانه',`<b>${c.swing>6?'زیاد':c.swing>3?'متوسط':'کم'}</b>`)}${stat('کف ۳۰ روز',`<b dir="ltr">${money(c.low)}</b>`)}${stat('سقف ۳۰ روز',`<b dir="ltr">${money(c.high)}</b>`)}</div>`+
+  `<div class="stats">${stat('۲۴ ساعت',`<span data-chg="${esc(c.sym)}">${pct(dayOf(c))}</span>`)}${stat('۷ روز',pct(c.week))}${stat('روند',`<b class="${c.trend>0?'pos':c.trend<0?'neg':''}">${c.trend>0?'صعودی':c.trend<0?'نزولی':'بدون روند روشن'}</b>`)}${stat('نوسان روزانه',`<b>${c.swing>6?'زیاد':c.swing>3?'متوسط':'کم'}</b>`)}${stat('کف ۳۰ روز',`<b dir="ltr">${money(c.low)}</b>`)}${stat('سقف ۳۰ روز',`<b dir="ltr">${money(c.high)}</b>`)}</div>`+
   `<div class="explain">${c.rsi>70?'خیلی سریع بالا رفته است؛ احتمال برگشت یا توقف هست.':c.rsi<30?'خیلی سریع پایین آمده است؛ احتمال برگشت یا توقف هست.':'سرعت حرکت قیمت عادی است.'}</div>${signalBox(c)}${details(c)}</section>`;
- $('botamount').oninput=e=>{amount=e.target.value;calc()};calc();depth();
+ $('botamount').oninput=e=>{amount=e.target.value;calc()};calc();
+ $('botqty').oninput=$('botbuy').oninput=()=>{holds[c.sym]=[$('botqty').value,$('botbuy').value];try{localStorage.setItem('money-bot-hold',JSON.stringify(holds))}catch{}hold()};hold();depth();
  const svg=$('price'),cross=svg.querySelector('#cross');
  const strip=$('coins').querySelector('.tiles');strip.scrollLeft=scrolled;
  const move=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(g.rows.length-1,Math.floor(((e.clientX-b.left)/b.width*W-4)/g.step))),r=g.rows[i];
@@ -148,13 +158,16 @@ function useNews(items){list=items.filter(a=>/^https:/.test(a.link)).map(rate).f
 function useCandles(all){coins=all.flatMap(([sym,k])=>{const c=study(k);return c?[{...c,sym}]:[]})}
 const useTicks=t=>{day=Object.fromEntries(t.map(x=>[x.symbol.replace('USDT',''),x]))};
 const useFear=d=>{fear=d.map(x=>Number(x.value)).filter(Number.isFinite).reverse()};
-const typing=()=>document.activeElement?.id==='botamount';
+const typing=()=>['botamount','botqty','botbuy'].includes(document.activeElement?.id);
 function prices(){drawVerdict();drawMarket();if(!typing())drawCoins()}
 function stampTime(){if(store.at)$('when').innerHTML=`<span>آخرین تحلیل</span> <bdi>${new Date(store.at).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}</bdi>`}
+function warn(failed){const old=store.at&&Date.now()-store.at>18e5,el=$('stale');el.hidden=!(failed||old);
+ if(!el.hidden)el.innerHTML=`<b>⚠️ داده‌ها تازه نیستند.</b><div>${failed?'بعضی منابع جواب ندادند. اینترنت را بررسی کنید.':'در حال گرفتن دادهٔ تازه…'}</div>`+(store.at?`<div><span>آخرین دریافت کامل</span> <bdi>${new Date(store.at).toLocaleString(DLOC()+'-u-ca-persian',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</bdi></div>`:'')}
+setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='crypto'&&!typing())crypto_()},60000);
 $('botguide').innerHTML='<div class="sub"><span>این‌ها یعنی چه؟</span></div>'+guide.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 // نمایش فوری از حافظه
 try{if(store.candles){useCandles(store.candles);useTicks(store.ticks||[]);world=store.world||null;if(store.news)useNews(store.news);if(store.fear)useFear(store.fear);
- prices();drawMood();if(list)drawNews();stampTime()}}catch{coins=[];list=null}
+ prices();drawMood();if(list)drawNews();stampTime();warn()}}catch{coins=[];list=null}
 async function crypto_(force){if(busy||!force&&Date.now()-got<12e4)return;busy=true;$('refresh').disabled=true;$('p-crypto').classList.add('loading');
  if(!coins.length)$('coins').innerHTML=msg('در حال تحلیل…');if(!list)$('news').innerHTML=msg('در حال تحلیل…');
  const symbols=encodeURIComponent(JSON.stringify(BOTS.coins)),api='https://data-api.binance.vision/api/v3/';
@@ -162,12 +175,13 @@ async function crypto_(force){if(busy||!force&&Date.now()-got<12e4)return;busy=t
  const jobs=[
   Promise.allSettled(BOTS.coins.map(async s=>[s.replace('USDT',''),(await get(api+'klines?interval=1d&limit=120&symbol='+s)).map(c=>c.slice(0,6))])).then(r=>{const all=r.flatMap(x=>x.status==='fulfilled'?[x.value]:[]);
    if(all.length){keep('candles',all);useCandles(all);fresh++}prices()}),
-  get(api+'ticker/24hr?symbols='+symbols).then(t=>{const small=t.map(({symbol,highPrice,lowPrice,quoteVolume,count})=>({symbol,highPrice,lowPrice,quoteVolume,count}));keep('ticks',small);useTicks(small);if(coins.length&&!typing())drawCoins()}),
+  get(api+'ticker/24hr?symbols='+symbols).then(t=>{const small=t.map(({symbol,highPrice,lowPrice,quoteVolume,count,priceChangePercent})=>({symbol,highPrice,lowPrice,quoteVolume,count,priceChangePercent}));keep('ticks',small);useTicks(small);if(coins.length&&!typing())drawCoins()}),
   headlines().then(items=>{const small=items.slice(0,60).map(a=>({...a,description:a.description.slice(0,300)}));keep('news',small);useNews(small);fresh++;drawNews();drawVerdict()},()=>{if(!list){list=null;drawNews()}}),
   get('https://api.alternative.me/fng/?limit=30').then(d=>{keep('fear',d.data||[]);useFear(d.data||[]);drawMood()}),
   get('https://api.coingecko.com/api/v3/global').then(d=>{if(d.data?.total_market_cap){world=d.data;keep('world',world);drawMarket()}})];
  await Promise.allSettled(jobs);
- if(fresh){keep('at',Date.now());stampTime()}
+ if(fresh===2){keep('at',Date.now());stampTime()}
+ warn(fresh<2);
  if(fresh===2)got=Date.now();busy=false;$('refresh').disabled=false;$('p-crypto').classList.remove('loading')}
 // آماده‌سازی در پس‌زمینه، تا با باز کردن ربات همه‌چیز حاضر باشد
 setTimeout(()=>{if(navigator.onLine&&!document.hidden)crypto_()},1500);
@@ -181,11 +195,12 @@ $('opencrypto').onclick=()=>{go('crypto');crypto_()};
 
 // قیمت زنده هر ۱۰ ثانیه، فقط وقتی همین صفحه باز است
 async function live(){if(document.hidden||document.body.dataset.page!=='crypto'||!coins.length)return;
- try{const d=await get('https://data-api.binance.vision/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(BOTS.coins)));
-  for(const t of d){const sym=t.symbol.replace('USDT',''),c=coins.find(x=>x.sym===sym),v=+t.price;if(!c||!(v>0)||v===c.shown)continue;
+ try{const d=await get('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(BOTS.coins)));
+  for(const t of d){const sym=t.symbol.replace('USDT',''),c=coins.find(x=>x.sym===sym),v=+t.lastPrice;
+   if(t.priceChangePercent!=null){day[sym]={...day[sym],...t};document.querySelectorAll(`#coins [data-chg="${sym}"]`).forEach(e=>{const h=pct(+t.priceChangePercent);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}})}if(!c||!(v>0)||v===c.shown)continue;
    const way=v>(c.shown??c.price)?'flash-up':'flash-down';c.shown=v;
    document.querySelectorAll(`#coins [data-live="${sym}"]`).forEach(e=>{e.textContent=money(v);e.classList.remove('flash-up','flash-down');void e.offsetWidth;e.classList.add(way)})}
-  calc();depth()}catch{}}
+  calc();hold();depth()}catch{}}
 setInterval(live,10000);
 const bar=document.querySelector('meta[name=theme-color]'),plain=bar?.content;
 if(bar)new MutationObserver(()=>bar.content=document.body.dataset.page==='crypto'?(document.body.dataset.look==='light'?'#eef1fb':'#0a0f1f'):plain).observe(document.body,{attributeFilter:['data-page','data-look']});

@@ -358,6 +358,17 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 با پول قرضی یا پول خرج خانه وارد بازار نشوید. رمز و کد تأیید خود را به هیچ‌کس ندهید. هر کس سود تضمینی وعده بدهد، احتمالاً کلاهبردار است.|Don't trade with borrowed money or household money. Never give anyone your password or verification code. Anyone promising guaranteed profit is probably a scammer.|په پور یا د کور په خرڅ پیسو معامله مه کوئ. خپل پټنوم او تایید کوډ چا ته مه ورکوئ. هر څوک چې تضمیني ګټه ژمنه کړي، ښايي ټګ وي.
 🌙 شب|🌙 Night|🌙 شپه
 ☀️ روز|☀️ Day|☀️ ورځ
+دارایی من|My holdings|زما شتمني
+چقدر از این ارز دارم:|How much of this coin I have:|له دې اسعارو څومره لرم:
+قیمت خرید هر واحد (دلار):|Buy price per coin (USD):|د هر واحد د پېرلو بیه (ډالر):
+ارزش امروز|Value today|نننی ارزښت
+سود یا ضرر|Profit or loss|ګټه یا تاوان
+درصد|Percent|سلنه
+سود یا ضرر همهٔ ارزها|Profit or loss, all coins|د ټولو اسعارو ګټه یا تاوان
+⚠️ داده‌ها تازه نیستند.|⚠️ The data is not current.|⚠️ معلومات تازه نه دي.
+بعضی منابع جواب ندادند. اینترنت را بررسی کنید.|Some sources did not respond. Check your internet.|ځینو سرچینو ځواب ورنه کړ. انټرنېټ وګورئ.
+در حال گرفتن دادهٔ تازه…|Getting fresh data…|تازه معلومات اخیستل کېږي…
+آخرین دریافت کامل|Last full update|وروستی بشپړ تازه کول
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

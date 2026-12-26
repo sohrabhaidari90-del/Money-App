@@ -236,6 +236,14 @@ const D=`
 الحمرا|Alhambra|الحمرا
 ساگرادا فامیلیا|Sagrada Família|ساګرادا فامیلیا
 برج پیزا|Tower of Pisa|د پیزا برج
+اسکناس ایران|Iranian banknote|ایراني بانک نوټ
+اسکناس افغانی|Afghani banknote|افغانۍ بانک نوټ
+اسکناس دالر|Dollar banknote|د ډالر بانک نوټ
+اسکناس یورو|Euro banknote|د یورو بانک نوټ
+ربات تحلیل بازار|Market analysis bot|د بازار شننې روبوټ
+تحلیل هوشمند بازار مالی در به‌روزرسانی‌های بعدی اضافه می‌شود|Smart market analysis will arrive in a future update|د مالي بازار هوښیاره شننه به په راتلونکو تازه‌ګانو کې راشي
+به‌زودی|Coming soon|ژر راځي
+نرخ دستی|Manual rates|لاسي نرخ
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

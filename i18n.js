@@ -356,6 +356,8 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 محدودهٔ عادی حرکت قیمت است. بیرون رفتن از آن یعنی حرکت غیرعادی بوده است.|They mark the normal range of price movement. Leaving it means the move was unusual.|د بیې د عادي حرکت حد دی. ترې وتل غیرعادي حرکت دی.
 چند قانون ایمنی|A few safety rules|څو امنیتي اصول
 با پول قرضی یا پول خرج خانه وارد بازار نشوید. رمز و کد تأیید خود را به هیچ‌کس ندهید. هر کس سود تضمینی وعده بدهد، احتمالاً کلاهبردار است.|Don't trade with borrowed money or household money. Never give anyone your password or verification code. Anyone promising guaranteed profit is probably a scammer.|په پور یا د کور په خرڅ پیسو معامله مه کوئ. خپل پټنوم او تایید کوډ چا ته مه ورکوئ. هر څوک چې تضمیني ګټه ژمنه کړي، ښايي ټګ وي.
+🌙 شب|🌙 Night|🌙 شپه
+☀️ روز|☀️ Day|☀️ ورځ
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

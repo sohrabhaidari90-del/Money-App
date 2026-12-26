@@ -84,7 +84,7 @@ const guide=[['RSI چیست؟','سرعت بالا یا پایین رفتن قی�
 const dayOf=c=>{const v=parseFloat(day[c.sym]?.priceChangePercent);return Number.isFinite(v)?v:c.day};
 // در اندروید اپ بایننس باز می‌شود؛ اگر نصب نباشد، سایت آن
 const android=/Android/i.test(navigator.userAgent);
-const binanceLink=sym=>{const path=`www.binance.com/en/trade/${sym}_USDT`;return android?`intent://${path}#Intent;scheme=https;package=com.binance.dev;S.browser_fallback_url=${encodeURIComponent('https://'+path)};end`:'https://'+path};
+const binanceLink=sym=>{const path=`www.binance.com/en/trade/${sym}_USDT`;return android?`intent://app.binance.com/markets/markets#Intent;scheme=bnc;package=com.binance.dev;S.browser_fallback_url=${encodeURIComponent('https://'+path)};end`:'https://'+path};
 const money=v=>'$'+n(v,v<10?4:v<1000?2:0);
 const pct=v=>`<span dir="ltr" class="${v<0?'neg':'pos'}">${v<0?'▼':'▲'} ${n(Math.abs(v),1)}%</span>`;
 const GREEN='#2ee6a6',RED='#ff5d7a',GOLD='#ffc44d',BLUE='#5aa9ff';

@@ -1,0 +1,268 @@
+// چند زبان: متن اصلی برنامه فارسی است و برای انگلیسی و پشتو روی صفحه ترجمه می‌شود
+const LANG=(()=>{try{const l=localStorage.getItem('money-lang');return l==='en'||l==='ps'?l:'fa'}catch{return'fa'}})();
+const LOC={fa:'fa-IR',en:'en-US',ps:'fa-AF'}[LANG];
+document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';
+function startI18n(){
+if(LANG==='fa')return;
+// هر سطر: فارسی | انگلیسی | پشتو ؛ {} جای عدد یا نام است
+const D=`
+کیف پول من|My Wallet|زما بټوه
+کیف {}|{} wallet|د {} بټوه
+کیف‌های من|My wallets|زما بټوې
+کیف‌ها|Wallets|بټوې
+همهٔ کیف‌ها|All wallets|ټولې بټوې
+برای ارز بعدی صفحه را بکشید|Swipe for the next currency|د بلې اسعارو لپاره وښویوئ
+تومان|Toman|تومان
+افغانی|Afghani|افغانۍ
+دالر|Dollar|ډالر
+یورو|Euro|یورو
+پول موجود در حساب|Available balance|په حساب کې موجودې پیسې
+پنهان‌کردن مبلغ‌ها|Hide amounts|مبلغونه پټ کړئ
+امروز: +{} وارده  •  −{} مصرف|Today: +{} in  •  −{} out|نن: +{} راغلي  •  −{} مصرف
+تومان ایران|Iranian toman|ایراني تومان
+در حال بارگذاری…|Loading…|بارېږي…
+کل پول وارده|Total in|ټول راغلي
+کل مصرف|Total out|ټول مصرف
+پس‌انداز|Savings|سپما
+پول آمد|Money in|پیسې راغلې
+خرج کردم|I spent|خرڅ مې کړ
+قرض و طلب|Debts|پورونه
+آخرین ثبت‌ها|Latest entries|وروستۍ ثبتونې
+همه|All|ټول
+هنوز چیزی ثبت نشده. از دکمهٔ ➕ شروع کنید|Nothing yet. Start with the ➕ button|تر اوسه هیڅ نشته. له ➕ تڼۍ پیل وکړئ
+هنوز چیزی ثبت نشده. اولین پول وارده‌تان را بالا ثبت کنید|Nothing recorded yet.|تر اوسه هیڅ ثبت شوي نه دي
+هنوز چیزی ثبت نشده است|Nothing recorded yet|تر اوسه هیڅ ثبت شوي نه دي
+ثبت تراکنش|New transaction|نوې راکړه ورکړه
+ثبت جدید|New entry|نوې ثبتونه
+ویرایش|Edit|سمول
+درآمد|Income|عاید
+مصرف|Spending|مصرف
+مبلغ|Amount|مبلغ
+دسته|Category|ډله
+تاریخ|Date|نېټه
+توضیح (اختیاری)|Note (optional)|یادښت (اختیاري)
+توضیح (اختیاری|Note (optional)|یادښت (اختیاري)
+توضیح|Note|یادښت
+ثبت کن|Save|ثبت یې کړئ
+ذخیره تغییرات|Save changes|بدلونونه خوندي کړئ
+انصراف از ویرایش|Cancel editing|سمول لغوه کړئ
+≈ {} میلیون تومان|≈ {} million toman|≈ {} میلیونه تومان
+لطفاً مبلغ و تاریخ را وارد کنید|Please enter an amount and date|مهرباني وکړئ مبلغ او نېټه ولیکئ
+حقوق / مزد|Salary / wage|معاش / مزدوري
+کار روزانه|Daily work|ورځنی کار
+حواله / کمک|Transfer / help|حواله / مرسته
+فروش|Sales|خرڅلاو
+سایر|Other|نور
+خوراک|Food|خواړه
+کرایه خانه|Rent|د کور کرایه
+رفت‌وآمد|Transport|تګ راتګ
+موبایل و اینترنت|Phone & internet|موبایل او انټرنېټ
+لباس|Clothing|جامې
+دوا و درمان|Health|درمل او درملنه
+خانواده|Family|کورنۍ
+پس‌انداز عمومی|General savings|عمومي سپما
+برای خانه|For a home|د کور لپاره
+برای سفر|For travel|د سفر لپاره
+روز مبادا|Rainy day|د سختۍ ورځ
+برداشت از پس‌انداز|Withdraw savings|له سپما ایستل
+داشبورد|Dashboard|ډشبورډ
+ماه قبل|Previous month|تېره میاشت
+ماه بعد|Next month|راتلونکې میاشت
+درآمد ماه|Month income|د میاشتې عاید
+مصرف ماه|Month spending|د میاشتې مصرف
+پس‌انداز ماه|Month savings|د میاشتې سپما
+میانگین مصرف روزانه|Average daily spending|ورځنی منځنی مصرف
+تقسیم مصرف ماه|Monthly spending split|د میاشتې د مصرف وېش
+از درآمد خرج شده|of income spent|له عاید څخه مصرف شوی
+در این ماه مصرفی ثبت نشده|No spending this month|دا میاشت مصرف نشته
+شش ماه اخیر|Last six months|وروستۍ شپږ میاشتې
+هدف پس‌انداز|Savings goal|د سپما موخه
+هنوز هدفی تعیین نشده است|No goal set yet|تر اوسه موخه نه ده ټاکل شوې
+{} از {} {} ({}٪)|{} of {} {} ({}%)|{} له {} {} ({}٪)
+{} از {} {} ({}٪) 🎉 به هدف رسیدید!|{} of {} {} ({}%) 🎉 Goal reached!|{} له {} {} ({}٪) 🎉 موخې ته ورسېدئ!
+مبلغ هدف|Goal amount|د موخې مبلغ
+ذخیره|Save|خوندي کړئ
+هفت روز اخیر|Last seven days|وروستۍ اووه ورځې
+مصرف‌ها در کجا رفته؟|Where did it go?|مصرف چېرته شوی؟
+هنوز مصرفی ثبت نشده است|No spending yet|تر اوسه مصرف نشته
+بودجهٔ مصرف این ماه|This month's budget|د دې میاشتې بودیجه
+سقف مصرف ماهانه|Monthly limit|میاشتنی حد
+سقف مصرف ماه را تعیین کنید|Set a monthly limit|د میاشتې حد وټاکئ
+{} {} بیشتر از بودجه خرج شده|{} {} over budget|{} {} له بودیجې زیات مصرف شوي
+{} {} باقی مانده از {}|{} {} left of {}|{} {} پاتې له {}
+تحلیل هوشمند|Smart insights|هوښیاره شننه
+مصرف نسبت به ماه قبل {}٪ بیشتر است|Spending is {}% higher than last month|مصرف له تېرې میاشتې {}٪ زیات دی
+مصرف نسبت به ماه قبل {}٪ کمتر است|Spending is {}% lower than last month|مصرف له تېرې میاشتې {}٪ کم دی
+بزرگ‌ترین مصرف: {}، {} {}|Biggest expense: {}, {} {}|تر ټولو لوی مصرف: {}، {} {}
+مصرف این ماه از درآمد بیشتر شده|You spent more than you earned this month|دا میاشت مصرف له عاید زیات شو
+{}٪ درآمد این ماه پس‌انداز شده|{}% of this month's income saved|د دې میاشتې {}٪ عاید سپما شوی
+بعد از چند ثبت، تحلیل اینجا می‌آید|Insights appear after a few entries|له څو ثبتونو وروسته شننه دلته راځي
+طلب من|Owed to me|زما طلب
+قرض من|I owe|زما پور
+نام شخص|Person's name|د شخص نوم
+مبلغ به {}|Amount in {}|مبلغ په {}
+نوع|Type|ډول
+او به من بدهکار است|They owe me|هغه زما پوروړی دی
+من به او بدهکارم|I owe them|زه د هغه پوروړی یم
+من بدهکارم|I owe|زه پوروړی یم
+به من بدهکار است|Owes me|زما پوروړی دی
+ثبت|Save|ثبت
+تسویه|Settle|تصفیه
+حذف|Delete|ړنګول
+حذف؟|Delete?|ړنګ شي؟
+حذف شد|Deleted|ړنګ شو
+برگرداندن|Undo|بېرته راوړل
+هیچ قرض یا طلبی ثبت نشده است|No debts recorded|هیڅ پور ثبت شوی نه دی
+قرض و طلب در موجودی حساب نمی‌شود|Debts are not counted in the balance|پورونه په موجودۍ کې نه شمېرل کېږي
+تاریخچه|History|تاریخچه
+جستجو در توضیح و دسته|Search notes and categories|په یادښت او ډله کې لټون
+جستجو|Search|لټون
+فیلتر|Filter|فلټر
+تنظیمات|Settings|امستنې
+پوسته|Theme|بڼه
+ظاهر|Appearance|بڼه
+زبان|Language|ژبه
+روز|Light|ورځ
+شب|Dark|شپه
+خودکار|Auto|اتومات
+حالت شب و روز|Light or dark|د ورځې او شپې حالت
+امنیت|Security|امنیت
+معلومات و پشتیبان|Data and backup|معلومات او بک‌اپ
+تقویم|Calendar|جنتري
+برنامه|App|اپلیکېشن
+گذاشتن رمز|Set PIN|پټنوم کېږدئ
+برداشتن رمز|Remove PIN|پټنوم لرې کړئ
+قفل کن|Lock now|اوس یې قفل کړئ
+نصب اپ|Install app|اپ نصب کړئ
+دانلود پشتیبان|Download backup|بک‌اپ ډاونلوډ کړئ
+بازگرداندن پشتیبان|Restore backup|بک‌اپ بېرته راوړئ
+خروجی Excel|Export to Excel|Excel ته صادرول
+ماه‌ها: ایرانی|Month names: Iranian|د میاشتو نومونه: ایراني
+ماه‌ها: افغانی|Month names: Afghan|د میاشتو نومونه: افغاني
+فعال کردن اثر انگشت|Turn on fingerprint|د ګوتې نښه فعاله کړئ
+خاموش کردن اثر انگشت|Turn off fingerprint|د ګوتې نښه بنده کړئ
+اثر انگشت|Fingerprint|د ګوتې نښه
+اثر انگشت فعال شد|Fingerprint is on|د ګوتې نښه فعاله شوه
+اثر انگشت خاموش شد|Fingerprint is off|د ګوتې نښه بنده شوه
+اثر انگشت فعال نشد|Couldn't turn on fingerprint|د ګوتې نښه فعاله نه شوه
+اثر انگشت تأیید نشد. دوباره بزنید یا رمز را بنویسید|Fingerprint not confirmed. Try again or enter your PIN|د ګوتې نښه تایید نه شوه. بیا هڅه وکړئ یا پټنوم ولیکئ
+باز کردن با اثر انگشت|Unlock with fingerprint|په ګوتې نښه پرانیستل
+معلومات فقط روی همین گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید|Data is stored only on this phone. Back it up now and then|معلومات یوازې په همدې موبایل کې دي. کله ناکله بک‌اپ واخلئ
+پشتیبان بگیرید|Back up your data|بک‌اپ واخلئ
+ثبت‌ها فقط روی همین گوشی است. اگر گوشی گم شود، از بین می‌رود|Entries exist only on this phone. If it is lost, they are gone|ثبتونه یوازې په دې موبایل کې دي. که ورک شي، له منځه ځي
+صفحه‌ها|Pages|پاڼې
+خانه|Home|کور
+صبح بخیر|Good morning|سهار مو پخیر
+روز بخیر|Good day|ورځ مو پخیر
+شب بخیر|Good evening|ماښام مو پخیر
+ذخیره فقط در همین دستگاه|Saved on this device only|یوازې په همدې وسیله کې خوندي
+ذخیره خصوصی در حساب شما|Saved privately in your account|ستاسو په حساب کې خوندي
+اتصال کند است…|Slow connection…|اړیکه ورو ده…
+ذخیره نشد. اینترنت را بررسی کنید و دوباره امتحان کنید|Not saved. Check your internet and try again|خوندي نه شو. انټرنېټ وګورئ
+ذخیره نشد|Not saved|خوندي نه شو
+این مرورگر معلومات را نگه نمی‌دارد|This browser doesn't keep data|دا براوزر معلومات نه ساتي
+پشتیبان بازگردانده شد|Backup restored|بک‌اپ بېرته راغی
+این فایل خوانده نشد|Couldn't read this file|دا فایل ونه لوستل شو
+تغییر ذخیره شد|Change saved|بدلون خوندي شو
+ثبت شد|Saved|ثبت شو
+نرخ ارز|Exchange rates|د اسعارو نرخ
+نرخ|Rate|نرخ
+ذخیرهٔ دستی|Save manually|په لاس خوندي کړئ
+نرخ فعلی|Current rates|اوسنی نرخ
+نرخ بازار آزاد از tgju (priceto.day). افغانی از نرخ جهانی دالر حساب می‌شود|Free-market rate from tgju (priceto.day). Afghani uses the global dollar rate|د ازاد بازار نرخ له tgju. افغانۍ د ډالر له نړیوال نرخه
+نرخ بازار آزاد از tgju (priceto.day)، {}. افغانی از نرخ جهانی دالر حساب می‌شود|Free-market rate from tgju (priceto.day), {}. Afghani uses the global dollar rate|د ازاد بازار نرخ له tgju، {}. افغانۍ د ډالر له نړیوال نرخه
+نرخ دستی، آخرین تغییر: {}|Manual rates, last changed: {}|لاسي نرخ، وروستی بدلون: {}
+نرخ روز از اینترنت گرفته می‌شود|Today's rates are fetched online|د ورځې نرخ له انټرنېټ اخیستل کېږي
+نرخ {} · منبع: tgju|Rate of {} · source: tgju|د {} نرخ · سرچینه: tgju
+دیدن نرخ‌ها در سایت tgju|See rates on tgju|نرخونه په tgju کې وګورئ
+در حال گرفتن نرخ…|Fetching rates…|نرخ اخیستل کېږي…
+نرخ گرفته نشد. بعداً دوباره امتحان کنید|Couldn't get rates. Try again later|نرخ وانخیستل شو. وروسته بیا هڅه وکړئ
+نرخ‌ها تازه شد|Rates updated|نرخونه تازه شول
+بعضی نرخ‌ها گرفته نشد|Some rates were not fetched|ځینې نرخونه وانخیستل شول
+نرخ‌ها ذخیره شد|Rates saved|نرخونه خوندي شول
+برای دیدن مجموع، نرخ {} را در تنظیمات وارد کنید|Enter the {} rate in Settings to see the total|د ټولټال لپاره د {} نرخ په امستنو کې ولیکئ
+برای دیدن جمع همه، نرخ {} را در تنظیمات وارد کنید|Enter the {} rate in Settings to see the total|د ټولټال لپاره د {} نرخ په امستنو کې ولیکئ
+{} و {}|{} and {}|{} او {}
+مجموع همهٔ ارزها ≈|All currencies ≈|ټول اسعار ≈
+با پس‌انداز ≈|With savings ≈|له سپما سره ≈
+جمع همهٔ کیف‌ها (بدون پس‌انداز)|All wallets (without savings)|ټولې بټوې (پرته له سپما)
+جمع همهٔ کیف‌ها (بدون پس‌انداز|All wallets (without savings)|ټولې بټوې (پرته له سپما)
+خالی|Empty|خالي
+{} ثبت|Entries: {}|{} ثبتونه
+عکس‌ها از Wikimedia Commons|Photos from Wikimedia Commons|عکسونه له Wikimedia Commons
+در Safari دکمهٔ اشتراک‌گذاری را بزنید، بعد «Add to Home Screen»|In Safari tap Share, then “Add to Home Screen”|په Safari کې Share او بیا «Add to Home Screen» ووهئ
+در Chrome منوی سه‌نقطه ⋮ را باز کنید و «نصب برنامه» یا «Add to Home screen» را بزنید. اگر قبلاً نصب کرده‌اید، آیکن آن در فهرست برنامه‌های گوشی است|In Chrome open the ⋮ menu and tap “Install app” or “Add to Home screen”. If already installed, find its icon among your apps|په Chrome کې ⋮ مینو خلاصه کړئ او «Add to Home screen» ووهئ
+رمز|PIN|پټنوم
+رمز ورود|Enter PIN|پټنوم ولیکئ
+رمز تازه بسازید|Create a new PIN|نوی پټنوم جوړ کړئ
+رمز را دوباره بنویسید|Repeat the PIN|پټنوم بیا ولیکئ
+رمز فعلی را بنویسید|Enter your current PIN|اوسنی پټنوم ولیکئ
+۴ تا ۱۲ رقم. آن را فراموش نکنید|4 to 12 digits. Don't forget it|۴ تر ۱۲ عدده. هېر یې نه کړئ
+رمز باید ۴ تا ۱۲ رقم باشد|The PIN must be 4 to 12 digits|پټنوم باید ۴ تر ۱۲ عدده وي
+دو رمز یکی نبود. دوباره بسازید|PINs didn't match. Try again|پټنومونه یو شان نه وو
+رمز ذخیره نشد|PIN not saved|پټنوم خوندي نه شو
+چند بار اشتباه شد. ۳۰ ثانیه صبر کنید|Too many tries. Wait 30 seconds|ډېرې غلطۍ. ۳۰ ثانیې صبر وکړئ
+رمز اشتباه است|Wrong PIN|پټنوم غلط دی
+تأیید|Confirm|تایید
+انصراف|Cancel|لغوه
+رمز را فراموش کرده‌ام|I forgot my PIN|پټنوم مې هېر شوی
+همهٔ ثبت‌ها پاک می‌شود. برای تأیید دوباره بزنید|All entries will be erased. Tap again to confirm|ټول ثبتونه پاکېږي. د تایید لپاره بیا ووهئ
+تخت جمشید|Persepolis|تخت جمشید
+میدان نقش جهان|Naqsh-e Jahan Square|د نقش جهان میدان
+برج آزادی|Azadi Tower|د ازادۍ برج
+مسجد نصیرالملک|Nasir-ol-Molk Mosque|د نصیرالملک جومات
+ارگ بم|Arg-e Bam|د بم کلا
+کاخ گلستان|Golestan Palace|د ګلستان ماڼۍ
+آرامگاه کوروش|Tomb of Cyrus|د کوروش مقبره
+منار جام|Minaret of Jam|د جام منار
+روضهٔ مزار شریف|Blue Mosque, Mazar|د مزار شریف روضه
+ارگ هرات|Herat Citadel|د هرات کلا
+بند امیر|Band-e Amir|بند امیر
+قصر دارالامان|Darul Aman Palace|دارالامان ماڼۍ
+باغ بابر|Gardens of Babur|د بابر باغ
+مسجد جامع هرات|Great Mosque of Herat|د هرات جامع جومات
+بامیان|Bamyan|بامیان
+مجسمهٔ آزادی|Statue of Liberty|د ازادۍ مجسمه
+کوه راشمور|Mount Rushmore|د راشمور غر
+کاخ سفید|White House|سپینه ماڼۍ
+تالار استقلال|Independence Hall|د خپلواکۍ تالار
+پل گلدن گیت|Golden Gate Bridge|ګولډن ګېټ پل
+کنگرهٔ آمریکا|US Capitol|د امریکا کانګرس
+یادبود لینکلن|Lincoln Memorial|د لینکلن یادګار
+کولوسئوم|Colosseum|کولوسیوم
+برج ایفل|Eiffel Tower|ایفل برج
+پارتنون|Parthenon|پارتنون
+دروازهٔ براندنبورگ|Brandenburg Gate|د براندنبورګ دروازه
+الحمرا|Alhambra|الحمرا
+ساگرادا فامیلیا|Sagrada Família|ساګرادا فامیلیا
+برج پیزا|Tower of Pisa|د پیزا برج
+{}: {}٪|{}: {}%|{}: {}٪`;
+const at=LANG==='en'?1:2,exact={},patterns=[];
+// هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
+const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);
+for(const line of D.trim().split('\n')){const p=line.split('|');
+ if(p[0].includes('{}'))patterns.push([new RegExp('^'+p[0].replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{\}/g,'([\\s\\S]+?)').replace(/\s+/g,'\\s+')+'$'),p[at]]);
+ else{const k=core(p[0])[2],v=core(p[at])[2];exact[p[0]]=p[at];if(!(k in exact))exact[k]=v}}
+patterns.sort((a,b)=>b[0].source.length-a[0].source.length);
+const latin=s=>LANG==='en'?s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٪/g,'%').replace(/،/g,',').replace(/[←→]/g,a=>a==='←'?'→':'←'):s;
+function tr(text,deep=0){const s=text.trim();if(!s)return text;
+ let out=exact[s];
+ // جمله‌های عدددار پیش از تک‌کلمه‌ها، تا «۲ ثبت» با دکمهٔ «ثبت» اشتباه نشود
+ if(out===undefined&&deep<2)for(const [re,to] of patterns){const m=s.replace(/^[^\p{L}\p{N}≈+−-]+/u,'').replace(/\.$/,'').match(re);
+  if(m){let k=1;out=to.replace(/\{\}/g,()=>latin(tr(m[k++],deep+1)));break}}
+ if(out===undefined){const m=core(s);if(m&&m[2]&&exact[m[2]]!==undefined)out=latin(m[1])+exact[m[2]]+latin(m[3])}
+ return out===undefined?text:text.replace(s,()=>out)}
+function node(n){const p=n.parentElement;if(!p||p.closest('script,style,svg,[data-raw]'))return;
+ const mid=p.closest('.mid');let out;
+ // نام اشخاص و توضیح‌های خود کاربر ترجمه نمی‌شود
+ if(mid&&p===mid){if(p.closest('.debt'))return;const [c,...rest]=n.data.split(' · ');out=[tr(c),...rest].join(' · ')}
+ else{if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;out=tr(n.data)}
+ if(out!==n.data)n.data=out}
+const ATTR=['placeholder','aria-label','title'];
+function walk(root){if(root.nodeType===3)return node(root);if(root.nodeType!==1)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),all=[];while(w.nextNode())all.push(w.currentNode);all.forEach(node);
+ for(const el of [root,...root.querySelectorAll('[placeholder],[aria-label],[title]')])for(const a of ATTR){const v=el.getAttribute(a);if(v){const t=tr(v);if(t!==v)el.setAttribute(a,t)}}}
+walk(document.body);document.title=tr(document.title);
+new MutationObserver(l=>l.forEach(r=>{if(r.type==='childList')r.addedNodes.forEach(n=>n.isConnected&&walk(n));else if(r.type==='characterData')node(r.target);else walk(r.target)}))
+ .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+}

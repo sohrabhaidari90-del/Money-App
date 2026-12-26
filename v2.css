@@ -1,0 +1,53 @@
+/* فونت داخل خود برنامه؛ بدون اینترنت هم همین است */
+@font-face{font-family:VazirApp;src:url(fonts/vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}
+body,button,input,select{font-family:VazirApp,Tahoma,sans-serif}
+/* رنگ‌های ملایم */
+:root,:root[data-theme=light]{--bg:#f1f1f5;--acc:#56699c;--in:#3d7a5c;--out:#a85560;--save:#8a6a35;--g1:#ccd3e6;--g2:#e6d6dd;--g3:#d3e2e2}
+:root[data-theme=dark]{--bg:#121318;--acc:#9aabd8;--in:#7fbc9d;--out:#d8919a;--save:#cfae78;--g1:#242a42;--g2:#33232e;--g3:#1a3034}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121318;--acc:#9aabd8;--in:#7fbc9d;--out:#d8919a;--save:#cfae78;--g1:#242a42;--g2:#33232e;--g3:#1a3034}}
+body::after{display:none}
+body[data-cur=T]{--tint:#6e6a9e}body[data-cur=AFN]{--tint:#557f70}body[data-cur=USD]{--tint:#587595}body[data-cur=EUR]{--tint:#97805c}
+#wlist .wallet[data-w=T]{--tint:#6e6a9e}#wlist .wallet[data-w=AFN]{--tint:#557f70}#wlist .wallet[data-w=USD]{--tint:#587595}#wlist .wallet[data-w=EUR]{--tint:#97805c}
+nav .fab,.go,#p-wallets #install,.sitebtn{background:var(--acc)!important;box-shadow:none!important}
+:root[data-theme=dark] :is(.go,#install){color:#14161f}
+.kpi{filter:saturate(.55)}
+/* بالای صفحه: دکمه‌های کوچک زیبا */
+#curs button,#back,#themeq,#hello,#nowdate,#p-wallets #install{border-radius:999px;border:1px solid var(--edge);background:var(--glass);box-shadow:0 2px 8px #1a1f3c14}
+#hello,#nowdate{display:inline-block;padding:1px 12px;font-size:11px;font-weight:600}#nowdate{margin-top:4px}
+#themeq{width:40px;height:40px;display:inline-grid;place-items:center}
+#back{padding:6px 16px}
+#curs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme=dark] #curs button[aria-pressed=true]{color:#14161f}
+/* کیف‌ها: یک عکس بزرگ در هر صفحه، با سواپ */
+.whead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.whead h1{margin:0 4px}
+#p-wallets #install{width:auto;margin:0;padding:6px 14px;font-size:12px}
+#wlist{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -12px;padding:0 12px;scroll-padding:0 12px;overscroll-behavior-x:contain}
+#wlist::-webkit-scrollbar{display:none}
+#wlist .wallet{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:340px;border-radius:30px;align-items:flex-start;text-align:start;padding:16px}
+#wlist .wallet:active{transform:none}
+#wlist .photo::after{inset:55% 0 0;background:linear-gradient(transparent,#0009)}
+#wlist .photo em{font-size:90px;opacity:.35;padding:0}
+.photo i{display:none}
+#wlist .place{inset:14px auto auto auto;inset-inline-start:14px;max-width:80%;font-size:12px;padding:4px 12px;background:#0006}
+.corner{position:relative;display:flex;flex-direction:column;align-items:flex-start;max-width:100%;padding:6px 14px;border-radius:18px;background:#0005;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#wlist .corner .wname{font-size:11px;font-weight:600;opacity:.9}
+#wlist .corner b.amt{font-size:17px;padding:0}
+#wlist .corner small{font-size:10px}
+#dots{display:flex;justify-content:center;gap:6px;margin:10px 0}
+#dots i{width:7px;height:7px;border-radius:9px;background:var(--mute);opacity:.35;transition:.25s}
+#dots i.on{width:20px;opacity:1;background:var(--acc)}
+/* تنظیمات */
+.group h2{margin:16px 6px 6px;font-size:12px;color:var(--mute)}
+.group .card{margin:0;padding:10px}.group .tabs{margin:0}
+.tools.list{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0}
+.tools.list>*{display:flex;align-items:center;gap:12px;width:100%;padding:12px 6px;font-size:14px;text-align:start;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;box-shadow:none!important}
+.tools.list>*::after{content:"‹";margin-inline-start:auto;color:var(--mute);font-size:18px}
+html[dir=ltr] .tools.list>*::after{content:"›"}
+.tools.list>:last-child{border-bottom:0!important}.tools.list>[hidden]{display:none}
+.group .ico{width:1.4em;height:1.4em}
+/* چپ به راست */
+html[dir=ltr] #themeq~#nowdate,html[dir=ltr] #p-home .top>div:last-child{text-align:right!important}
+html[dir=ltr] #legend i{margin:0 6px 0 0}
+.ico{filter:saturate(.7)}
+.corner b.amt{font-variant-numeric:normal}
+#p-home .top>div:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:2px}

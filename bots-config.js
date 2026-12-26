@@ -1,7 +1,5 @@
 // تنظیمات ربات‌ها: برای به‌روزرسانی، فقط همین فایل را تغییر دهید
 const BOTS={
- leagues:[['eng.1','انگلستان'],['esp.1','اسپانیا'],['ita.1','ایتالیا'],['ger.1','آلمان'],['fra.1','فرانسه'],['uefa.champions','لیگ قهرمانان']],
- homeBoost:1.12, days:10,
  coins:['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT'],
  // خبرها از فید رسمی سایت‌ها؛ rss2json فقط فید را برای مرورگر قابل خواندن می‌کند
  rss:'https://api.rss2json.com/v1/api.json?rss_url=',

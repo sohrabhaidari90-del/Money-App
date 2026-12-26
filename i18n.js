@@ -244,27 +244,10 @@ const D=`
 تحلیل هوشمند بازار مالی در به‌روزرسانی‌های بعدی اضافه می‌شود|Smart market analysis will arrive in a future update|د مالي بازار هوښیاره شننه به په راتلونکو تازه‌ګانو کې راشي
 به‌زودی|Coming soon|ژر راځي
 نرخ دستی|Manual rates|لاسي نرخ
-ربات تحلیل فوتبال|Football analysis bot|د فوټبال شننې روبوټ
-بازی‌های پیش‌رو و احتمال برد، مساوی و باخت|Upcoming games with win, draw and loss chances|راتلونکې لوبې او د ګټلو، مساوي او بایللو احتمال
 ربات خبر ارز دیجیتال|Crypto news bot|د کریپټو خبرونو روبوټ
 خبرهای اثرگذار بر بازار، قیمت و حال‌وهوای بازار|Market-moving news, prices and mood|اغېزناک خبرونه، بیې او د بازار حالت
-پیش‌بینی آماری از روی گل‌های این فصل است. مصدومیت و ترکیب تیم را نمی‌داند و تضمین نیست. برای شرط‌بندی به آن تکیه نکنید.|A statistical estimate from this season's goals. It knows nothing of injuries or line-ups and guarantees nothing. Don't rely on it for betting.|دا د دې فصل له ګولونو احصایوي اټکل دی، تضمین نه دی. په شرط کې پرې تکیه مه کوئ.
 تأثیر خبر از روی کلمه‌های کلیدی حدس زده می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.|News impact is guessed from keywords and may be wrong. This is not financial advice.|د خبر اغېز له کلیدي کلمو اټکل کېږي او ښايي غلط وي. دا مالي مشوره نه ده.
-انگلستان|England|انګلستان
-اسپانیا|Spain|هسپانیه
-ایتالیا|Italy|ایټالیا
-آلمان|Germany|جرمني
-فرانسه|France|فرانسه
-لیگ قهرمانان|Champions League|د اتلانو لیګ
-برد میزبان|Home win|کوربه ګټي
-مساوی|Draw|مساوي
-برد مهمان|Away win|مېلمه ګټي
-نتیجهٔ محتمل|Likely score|احتمالي پایله
-بیش از ۲٫۵ گل|Over 2.5 goals|له ۲٫۵ ګولونو زیات
-داده برای پیش‌بینی کافی نیست.|Not enough data to predict.|د اټکل لپاره معلومات کافي نه دي.
 در حال تحلیل…|Analyzing…|شننه روانه ده…
-در روزهای نزدیک بازی‌ای نیست.|No games in the coming days.|په نږدې ورځو کې لوبه نشته.
-داده گرفته نشد. اینترنت را بررسی کنید و دوباره بزنید.|Couldn't load data. Check your internet and tap again.|معلومات وانخیستل شول.
 شاخص ترس و طمع|Fear & Greed index|د وېرې او حرص شاخص
 ترس شدید|Extreme fear|سخته وېره
 ترس|Fear|وېره

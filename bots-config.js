@@ -1,6 +1,7 @@
 // تنظیمات ربات‌ها: برای به‌روزرسانی، فقط همین فایل را تغییر دهید
 const BOTS={
  coins:['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT'],
+ names:{BTC:'bitcoin|btc\\b',ETH:'ethereum|ether\\b|eth\\b',BNB:'bnb\\b|binance',SOL:'solana|sol\\b'},
  // خبرها از فید رسمی سایت‌ها؛ rss2json فقط فید را برای مرورگر قابل خواندن می‌کند
  rss:'https://api.rss2json.com/v1/api.json?rss_url=',
  news:[['CoinDesk','https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml'],['Cointelegraph','https://cointelegraph.com/rss']],

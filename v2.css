@@ -86,7 +86,9 @@ html[dir=ltr] #legend i{margin:0 6px 0 0}
 .botcard{display:flex;align-items:center;gap:12px;width:100%;text-align:start}
 .botcard .face{width:68px;height:68px}
 body[data-page=crypto] #curs{display:none}
-.coins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.coinbox{margin:0;display:flex;flex-direction:column;align-items:center}
+.coinbox .between,.verdict .between{margin:3px 0}.sym{font-size:17px}
+.explain{font-size:11px;background:var(--line);border-radius:12px;padding:5px 10px;margin:5px 0}
+#refresh{width:100%;font-weight:700}
 .pos{color:var(--in)}.neg{color:var(--out)}
 .news{display:block;color:inherit;text-decoration:none}.news b{display:block;font-size:13px;text-align:left}
 .tags{display:flex;gap:6px;margin-bottom:6px}.tags em{font-style:normal;font-size:10px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--line)}

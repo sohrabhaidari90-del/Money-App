@@ -246,7 +246,6 @@ const D=`
 نرخ دستی|Manual rates|لاسي نرخ
 ربات خبر ارز دیجیتال|Crypto news bot|د کریپټو خبرونو روبوټ
 خبرهای اثرگذار بر بازار، قیمت و حال‌وهوای بازار|Market-moving news, prices and mood|اغېزناک خبرونه، بیې او د بازار حالت
-تأثیر خبر از روی کلمه‌های کلیدی حدس زده می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.|News impact is guessed from keywords and may be wrong. This is not financial advice.|د خبر اغېز له کلیدي کلمو اټکل کېږي او ښايي غلط وي. دا مالي مشوره نه ده.
 در حال تحلیل…|Analyzing…|شننه روانه ده…
 شاخص ترس و طمع|Fear & Greed index|د وېرې او حرص شاخص
 ترس شدید|Extreme fear|سخته وېره
@@ -262,6 +261,37 @@ const D=`
 فعلاً خبر اثرگذاری پیدا نشد.|No impactful news right now.|اوس مهم خبر نشته.
 خبرها گرفته نشد. اینترنت را بررسی کنید و دوباره باز کنید.|Couldn't load news. Check your internet and reopen.|خبرونه وانخیستل شول.
 منبع داده|Data source|د معلوماتو سرچینه
+تحلیل از روی قیمت گذشته و کلمه‌های خبر ساخته می‌شود و ممکن است اشتباه باشد. این توصیهٔ مالی نیست.|The analysis is built from past prices and news keywords and may be wrong. This is not financial advice.|شننه د تېرو بیو او د خبر له کلمو جوړېږي او ښايي غلطه وي. دا مالي مشوره نه ده.
+تازه‌سازی تحلیل|Refresh analysis|شننه تازه کړئ
+۲۴ ساعت|24 hours|۲۴ ساعته
+۷ روز|7 days|۷ ورځې
+روند|Trend|لوری
+صعودی|Rising|پورته
+نزولی|Falling|ښکته
+بدون روند روشن|No clear trend|روښانه لوری نشته
+قدرت حرکت (RSI)|Momentum (RSI)|د حرکت ځواک (RSI)
+خیلی سریع بالا رفته است؛ احتمال برگشت یا توقف هست.|It rose very fast; a pullback or pause is possible.|ډېر ژر پورته شوی؛ ښايي بېرته راشي یا ودرېږي.
+خیلی سریع پایین آمده است؛ احتمال برگشت یا توقف هست.|It fell very fast; a bounce or pause is possible.|ډېر ژر ښکته شوی؛ ښايي بېرته راشي یا ودرېږي.
+سرعت حرکت قیمت عادی است.|The price is moving at a normal pace.|د بیې حرکت عادي دی.
+کف ۳۰ روز|30-day low|د ۳۰ ورځو ټیټه بیه
+سقف ۳۰ روز|30-day high|د ۳۰ ورځو لوړه بیه
+نوسان روزانه|Daily swing|ورځنی بدلون
+زیاد|High|ډېر
+متوسط|Medium|منځنی
+کم|Low|لږ
+جمع‌بندی بازار|Market summary|د بازار لنډیز
+بیشتر مثبت|Mostly positive|ډېر مثبت
+بیشتر منفی|Mostly negative|ډېر منفي
+نامشخص|Unclear|نامعلوم
+خبرها: {} مثبت، {} منفی|News: {} positive, {} negative|خبرونه: {} مثبت، {} منفي
+روند قیمت: {} صعودی، {} نزولی|Price trend: {} rising, {} falling|د بیې لوری: {} پورته، {} ښکته
+خبرها یا روند قیمت فعلاً به سمت بالا اشاره دارند. این تضمین ادامهٔ رشد نیست.|News or price trends point upward for now. This does not guarantee further gains.|خبرونه یا د بیې لوری اوس پورته خوا ښيي. دا د نورې ودې تضمین نه دی.
+خبرها یا روند قیمت فعلاً به سمت پایین اشاره دارند. عجله نکنید.|News or price trends point downward for now. Don't rush.|خبرونه یا د بیې لوری اوس ښکته خوا ښيي. بیړه مه کوئ.
+نشانه‌ها با هم نمی‌خوانند. صبر کردن هم یک تصمیم است.|The signals disagree. Waiting is also a decision.|نښې سره نه سمېږي. انتظار هم یوه پرېکړه ده.
+همین حالا|Just now|همدا اوس
+{} ساعت پیش|{} h ago|{} ساعته مخکې
+{} روز پیش|{} d ago|{} ورځې مخکې
+قیمت‌ها گرفته نشد.|Couldn't load prices.|بیې وانخیستل شوې.
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

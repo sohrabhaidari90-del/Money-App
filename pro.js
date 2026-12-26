@@ -1,3 +1,5 @@
+// عکسی که باز نشود پنهان می‌شود (بدون کد داخل HTML، به‌خاطر سیاست امنیتی)
+addEventListener('error',e=>{const f=e.target?.dataset?.fail;if(f==='hide')e.target.hidden=true;else if(f==='remove')e.target.remove()},true);
 (()=>{
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{$('status').textContent='⚠️ ذخیره نشد.';return false}};
@@ -140,12 +142,12 @@ setInterval(()=>{if(document.hidden||$('p-wallets').hidden)return;turn++;
 credits();addEventListener('online',getPhotos);
 function wallets(){
  const data=Object.keys(CUR).map(c=>{const l=all.filter(x=>x.cur===c),t=k=>l.filter(x=>x.type===k).reduce((a,x)=>a+signed(x),0),i=t('in'),o=t('out'),v=t('save');return{c,i,o,v,b:i-o-v,n:l.length}});
- const cards=data.map(w=>{const p=photoOf(w.c);return `<button type="button" class="wallet" data-w="${w.c}"><span class="photo"><em>${CUR[w.c].s}</em><img crossorigin="anonymous" alt="" ${p?`src="${p.url}"`:'hidden'} onerror="this.hidden=true"><i>${CUR[w.c].s}</i><span class="place">${p?p.name:''}</span></span><span class="corner"><span class="wname">${CUR[w.c].n}</span><b class="amt" dir="ltr">${money(w.b,w.c)}</b><small>${w.v?`پس‌انداز <span class="amt">${money(w.v,w.c)}</span>`:w.n?w.n.toLocaleString(LOC)+' ثبت':'خالی'}</small></span></button>`});
+ const cards=data.map(w=>{const p=photoOf(w.c);return `<button type="button" class="wallet" data-w="${w.c}"><span class="photo"><em>${CUR[w.c].s}</em><img crossorigin="anonymous" alt="" ${p?`src="${p.url}"`:'hidden'} data-fail="hide"><i>${CUR[w.c].s}</i><span class="place">${p?p.name:''}</span></span><span class="corner"><span class="wname">${CUR[w.c].n}</span><b class="amt" dir="ltr">${money(w.b,w.c)}</b><small>${w.v?`پس‌انداز <span class="amt">${money(w.v,w.c)}</span>`:w.n?w.n.toLocaleString(LOC)+' ثبت':'خالی'}</small></span></button>`});
  // فقط متن‌ها تازه می‌شود تا جای سواپ و عکس نپرد
  const box0=$('wlist');if(!box0.children.length){box0.innerHTML=cards.join('');$('dots').innerHTML=cards.map(()=>'<i></i>').join('');mark()}
  else{const t=document.createElement('template');t.innerHTML=cards.join('');[...box0.children].forEach((el,k)=>el.querySelector('.corner').replaceWith(t.content.children[k].querySelector('.corner')))}
  // تابلوی نرخ با عکس اسکناس هر کشور
- const note=c=>{const p=photos[NOTES[c]];return `<span class="note"><em>${CUR[c].s}</em>${p?`<img crossorigin="anonymous" alt="" src="${p.url}" onerror="this.remove()">`:''}</span>`};
+ const note=c=>{const p=photos[NOTES[c]];return `<span class="note"><em>${CUR[c].s}</em>${p?`<img crossorigin="anonymous" alt="" src="${p.url}" data-fail="remove">`:''}</span>`};
  const html=`<div class="rhead">${note('T')}<span><b>نرخ ارز</b><small>${rates.auto&&rates.src?`نرخ ${shDate(rates.src)} · منبع: tgju`:rates.at?'نرخ دستی':'نرخ روز از اینترنت گرفته می‌شود.'}</small></span>`+'<a class="sitebtn" href="https://www.tgju.org/" target="_blank" rel="noopener" aria-label="دیدن نرخ‌ها در سایت tgju" title="دیدن نرخ‌ها در سایت tgju"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>'+`</div>`+others.map((c,k)=>`<div class="rrow" data-w="${c}" style="--n:${k}">${note(c)}<span class="rname">${(1).toLocaleString(LOC)} ${CUR[c].n}</span><span class="rval"><b>${rateOf(c)?money(rateOf(c),'T'):'—'}</b><small>تومان</small></span></div>`).join('');
  // فقط وقتی چیزی عوض شده، تا انیمیشن از سر شروع نشود
  if(html!==ratesHtml){ratesHtml=html;$('wrates').innerHTML=html}

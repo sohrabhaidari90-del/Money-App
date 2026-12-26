@@ -370,6 +370,8 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 بعضی منابع جواب ندادند. اینترنت را بررسی کنید.|Some sources did not respond. Check your internet.|ځینو سرچینو ځواب ورنه کړ. انټرنېټ وګورئ.
 در حال گرفتن دادهٔ تازه…|Getting fresh data…|تازه معلومات اخیستل کېږي…
 آخرین دریافت کامل|Last full update|وروستی بشپړ تازه کول
+© ۲۰۲۶ sohrabhaidari90-del. همهٔ حقوق محفوظ است.|© 2026 sohrabhaidari90-del. All rights reserved.|© ۲۰۲۶ sohrabhaidari90-del. ټول حقونه خوندي دي.
+چند بار اشتباه شد. کمی صبر کنید.|Too many wrong attempts. Wait a while.|څو ځله غلط شو. لږ صبر وکړئ.
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

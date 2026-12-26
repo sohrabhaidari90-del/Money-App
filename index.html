@@ -2,6 +2,9 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://upload.wikimedia.org; connect-src 'self' https://api.priceto.day https://cdn.jsdelivr.net https://en.wikipedia.org https://upload.wikimedia.org https://api.rss2json.com https://data-api.binance.vision https://api.alternative.me https://api.coingecko.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="sohrabhaidari90-del">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>کیف پول من</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -179,137 +182,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <button data-go="add" class="fab" aria-label="ثبت جدید">➕</button>
 <button data-go="hist">📜<span>تاریخچه</span></button><button data-go="set">⚙<span>تنظیمات</span></button></nav>
 <script src="i18n.js"></script>
-<script>
-const DLOC=()=>LANG==='fa'?cal:LOC;
-const $=id=>document.getElementById(id);
-const CATS={in:['حقوق / مزد','کار روزانه','حواله / کمک','فروش','سایر'],out:['خوراک','کرایه خانه','رفت‌وآمد','موبایل و اینترنت','لباس','دوا و درمان','خانواده','سایر'],save:['پس‌انداز عمومی','برای خانه','برای سفر','روز مبادا','برداشت از پس‌انداز']};
-const ICON={in:'📥',out:'🛒',save:'🏦'};
-let items=[],goal=0,type='in',editing=null,store=null,cal='fa-IR',seen=null,downloads=null;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CUR={T:{n:'تومان',s:'ت'},AFN:{n:'افغانی',s:'؋'},USD:{n:'دالر',s:'$',d:1},EUR:{n:'یورو',s:'€',d:1}};
-let cur='T',all=[],goals={};try{const c=localStorage.getItem('money-cur');if(CUR[c])cur=c}catch{}
-const unit=()=>CUR[cur].n;
-const fa=n=>(CUR[cur].d?Math.round(n*100)/100:Math.round(n)).toLocaleString(LOC,{maximumFractionDigits:2});
-const num=v=>{let t=String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.');
- if(!CUR[cur].d)return Number(t.replace(/[^\d]/g,''));const m=t.replace(/[^\d.]/g,'').match(/^\d*(\.\d{0,2})?/);return Number(m[0])||0};
-// هنگام نوشتن اعشار، متن دست‌نخورده می‌ماند
-const typing=v=>CUR[cur].d&&/[.٫][0-9۰-۹]?0?$/.test(v);
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const shDate=s=>new Date(s+'T12:00').toLocaleDateString(DLOC()+'-u-ca-persian',{day:'numeric',month:'long',year:'numeric'});
-const valid=x=>x&&['in','out','save'].includes(x.type)&&Number.isFinite(x.amount)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&/^[\w-]+$/.test(x.id);
-// برداشت از پس‌انداز مقدار منفی پس‌انداز است
-const signed=x=>x.type==='save'&&x.cat==='برداشت از پس‌انداز'?-x.amount:x.amount;
-const sum=(t,f=()=>true)=>items.filter(x=>x.type===t&&f(x)).reduce((a,x)=>a+signed(x),0);
-const shown={};
-function count(id,to){const el=$(id),from=shown[id]||0;shown[id]=to;if(from===to){el.textContent=fa(to);return}
- const t0=performance.now();(function step(t){if(shown[id]!==to)return;const p=Math.min(1,(t-t0)/900);el.textContent=fa(from+(to-from)*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)})(t0);
- setTimeout(()=>{if(shown[id]===to)el.textContent=fa(to)},1000)}
-function render(){
- const i=sum('in'),o=sum('out'),s=sum('save'),td=iso(new Date());
- count('balance',i-o-s);count('tin',i);count('tout',o);count('tsave',s);
- $('today').textContent='امروز: +'+fa(sum('in',x=>x.date===td))+' وارده  •  −'+fa(sum('out',x=>x.date===td))+' مصرف';
- const pct=goal?Math.max(0,Math.min(100,s/goal*100)):0;$('goalfill').style.width=pct+'%';
- $('goaltext').textContent=goal?fa(s)+' از '+fa(goal)+' '+unit()+' ('+fa(pct)+'٪)'+(pct>=100?' 🎉 به هدف رسیدید!':''):'هنوز هدفی تعیین نشده است.';
- const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);const key=iso(d);return{d,a:sum('in',x=>x.date===key),b:sum('out',x=>x.date===key)}});
- const max=Math.max(1,...days.flatMap(d=>[d.a,d.b]));
- if(!$('bars').children.length)$('bars').innerHTML=days.map(d=>'<div class="day"><div class="pair"><i style="background:var(--in)"></i><i style="background:var(--out)"></i></div><span></span></div>').join('');
- requestAnimationFrame(()=>days.forEach((d,k)=>{const c=$('bars').children[k],b=c.querySelectorAll('i');b[0].style.height=d.a/max*100+'%';b[1].style.height=d.b/max*100+'%';b[0].title=fa(d.a);b[1].title=fa(d.b);c.querySelector('span').textContent=d.d.toLocaleDateString(LOC,{weekday:'narrow'})}));
- const by={};items.filter(x=>x.type==='out').forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amount);
- const e=Object.entries(by).sort((a,b)=>b[1]-a[1]);
- $('cats').innerHTML=e.length?e.map(([k,v])=>`<div class="cr">${esc(k)} — ${fa(v)} ${unit()}<div class="track"><div class="fill" style="width:${v/o*100}%"></div></div></div>`).join(''):'هنوز مصرفی ثبت نشده است.';
- const f=$('filter').value,l=items.filter(x=>(!f||x.type===f)&&(x.cat+' '+(x.note||'')).includes($('q').value.trim())).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
- $('list').innerHTML=l.length?l.map(x=>`<div class="row${seen&&!seen.has(x.id)?' new':''}" style="--c:var(--${x.type})"><span style="font-size:22px">${ICON[x.type]}</span><div class="mid">${esc(x.cat)}${x.note?' · '+esc(x.note):''}<div class="mut">${shDate(x.date)}</div></div><span class="amt">${x.type==='out'||signed(x)<0?'−':'+'}${fa(x.amount)}</span><button data-e="${x.id}" aria-label="ویرایش">✏️</button><button data-d="${x.id}" aria-label="حذف">🗑️</button></div>`).join(''):'هنوز چیزی ثبت نشده است.';
- extra();seen=new Set(items.map(x=>x.id));
-}
-let moff=0;
-const PC=['#6e6a9e','#a86b76','#b0935f','#557f70','#587595','#a97a63','#85709a','#6b7280'];
-const pf=(d,o)=>d.toLocaleDateString('en-US-u-ca-persian',o);
-const mkey=d=>pf(d,{year:'numeric',month:'numeric'});
-function monthDate(off){const d=new Date();d.setHours(12);for(let k=0;k<off;k++)d.setDate(d.getDate()-parseInt(pf(d,{day:'numeric'})));return d}
-function extra(){
- const d=monthDate(moff),key=mkey(d),m=items.filter(x=>mkey(new Date(x.date+'T12:00'))===key);
- const tot=t=>m.filter(x=>x.type===t).reduce((a,x)=>a+signed(x),0),i=tot('in'),o=tot('out');
- $('mname').textContent=d.toLocaleDateString(DLOC()+'-u-ca-persian',{month:'long',year:'numeric'});$('nextm').disabled=!moff;
- $('min').textContent=fa(i);$('mout').textContent=fa(o);$('msave').textContent=fa(tot('save'));
- $('mavg').textContent=fa(o/Math.max(1,parseInt(pf(d,{day:'numeric'}))));
- const by={};m.filter(x=>x.type==='out').forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amount);
- let at=0;const e=Object.entries(by).sort((a,b)=>b[1]-a[1]);
- const stops=e.map(([k,v],n)=>`${PC[n%8]} ${at}% ${at+=v/o*100}%`);
- $('donut').style.background=e.length?`conic-gradient(${stops})`:'var(--line)';
- $('dpct').textContent=i?fa(o/i*100)+'٪':'—';
- $('legend').innerHTML=e.length?e.map(([k,v],n)=>`<div><i style="background:${PC[n%8]}"></i>${esc(k)}: ${fa(v/o*100)}٪</div>`).join(''):'در این ماه مصرفی ثبت نشده.';
- const ms=[5,4,3,2,1,0].map(n=>{const d=monthDate(n),k=mkey(d),l=items.filter(x=>mkey(new Date(x.date+'T12:00'))===k),t=y=>l.filter(x=>x.type===y).reduce((a,x)=>a+x.amount,0);return{n:d.toLocaleDateString(DLOC()+'-u-ca-persian',{month:'short'}),a:t('in'),b:t('out')}});
- const max=Math.max(1,...ms.flatMap(x=>[x.a,x.b]));
- $('mbars').innerHTML=ms.map(x=>`<div class="day"><div class="pair"><i style="background:var(--in);height:${x.a/max*100}%"></i><i style="background:var(--out);height:${x.b/max*100}%"></i></div>${x.n}</div>`).join('');
- const r=[...items].sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at).slice(0,4);
- $('recent').innerHTML=r.length?r.map(x=>`<div class="row" style="--c:var(--${x.type})"><span style="font-size:22px">${ICON[x.type]}</span><div class="mid">${esc(x.cat)}<div class="mut">${shDate(x.date)}</div></div><span class="amt">${x.type==='out'||signed(x)<0?'−':'+'}${fa(x.amount)}</span></div>`).join(''):'هنوز چیزی ثبت نشده. از دکمهٔ ➕ شروع کنید.';
- const h=new Date().getHours();$('hello').textContent=h<12?'صبح بخیر':h<17?'روز بخیر':'شب بخیر';
- $('nowdate').textContent=new Date().toLocaleDateString(DLOC()+'-u-ca-persian',{weekday:'long',day:'numeric',month:'long'});
-}
-function go(p){document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!=='p-'+p);
- document.querySelectorAll('nav button').forEach(b=>b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='add'&&!editing)reset();go(b.dataset.go)});
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{reset();setType(b.dataset.add);go('add')});
-$('prevm').onclick=()=>{moff++;render()};$('nextm').onclick=()=>{moff--;render()};$('q').oninput=()=>render();
-const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
-const dq=matchMedia('(prefers-color-scheme:dark)');
-function theme(t){const root=document.documentElement;if(t==='light'||t==='dark')root.dataset.theme=t;else delete root.dataset.theme;
- const dark=(root.dataset.theme||(dq.matches?'dark':'light'))==='dark';
- $('themeq').textContent=dark?'☀':'🌙';
- document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===(root.dataset.theme||'auto')))}
-const pick=t=>{pref('theme',t);theme(t)};
-document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>pick(b.dataset.th));
-$('themeq').onclick=()=>pick((document.documentElement.dataset.theme||(dq.matches?'dark':'light'))==='dark'?'light':'dark');
-dq.onchange=()=>theme(pref('theme'));theme(pref('theme'));
-document.body.classList.toggle('blur',pref('blur')==='1');
-$('eye').onclick=()=>pref('blur',document.body.classList.toggle('blur')?'1':'0');
-go('home');
-function setType(t){type=t;document.querySelectorAll('.tab[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('cat').innerHTML=CATS[t].map(c=>`<option>${c}</option>`).join('')}
-function reset(){editing=null;$('amount').value=$('note').value=$('hint').textContent='';$('date').value=iso(new Date());$('ftitle').textContent='➕ ثبت جدید';$('cancel').hidden=true;$('go').textContent='ثبت کن ✨'}
-const fail=()=>{$('status').textContent='⚠️ ذخیره نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.'};
-function burst(t){const r=$('go').getBoundingClientRect();for(let k=0;k<12;k++){const c=document.createElement('span');c.className='coin';c.textContent=t==='out'?'💸':t==='save'?'⭐':'🪙';c.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;--x:${(Math.random()-.5)*280}px;--y:${-60-Math.random()*220}px`;document.body.append(c);setTimeout(()=>c.remove(),1000)}}
-document.querySelectorAll('.tab[data-t]').forEach(b=>b.onclick=()=>setType(b.dataset.t));
-$('amount').oninput=$('goal').oninput=e=>{const n=num(e.target.value);if(!typing(e.target.value))e.target.value=n?fa(n):'';if(e.target.id==='amount')$('hint').textContent=!n?'':cur==='T'&&n>=1e6?'≈ '+(n/1e6).toLocaleString(LOC,{maximumFractionDigits:3})+' میلیون تومان':fa(n)+' '+unit()};
-$('form').onsubmit=async e=>{e.preventDefault();const amount=num($('amount').value);
- if(!store)return;if(!amount||!$('date').value){$('hint').textContent='لطفاً مبلغ و تاریخ را وارد کنید.';return}
- const old=items.find(x=>x.id===editing);
- const x={id:editing||Date.now().toString(36)+Math.random().toString(36).slice(2,7),type,amount,cat:$('cat').value,date:$('date').value,note:$('note').value.trim(),at:old?old.at:Date.now()};
- burst(type);reset();try{await store.put(x)}catch{fail()}};
-$('cancel').onclick=reset;$('filter').onchange=render;
-$('list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.e){const x=items.find(y=>y.id===b.dataset.e);editing=x.id;setType(x.type);$('cat').value=x.cat;$('amount').value=fa(x.amount);$('date').value=x.date;$('note').value=x.note||'';$('ftitle').textContent='✏️ ویرایش';$('go').textContent='ذخیره تغییرات';$('cancel').hidden=false;go('add')}
- else if(!b.dataset.sure){b.dataset.sure=1;b.textContent='حذف؟';setTimeout(()=>{delete b.dataset.sure;b.textContent='🗑️'},3000)}
- else{if(editing===b.dataset.d)reset();try{await store.del(b.dataset.d)}catch{fail()}}};
-$('setgoal').onclick=async()=>{const n=num($('goal').value);$('goal').value='';try{await store.goal(n)}catch{fail()}};
-$('cal').onclick=()=>{cal=cal==='fa-IR'?'fa-AF':'fa-IR';try{localStorage.setItem('cal',cal)}catch{}$('cal').textContent='📅 ماه‌ها: '+(cal==='fa-IR'?'ایرانی':'افغانی');render()};
-$('export').onclick=()=>downloads.save({filename:'money-backup-'+iso(new Date())+'.json',data:JSON.stringify({items,goal})}).catch(()=>{});
-$('import').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());for(const x of d.items.filter(valid))await store.put(x);if(Number.isFinite(d.goal))await store.goal(d.goal);$('status').textContent='✅ پشتیبان بازگردانده شد.'}catch{$('status').textContent='⚠️ این فایل خوانده نشد.'}e.target.value=''};
-function ready(msg){$('status').textContent=msg;$('go').disabled=$('setgoal').disabled=false}
-function view(){items=all.filter(x=>x.cur===cur);goal=goals[cur]||0}
-function local(){let d={items:[]};try{d=JSON.parse(localStorage.getItem('money'))||d}catch{}
- all=d.items.filter(valid).map(x=>({...x,cur:CUR[x.cur]?x.cur:'T'}));goals=d.goals||{T:d.goal||0};view();
- const keep=()=>{view();try{localStorage.setItem('money',JSON.stringify({items:all,goals}))}catch{$('status').textContent='⚠️ این مرورگر معلومات را نگه نمی‌دارد.'}render()};
- store={put:async x=>{x.cur=x.cur||cur;all=all.filter(y=>y.id!==x.id).concat(x);keep()},del:async id=>{all=all.filter(y=>y.id!==id);keep()},goal:async(n,c=cur)=>{goals[c]=n;keep()}};
- ready('📱 ذخیره فقط در همین دستگاه');render()}
-async function start(){
- try{cal=localStorage.getItem('cal')==='fa-AF'?'fa-AF':'fa-IR'}catch{}
- $('cal').textContent='📅 ماه‌ها: '+(cal==='fa-IR'?'ایرانی':'افغانی');
- setType('in');reset();render();
- const c=window.claude;if(!c?.use){downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}};$('export').hidden=false;return local()}
- c.use('downloads').then(d=>{downloads=d;$('export').hidden=!d});
- const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
- const uid=user&&await user.id();if(!db||!uid)return local();
- const col=db.collection('data/users/'+uid);
- const slow=setTimeout(()=>$('status').textContent='⏳ اتصال کند است…',10000);
- col.onSnapshot(s=>{clearTimeout(slow);const all=s.docs.map(d=>d.data());items=all.filter(valid);goal=all.find(x=>x.kind==='goal')?.goal||0;
-  store={put:x=>col.doc(x.id).set(x),del:id=>col.doc(id).delete(),goal:n=>col.doc('goal').set({kind:'goal',goal:n})};
-  ready('☁️ ذخیره خصوصی در حساب شما');render()},()=>{clearTimeout(slow);fail()});
-}
-start();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;$('install').hidden=false});
-$('install').onclick=async()=>{prompt_.prompt();await prompt_.userChoice;$('install').hidden=true};
-</script>
+<script src="app.js"></script>
 <script src="pro.js"></script>
 <script src="v2.js"></script>
 <script src="bots-config.js"></script>
@@ -332,77 +205,10 @@ $('install').onclick=async()=>{prompt_.prompt();await prompt_.userChoice;$('inst
 <button id="lockcancel" class="mut">انصراف</button>
 <button id="forgot" class="mut">رمز را فراموش کرده‌ام</button>
 </div>
-<script>
-(()=>{
-const KEY='money-pin';
-const digits=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
-const hash=async(pin,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pin)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-let mode,first,fails=0,until=0,away=0,sure=false;
-const rest=on=>[...document.body.children].forEach(e=>{if(e.id!=='lock'&&e.tagName!=='SCRIPT')e.inert=on});
-// اثر انگشت: قفل خود گوشی (WebAuthn). رمز همیشه راه دوم است
-const BIO='money-bio';let canBio=false,asking=false;
-const bioId=()=>{try{return localStorage.getItem(BIO)}catch{return null}};
-const rnd=()=>crypto.getRandomValues(new Uint8Array(32));
-const verified=buf=>!!(new Uint8Array(buf)[32]&4);
-async function bioOn(){
- const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:'کیف پول من'},user:{id:rnd(),name:'کیف پول من',displayName:'کیف پول من'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
- localStorage.setItem(BIO,btoa(String.fromCharCode(...new Uint8Array(c.rawId))))}
-async function bioUnlock(){const id=bioId();if(!id||asking||mode!=='unlock'||$('lock').hidden)return;asking=true;
- try{const a=await navigator.credentials.get({publicKey:{challenge:rnd(),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(id),c=>c.charCodeAt(0))}],userVerification:'required',timeout:60000}});
-  if(mode==='unlock'&&verified(a.response.authenticatorData)){fails=0;close()}}
- catch{$('lockmsg').textContent='اثر انگشت تأیید نشد. دوباره بزنید یا رمز را بنویسید.'}asking=false}
-const paint=()=>{const p=get();$('biobtn').hidden=!(p&&canBio);$('biobtn').textContent=bioId()?'👆 خاموش کردن اثر انگشت':'👆 فعال کردن اثر انگشت';$('pinbtn').textContent=p?'🔓 برداشتن رمز':'🔒 گذاشتن رمز';$('locknow').hidden=!p};
-// بعد از رفرش دوباره قفل نشود؛ بستن برنامه یا ۳۰ ثانیه دوری قفل می‌کند
-const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
-const refreshed=()=>performance.getEntriesByType('navigation')[0]?.type==='reload'&&ss('money-open')==='1'&&Date.now()-Number(ss('money-away')||0)<30000;
-function open(m){if(m==='unlock')ss('money-open',null);mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
- $('locktitle').textContent={unlock:'رمز ورود',new:'رمز تازه بسازید',again:'رمز را دوباره بنویسید',off:'رمز فعلی را بنویسید'}[m];
- $('lockmsg').textContent=m==='new'?'۴ تا ۱۲ رقم. آن را فراموش نکنید.':'';
- $('biokey').hidden=!(m==='unlock'&&canBio&&bioId());$('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=m==='unlock'||m==='off';$('pin').focus()}
-function close(){ss('money-open','1');$('lock').hidden=true;rest(false);paint()}
-function bad(t){$('lockmsg').textContent=t;$('pin').value='';const f=$('lockform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
-$('lockform').onsubmit=async e=>{e.preventDefault();const v=digits($('pin').value);
- if(mode==='new'){if(!/^\d{4,12}$/.test(v))return bad('رمز باید ۴ تا ۱۲ رقم باشد.');first=v;return open('again')}
- if(mode==='again'){if(v!==first){open('new');return bad('دو رمز یکی نبود. دوباره بسازید.')}
-  const salt=crypto.randomUUID();try{localStorage.setItem(KEY,JSON.stringify({salt,hash:await hash(v,salt),len:v.length}))}catch{return bad('رمز ذخیره نشد.')}return close()}
- if(Date.now()<until)return bad('چند بار اشتباه شد. ۳۰ ثانیه صبر کنید.');
- const p=get();if(p&&await hash(v,p.salt)!==p.hash){if(++fails>=5){fails=0;until=Date.now()+30000}return bad('رمز اشتباه است.')}
- fails=0;if(mode==='off'){localStorage.removeItem(KEY);localStorage.removeItem(BIO)}close()};
-// باز شدن خودکار، بدون دکمهٔ تأیید
-$('pin').oninput=async()=>{if(mode!=='unlock'&&mode!=='off')return;const typed=$('pin').value,v=digits(typed),p=get();if(!p)return;
- if(p.len){if(v.length===p.len)$('lockform').requestSubmit($('lockok'));return}
- // رمزهای قدیمی که طولشان ثبت نشده: بی‌صدا بررسی و طول ذخیره می‌شود
- if(v.length<4||Date.now()<until||await hash(v,p.salt)!==p.hash||$('pin').value!==typed)return;
- try{localStorage.setItem(KEY,JSON.stringify({...p,len:v.length}))}catch{}
- $('lockform').requestSubmit()};
-$('forgot').onclick=()=>{if(!sure){sure=true;$('forgot').textContent='⚠️ همهٔ ثبت‌ها پاک می‌شود. برای تأیید دوباره بزنید';return}
- localStorage.removeItem(KEY);localStorage.removeItem(BIO);['money','money-debts','money-budget'].forEach(k=>localStorage.removeItem(k));location.reload()};
-$('lockcancel').onclick=close;
-$('pinbtn').onclick=()=>open(get()?'off':'new');
-$('locknow').onclick=()=>open('unlock');
-$('biokey').onclick=bioUnlock;
-$('biobtn').onclick=async()=>{try{if(bioId()){localStorage.removeItem(BIO);$('status').textContent='اثر انگشت خاموش شد'}else{await bioOn();$('status').textContent='✅ اثر انگشت فعال شد'}}catch{$('status').textContent='⚠️ اثر انگشت فعال نشد.'}paint()};
-window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable().then(ok=>{canBio=ok;paint();if(ok&&mode==='unlock'&&!$('lock').hidden&&bioId()){$('biokey').hidden=false;bioUnlock()}});
-// قفل دوباره اگر اپ بیش از ۳۰ ثانیه در پس‌زمینه بماند
-document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();ss('money-away',away)}else if(get()&&away&&Date.now()-away>30000){open('unlock');bioUnlock()}});
-paint();if(get()&&!refreshed())open('unlock');
-})();
-</script>
+<script src="lock.js"></script>
 <style>.ico{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.28em}
 .ic .ico{width:36px;height:36px}.lk .ico{width:72px;height:72px}.coin .ico{width:28px;height:28px}#themeq .ico{width:28px;height:28px}.fab .ico circle{fill:transparent}.tab[aria-pressed=true] .ico{background:#fff;border-radius:6px;padding:2px}</style>
-<script>
-(()=>{const I={"💱":"<circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#16b87f\"/><path d=\"M6 9h11l-3-3M18 15H7l3 3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.200\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","🤝":"<circle cx=\"8\" cy=\"7\" r=\"3.500\" fill=\"#7c5cfc\"/><circle cx=\"16\" cy=\"7\" r=\"3.500\" fill=\"#16b87f\"/><path d=\"M2 20c0-8 12-8 12 0z\" fill=\"#7c5cfc\"/><path d=\"M10 20c0-8 12-8 12 0z\" fill=\"#16b87f\"/>","🧮":"<rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"3\" fill=\"#3b9df5\"/><rect x=\"7\" y=\"5\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#fff\"/><path d=\"M8 13h.1M12 13h.1M16 13h.1M8 17h.1M12 17h.1M16 17h.1\" stroke=\"#fff\" stroke-width=\"2.500\" stroke-linecap=\"round\"/>","☀":"<circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"#ffb624\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\" stroke=\"#ffb624\" stroke-width=\"2.200\" stroke-linecap=\"round\"/>","🏠":"<path d=\"M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z\" fill=\"#7c5cfc\"/>","⚙":"<path d=\"M10 2h4l.6 3 2.6 1.500 2.9-1 2 3.500-2.300 2v2l2.300 2-2 3.500-2.900-1-2.600 1.500-.6 3h-4l-.6-3-2.600-1.500-2.900 1-2-3.500 2.300-2v-2l-2.300-2 2-3.500 2.900 1L9.400 5z\" fill=\"#8b86ad\"/><circle cx=\"12\" cy=\"12\" r=\"3.500\" fill=\"#fff\"/>","👁":"<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\" fill=\"#fff\"/><circle cx=\"12\" cy=\"12\" r=\"3.500\" fill=\"#4b2fd6\"/>","🌙":"<path d=\"M20 15A9 9 0 019 3a9 9 0 1011 12z\" fill=\"#7c5cfc\"/>","💳": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\" fill=\"#3b9df5\"/><rect x=\"2\" y=\"8\" width=\"20\" height=\"3\" rx=\"0\" fill=\"#3a3564\"/><rect x=\"5\" y=\"14\" width=\"6\" height=\"2\" rx=\"1\" fill=\"#fff\"/>", "📥": "<path d=\"M3 13h5l1.5 3h5l1.5-3h5v6a2 2 0 01-2 2H5a2 2 0 01-2-2z\" fill=\"#16b87f\"/><path d=\"M12 3v9M8 9l4 4 4-4\" fill=\"none\" stroke=\"#16b87f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "🛒": "<path d=\"M2 4h3l2.5 11h10L20 7H6\" fill=\"none\" stroke=\"#f0547a\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"20\" r=\"2\" fill=\"#3a3564\"/><circle cx=\"17\" cy=\"20\" r=\"2\" fill=\"#3a3564\"/>", "🏦": "<path d=\"M12 2l10 6H2z\" fill=\"#ffb624\"/><rect x=\"4\" y=\"10\" width=\"3\" height=\"8\" rx=\"0.5\" fill=\"#ffb624\"/><rect x=\"10.5\" y=\"10\" width=\"3\" height=\"8\" rx=\"0.5\" fill=\"#ffb624\"/><rect x=\"17\" y=\"10\" width=\"3\" height=\"8\" rx=\"0.5\" fill=\"#ffb624\"/><rect x=\"2\" y=\"19\" width=\"20\" height=\"3\" rx=\"1\" fill=\"#3a3564\"/>", "➕": "<circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#7c5cfc\"/><path d=\"M12 7v10M7 12h10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "✨": "<path d=\"M10 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z\" fill=\"#ffb624\"/>", "🎯": "<circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#f0547a\"/><circle cx=\"12\" cy=\"12\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#f0547a\"/>", "📊": "<rect x=\"3\" y=\"11\" width=\"5\" height=\"10\" rx=\"1\" fill=\"#3b9df5\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"17\" rx=\"1\" fill=\"#7c5cfc\"/><rect x=\"16\" y=\"8\" width=\"5\" height=\"13\" rx=\"1\" fill=\"#16b87f\"/>", "🧾": "<path d=\"M5 2h14v20l-2.3-2-2.3 2-2.4-2-2.4 2-2.3-2L5 22z\" fill=\"#3b9df5\"/><path d=\"M8.5 8h7M8.5 12h7M8.5 16h4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "📜": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#7c5cfc\"/><path d=\"M8 8h8M8 12h8M8 16h5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "💾": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\" fill=\"#3b9df5\"/><rect x=\"7\" y=\"3\" width=\"9\" height=\"6\" rx=\"1\" fill=\"#fff\"/><rect x=\"6\" y=\"13\" width=\"12\" height=\"8\" rx=\"1\" fill=\"#3a3564\"/>", "📂": "<path d=\"M2 5h7l2 3h9v3H2z\" fill=\"#ffb624\"/><path d=\"M2 10h20l-2 10H4z\" fill=\"#ffd063\"/>", "📅": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"3\" fill=\"#fff\"/><path d=\"M3 7a3 3 0 013-3h12a3 3 0 013 3v3H3z\" fill=\"#f0547a\"/><rect x=\"7\" y=\"13\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3a3564\"/><rect x=\"13\" y=\"13\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#7c5cfc\"/>", "✏": "<path d=\"M4 16L15 5l4 4L8 20l-5 1z\" fill=\"#ffb624\"/><path d=\"M15 5l2-2a1.4 1.4 0 012 0l2 2a1.4 1.4 0 010 2l-2 2z\" fill=\"#f0547a\"/>", "🗑": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"3\" rx=\"1\" fill=\"#f0547a\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"3\" rx=\"1\" fill=\"#f0547a\"/><path d=\"M5 9h14l-1.2 13H6.2z\" fill=\"#f0547a\"/><path d=\"M10 12v7M14 12v7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "🔒": "<path d=\"M8 11V8a4 4 0 018 0v3\" fill=\"none\" stroke=\"#3a3564\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\" fill=\"#ffb624\"/><circle cx=\"12\" cy=\"16\" r=\"2\" fill=\"#3a3564\"/>", "🔓": "<path d=\"M8 11V7a4 4 0 017.6-1.7\" fill=\"none\" stroke=\"#3a3564\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\" fill=\"#16b87f\"/><circle cx=\"12\" cy=\"16\" r=\"2\" fill=\"#3a3564\"/>", "🔐": "<path d=\"M7 11V8a5 5 0 0110 0v3\" fill=\"none\" stroke=\"#7c5cfc\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"13\" rx=\"4\" fill=\"#7c5cfc\"/><circle cx=\"12\" cy=\"15.5\" r=\"2.3\" fill=\"#fff\"/><rect x=\"11\" y=\"16\" width=\"2\" height=\"4\" rx=\"1\" fill=\"#fff\"/>", "🚪": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\" fill=\"#7c5cfc\"/><circle cx=\"15\" cy=\"12\" r=\"1.6\" fill=\"#fff\"/>", "⚠": "<path d=\"M12 2l11 19H1z\" fill=\"#ffb624\"/><path d=\"M12 9v5M12 17.5v.1\" fill=\"none\" stroke=\"#3a3564\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "✅": "<circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#16b87f\"/><path d=\"M7 12.5l3.5 3.5L17 9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "☁": "<path d=\"M7 19a5 5 0 01-.6-10A6.5 6.5 0 0119 10.5 4.3 4.3 0 0118 19z\" fill=\"#3b9df5\"/>", "📱": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"3\" fill=\"#3a3564\"/><rect x=\"8\" y=\"5\" width=\"8\" height=\"12\" rx=\"1\" fill=\"#3b9df5\"/><circle cx=\"12\" cy=\"19.5\" r=\"1\" fill=\"#fff\"/>", "📲": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"3\" fill=\"#3a3564\"/><rect x=\"8\" y=\"5\" width=\"8\" height=\"12\" rx=\"1\" fill=\"#fff\"/><path d=\"M12 7v7M9 11l3 3 3-3\" fill=\"none\" stroke=\"#16b87f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "⏳": "<path d=\"M5 2h14v3l-5 7 5 7v3H5v-3l5-7-5-7z\" fill=\"#ffb624\"/>", "🎉": "<path d=\"M3 21L8 8l8 8z\" fill=\"#7c5cfc\"/><circle cx=\"16\" cy=\"5\" r=\"2\" fill=\"#f0547a\"/><circle cx=\"20\" cy=\"11\" r=\"1.6\" fill=\"#16b87f\"/><circle cx=\"11\" cy=\"3\" r=\"1.4\" fill=\"#ffb624\"/>", "💸": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"11\" rx=\"2\" fill=\"#16b87f\"/><circle cx=\"12\" cy=\"12.5\" r=\"3\" fill=\"#fff\"/>", "⭐": "<path d=\"M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z\" fill=\"#ffb624\"/>", "🪙": "<circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#ffb624\"/><circle cx=\"12\" cy=\"12\" r=\"6.5\" fill=\"#ffd468\"/><path d=\"M12 9v6\" fill=\"none\" stroke=\"#c98700\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
-const re=new RegExp('('+Object.keys(I).join('|')+')\uFE0F?','u');
-function swap(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),all=root.nodeType===3?[root]:[];
- while(w.nextNode())all.push(w.currentNode);
- for(let n of all){if(!n.parentElement||n.parentElement.closest('script,style,option,svg'))continue;
-  let m;while((m=re.exec(n.data))){const hit=n.splitText(m.index),rest=hit.splitText(m[0].length),t=document.createElement('template');
-   t.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+I[m[1]]+'</svg>';hit.replaceWith(t.content);n=rest}}}
-swap(document.body);
-new MutationObserver(l=>l.forEach(r=>r.addedNodes.forEach(n=>n.isConnected&&swap(n)))).observe(document.body,{childList:true,subtree:true});
-})();
-</script>
-<script>startI18n()</script>
+<script src="icons.js"></script>
+<script src="start.js"></script>
 </body>
 </html>

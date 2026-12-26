@@ -22,5 +22,6 @@ page.append(
  note);
 // منبع عکس‌ها در پایین تنظیمات
 const credits=el('credits');credits.className='card mut';page.append(credits);
+const rights=document.createElement('p');rights.className='card mut';rights.id='rights';rights.textContent='© ۲۰۲۶ sohrabhaidari90-del. همهٔ حقوق محفوظ است.';page.append(rights);
 oldThemes.remove();oldTools.remove();
 })();

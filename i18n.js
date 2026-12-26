@@ -412,6 +412,8 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 نقشهٔ مصرف ۳۵ روز|35-day spending map|د ۳۵ ورځو د لګښت نقشه
 خانهٔ پررنگ‌تر یعنی مصرف بیشتر.|A stronger square means more spending.|تېز خانه یعنې ډېر لګښت.
 در اول ماه این پیش‌بینی دقیق نیست.|This forecast is rough early in the month.|د میاشتې په پیل کې دا اټکل دقیق نه دی.
+✕ بستن|✕ Close|✕ بندول
+بستن|Close|بندول
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

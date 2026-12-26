@@ -1,7 +1,7 @@
 // زیر دکمهٔ بایننس، هر بخش یک کاشی است و صفحهٔ جدای خودش را دارد
 (()=>{
 const page=document.getElementById('p-crypto');if(!page)return;
-let open=null,y=0;
+let open=null,y=0,read=0;
 history.scrollRestoration='manual';
 const q=s=>page.querySelector(s),coinCard=()=>q('#coins .card.pro');
 // کلید هر صفحه و کادری که نشان می‌دهد
@@ -29,7 +29,6 @@ function details(k){const d=window.botData(),{coins,list,fear,world,pick,n,pct,b
   unit=LANG==='en'?'%':'٪',
   sym=c=>`<span data-raw>${c.sym}</span> ${pct(c.week)}`,rank=[...coins].sort((a,b)=>b.week-a.week);
  let out=[];
- if(k==='verdict'&&coins.length)out=[box('قوی‌ترین این هفته',sym(rank[0])),box('ضعیف‌ترین این هفته',sym(rank.at(-1))),box('میانگین RSI',n(avg(coins.map(c=>c.rsi)))),box('بالاتر از میانگین ۲۵ روز',`${n(coins.filter(c=>c.price>c.long.at(-1)).length)} / ${n(coins.length)}`),list?box('خبرهای مهم',n(list.length)):'',list?box('خبرهای پراهمیت',n(list.filter(a=>a.weight>=7).length)):''];
  if(k==='market'&&world){const share=world.market_cap_percentage,rest=100-share.btc-(share.eth||0);
   return `<div class="ring" style="--a:${share.btc}%;--b:${share.btc+(share.eth||0)}%"></div><div class="stats">${box('سهم بیت‌کوین',n(share.btc,1)+unit)}${share.eth?box('سهم اتریوم',n(share.eth,1)+unit):''}${box('سهم بقیه',n(rest,1)+unit)}${box('نسبت معامله به ارزش',n(world.total_volume.usd/world.total_market_cap.usd*100,1)+unit)}</div>`}
  if(k==='week'&&coins.length)out=[box('میانگین هفته',pct(avg(coins.map(c=>c.week)))),box('ارزهای رو به بالا',`${n(coins.filter(c=>c.week>0).length)} / ${n(coins.length)}`),...rank.map(c=>box(`<bdi data-raw>${c.sym}</bdi> · <bdi>۲۴ ساعت</bdi>`,pct(d.day(c))))];
@@ -41,11 +40,12 @@ function details(k){const d=window.botData(),{coins,list,fear,world,pick,n,pct,b
 // صفحه‌هایی که الان داده دارند، به ترتیب
 const pages=()=>Object.keys(SEC).filter(k=>{const c=SEC[k]();return c&&!c.hidden&&c.childElementCount});
 function strip(card){card.classList.remove('full');if(card.id==='news')card.classList.remove('card');delete card.dataset.kind;delete card.dataset.sub;card.querySelectorAll(':scope>.fx,:scope>.banner,:scope>.more,:scope>.dots').forEach(e=>e.remove())}
-function show(k){open=k;apply();const c=find();if(c)c.scrollTop=0}
+function show(k){open=k;read=0;apply();const c=find();if(c)c.scrollTop=0}
 function step(way){const list=pages(),i=list.indexOf(open);if(i<0||list.length<2)return;const old=find();if(old)strip(old);show(list[(i+way+list.length)%list.length])}
 // عدد اصلی و حرف ربات برای هر صفحه
-function story(k){const {coins,list,fear,world,pick,n,pct,big,money}=window.botData(),up=coins.filter(c=>c.trend>0).length,down=coins.filter(c=>c.trend<0).length;
- if(k==='verdict'&&coins.length)return[`${n(up)} / ${n(coins.length)}`,'ارز در روند صعودی',up>down?'بیشتر ارزها رو به بالا هستند. باز هم با احتیاط.':down>up?'بیشتر ارزها رو به پایین هستند. عجله نکنید.':'بازار هنوز جهت روشنی ندارد.'];
+function story(k){const {coins,list,fear,world,pick,n,pct,big,money}=window.botData();
+ const s=k==='verdict'&&window.botData().summary();
+ if(s)return[n(s.score),s.label,s.score>=56?'بیشتر نشانه‌ها رو به بالا هستند. باز هم با احتیاط.':s.score<=44?'بیشتر نشانه‌ها رو به پایین هستند. عجله نکنید.':'بازار هنوز جهت روشنی ندارد.'];
  if(k==='market'&&world)return[big(world.total_market_cap.usd),'ارزش کل بازار',world.market_cap_change_percentage_24h_usd<0?'کل بازار امروز کمی پایین آمده است.':'کل بازار امروز رو به بالا است.'];
  if(k==='week'&&coins.length){const best=[...coins].sort((a,b)=>b.week-a.week)[0];return[`<bdi data-raw>${best.sym}</bdi> ${pct(best.week)}`,'بهترین ارز این هفته',best.week<0?'این هفته حتی بهترین ارز هم پایین آمده است.':'گذشتهٔ خوب، تضمین آینده نیست.']}
  if(k==='coins'&&pick)return[money(pick.shown??pick.price),'قیمت همین لحظه',pick.trend>0?'روند این ارز فعلاً صعودی است.':pick.trend<0?'روند این ارز فعلاً نزولی است.':'روند این ارز فعلاً روشن نیست.'];
@@ -60,7 +60,7 @@ function apply(){const card=find();if(!card||card.querySelector(':scope>.fx'))re
  const k=open,[color,pic,title,sub]=THEMES[k];card.classList.add('card','full');card.dataset.kind=THEME_FX[k]||k;if(SUB.includes(k))card.dataset.sub=k;card.style.setProperty('--tone',color);
  const [value,note,words]=story(k);
  card.insertAdjacentHTML('afterbegin',`<div class="fx"><button type="button" data-step="-1" aria-label="قبلی">${LANG==='en'?'‹':'›'}</button><button type="button" data-close>✕ بستن</button><button type="button" data-step="1" aria-label="بعدی">${LANG==='en'?'›':'‹'}</button></div><div class="banner"><div class="sky">${particles()}</div><span class="badge">${svg(pic)}</span><b>${title}</b><small>${sub}</small>${value?`<div class="key"><strong dir="auto">${value}</strong><small>${note}</small></div>`:''}</div><div class="dots">${pages().map(p=>`<i${p===k?' class="on"':''}></i>`).join('')}</div><div class="dots say"><img src="art/robot.png" alt="" width="40" height="40"><p>${words}</p></div>`);
- const extra=details(k);if(extra)card.insertAdjacentHTML('beforeend',`<div class="more"><div class="sub"><span>در یک نگاه</span></div>${extra}</div>`)}
+ const extra=details(k);if(extra)card.insertAdjacentHTML('beforeend',`<div class="more"><div class="sub"><span>در یک نگاه</span></div>${extra}</div>`);return true}
 // کاشی‌ها
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon[p]}</svg>`;
 const menu=document.createElement('div');menu.id='botmenu';
@@ -73,6 +73,7 @@ page.addEventListener('click',e=>{
  const turn=e.target.closest('[data-step]');if(turn)return step(+turn.dataset.step);
  if(e.target.closest('[data-close]'))return history.back();
  if(e.target.closest('.fx'))return;
+ const goto=e.target.closest('[data-goto]');if(goto&&open){const old=find();if(old)strip(old);return show(goto.dataset.goto)}
  const tile=e.target.closest('[data-open]');if(!tile||open||!SEC[tile.dataset.open]())return;
  y=scrollY;history.pushState({...history.state,full:true},'');document.body.classList.add('boxed');show(tile.dataset.open)});
 // کشیدن انگشت به چپ یا راست: صفحهٔ بعدی یا قبلی
@@ -82,6 +83,7 @@ page.addEventListener('touchend',e=>{if(!from||!open)return;const dx=e.changedTo
  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8)step((dx>0)===(LANG!=='en')?1:-1)},{passive:true});
 addEventListener('popstate',()=>{if(open){shut();scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}});
 // اگر کادر با دادهٔ تازه دوباره ساخته شد، تمام‌صفحه بماند
-new MutationObserver(()=>{apply();if(window.botData)fresh()}).observe(page,{childList:true,subtree:true});
+page.addEventListener('scroll',e=>{if(e.target.classList?.contains('full'))read=e.target.scrollTop},true);
+new MutationObserver(()=>{if(apply()&&read)find().scrollTop=read;if(window.botData)fresh()}).observe(page,{childList:true,subtree:true});
 if(window.botData)fresh();
 })();

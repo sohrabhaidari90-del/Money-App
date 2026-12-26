@@ -238,3 +238,9 @@ body.boxed #p-crypto .card:not(.full) *{animation-play-state:paused}
 #p-crypto .card.full[data-sub=signals]>.part[data-p=signals],#p-crypto .card.full[data-sub=hold]>.part[data-p=hold],#p-crypto .card.full[data-sub=risk]>.part[data-p=risk]{display:block}
 #p-crypto .card.full::after{display:none}#news.full .card{animation-play-state:running!important}#news.full .card *{animation-play-state:running!important}
 .card.src.full{display:block}.card.src.full>a{display:block;margin:8px 0;padding:14px;border-radius:16px;background:var(--inset);font-size:14px}.card.src.full>span{display:block;margin-bottom:6px;color:var(--mute)}
+/* جمع‌بندی بازار */
+.factor{padding:8px 0;text-align:start}.factor b{font-size:13px}.factor em{font-style:normal;font-size:12px;font-weight:800}.factor small{font-size:10px}
+.factor i{display:block;position:relative;height:8px;margin:5px 0 3px;border-radius:9px;background:var(--inset);overflow:hidden}.factor i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--mute)}.factor u{position:absolute;top:0;bottom:0}
+#p-crypto .rank{display:grid;grid-template-columns:52px 1fr 1fr 40px 38px;align-items:center;gap:4px;width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--inset);color:var(--ink);font:inherit;font-size:12px;text-align:center}
+.rank b{text-align:left}.rank small{display:block;font-size:9px;color:var(--mute)}.rank em{font-style:normal;font-weight:800;font-size:15px}
+.verdict .news{text-align:start;margin-top:8px}.note2{margin-top:12px;font-size:11px}

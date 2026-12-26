@@ -478,6 +478,33 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 خبر اثرگذار|key news items|مهم خبرونه
 تیتر خبر را باز کنید و خودتان هم بخوانید.|Open the headline and read it yourself too.|سرلیک پرانیزئ او خپله یې هم ولولئ.
 همیشه معلومات را از منبع اصلی هم بررسی کنید.|Always check the information at the original source too.|معلومات تل په اصلي سرچینه کې هم وګورئ.
+امتیاز بازار|Market score|د بازار نمره
+کمی مثبت|Slightly positive|لږ مثبت
+کمی منفی|Slightly negative|لږ منفي
+نشانه‌های هم‌جهت|Signals in agreement|همغږې نښې
+نوسان بازار|Market volatility|د بازار نوسان
+امروز رو به بالا|Up today|نن پورته
+ترس و طمع|Fear and greed|وېره او حرص
+دیروز (فقط قیمت)|Yesterday (price only)|پرون (یوازې بیه)
+هفتهٔ پیش (فقط قیمت)|Last week (price only)|تېره اونۍ (یوازې بیه)
+این امتیاز از کجا آمد؟|Where does this score come from?|دا نمره له کومه راغله؟
+قیمت نسبت به میانگین ۷ و ۲۵ روز|Price against the 7 and 25 day averages|بیه د ۷ او ۲۵ ورځو اوسط په پرتله
+شتاب هفته|Weekly momentum|د اونۍ چټکتیا
+تغییر قیمت در ۷ روز|Price change over 7 days|په ۷ ورځو کې د بیې بدلون
+پهنای بازار|Market breadth|د بازار پراخوالی
+چند ارز امروز بالا رفته‌اند|How many coins rose today|نن څو اسعار پورته شوي
+فشار خرید و فروش|Buying and selling pressure|د پېرلو او پلورلو فشار
+از روی MACD|From MACD|له MACD څخه
+قدرت حرکت|Strength of movement|د حرکت ځواک
+از روی RSI|From RSI|له RSI څخه
+خبرهای تازه اثر بیشتری دارند|Recent news counts for more|نوي خبرونه ډېر اغېز لري
+این نمودار فقط از قیمت‌ها حساب شده است، بدون خبرها.|This chart is worked out from prices only, without news.|دا ګراف یوازې له بیو حساب شوی، له خبرونو پرته.
+رتبهٔ ارزها|Coin ranking|د اسعارو درجه بندي
+برای دیدن تحلیل کامل، روی ارز بزنید.|Tap a coin to see its full analysis.|د بشپړې څېړنې لپاره په اسعارو ټک ورکړئ.
+مهم‌ترین خبرها|Most important news|ډېر مهم خبرونه
+این امتیاز فقط خلاصهٔ داده‌ها است؛ پیش‌بینی یا توصیهٔ خرید و فروش نیست.|This score only summarises the data; it is not a forecast or advice to buy or sell.|دا نمره یوازې د معلوماتو لنډیز دی؛ وړاندوینه یا د پېرلو او پلورلو مشوره نه ده.
+بیشتر نشانه‌ها رو به بالا هستند. باز هم با احتیاط.|Most signals point up. Still, be careful.|ډېری نښې پورته ښيي. بیا هم احتیاط وکړئ.
+بیشتر نشانه‌ها رو به پایین هستند. عجله نکنید.|Most signals point down. Don't rush.|ډېری نښې ښکته ښيي. بیړه مه کوئ.
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

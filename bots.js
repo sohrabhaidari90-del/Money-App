@@ -26,10 +26,11 @@ function rate(a){const t=a.title.toLowerCase(),s=t+' '+String(a.description||'')
   coins=Object.entries(BOTS.names).filter(([,re])=>words(re).test(t)).map(([c])=>c),
   age=Math.max(0,(Date.now()-stamp(a.date))/36e5);
  return{...a,weight,dir,coins,age,rank:weight-(Number.isFinite(age)?age/12:2)}}
-async function headlines(){const all=await Promise.allSettled(BOTS.news.map(async([source,url])=>{const d=await get(BOTS.rss+encodeURIComponent(url));
-  return d.items.map(a=>({title:a.title,link:a.link,description:String(a.description||'').replace(/<[^>]*>/g,' '),source,date:a.pubDate}))}));
+async function headlines(part){const got=[],once=x=>{const seen=new Set();return x.filter(a=>{const k=String(a.title).toLowerCase().replace(/[^a-z0-9]/g,'');return k&&!seen.has(k)&&seen.add(k)})};
+ const all=await Promise.allSettled(BOTS.news.map(async([source,url])=>{const d=await get(BOTS.rss+encodeURIComponent(url));
+  const items=d.items.map(a=>({title:a.title,link:a.link,description:String(a.description||'').replace(/<[^>]*>/g,' '),source,date:a.pubDate}));got.push(...items);part?.(once(got));return items}));
  const ok=all.filter(r=>r.status==='fulfilled');if(!ok.length)throw 0;
- const seen=new Set();return ok.flatMap(r=>r.value).filter(a=>{const k=String(a.title).toLowerCase().replace(/[^a-z0-9]/g,'');return k&&!seen.has(k)&&seen.add(k)})}
+ return once(ok.flatMap(r=>r.value))}
 
 // تحلیل قیمت از روی شمع‌های روزانه
 const mean=x=>x.reduce((s,v)=>s+v,0)/x.length;
@@ -121,15 +122,45 @@ function chart(c,days,kind,showBands){const from=c.rows.length-Math.min(days,c.r
 
 let coins=[],list=null,fear=[],pick=0,days=30,kind='candle',band=0,filter=0,updated='';
 const chips=(name,now,items)=>`<div class="seg" data-seg="${name}">${items.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===now}">${t}</button>`).join('')}</div>`;
-function drawVerdict(){if(!list&&!coins.length){set('verdict','');return}
- const good=(list||[]).filter(a=>a.dir>0),bad=(list||[]).filter(a=>a.dir<0),sum=x=>x.reduce((s,a)=>s+a.weight,0),
-  rising=coins.filter(c=>c.trend>0).length,falling=coins.filter(c=>c.trend<0).length,
-  news=(sum(good)-sum(bad))/(sum(good)+sum(bad)+8),trend=coins.length?(rising-falling)/coins.length:0,score=news+trend,
-  meter=(label,v)=>`<div class="meter"><span>${label}</span><i><u style="width:${Math.max(6,(v+1)*50)}%;background:${v>.2?GREEN:v<-.2?RED:GOLD}"></u></i></div>`;
- set('verdict',`<section class="card verdict"><div class="sub"><span>جمع‌بندی بازار</span></div>${gauge(Math.min(98,Math.max(2,50+score*25)),'currentColor')}<strong class="${score>.5?'pos':score<-.5?'neg':''}">${score>.5?'بیشتر مثبت':score<-.5?'بیشتر منفی':'نامشخص'}</strong>`+
-  (list?meter('حال خبرها',news)+`<div class="mut">خبرها: ${n(good.length)} مثبت، ${n(bad.length)} منفی</div>`:'')+
-  (coins.length?meter('روند قیمت',trend)+`<div class="mut">روند قیمت: ${n(rising)} صعودی، ${n(falling)} نزولی</div>`:'')+
-  `<div class="explain">${score>.5?'خبرها یا روند قیمت فعلاً به سمت بالا اشاره دارند. این تضمین ادامهٔ رشد نیست.':score<-.5?'خبرها یا روند قیمت فعلاً به سمت پایین اشاره دارند. عجله نکنید.':'نشانه‌ها با هم نمی‌خوانند. صبر کردن هم یک تصمیم است.'}</div></section>`)}
+// ── جمع‌بندی بازار ──
+const clamp=v=>Math.max(-1,Math.min(1,v));
+// چهار عاملی که فقط از قیمت‌ها حساب می‌شوند، در روز دلخواه (۰ یعنی امروز)
+function priceParts(back){const at=coins.map(c=>({c,i:c.rows.length-1-back})).filter(x=>x.i>=26);if(!at.length)return null;
+ const close=(x,k=0)=>x.c.rows[x.i-k].c,avg=f=>mean(at.map(f));
+ return{trend:avg(x=>{const p=close(x),s=x.c.short[x.i],l=x.c.long[x.i];return p>s&&s>l?1:p<s&&s<l?-1:0}),
+  momentum:clamp(avg(x=>(close(x)/close(x,7)-1)*100)/10),
+  breadth:avg(x=>Math.sign(close(x)-close(x,1))),
+  macd:avg(x=>Math.sign(x.c.hist[x.i])),
+  rsi:clamp((avg(x=>x.c.rsiAll[x.i])-50)/20)}}
+const WEIGHTS={trend:25,momentum:20,breadth:15,macd:10,rsi:10,news:20};
+function scoreOf(parts){let sum=0,all=0;for(const k in parts){sum+=parts[k]*WEIGHTS[k];all+=WEIGHTS[k]}return all?Math.round(50+50*sum/all):50}
+const labelOf=s=>s>=65?'مثبت':s>=56?'کمی مثبت':s>44?'خنثی':s>35?'کمی منفی':'منفی';
+const tone=s=>s>=56?'pos':s<=44?'neg':'';
+// خبر تازه اثر بیشتری از خبر کهنه دارد
+function newsPart(){if(!list?.length)return null;let good=0,bad=0,all=0;for(const a of list){const w=a.weight*(Number.isFinite(a.age)?Math.max(.2,1-a.age/72):.5);all+=w;if(a.dir>0)good+=w;else if(a.dir<0)bad+=w}return(good-bad)/(all+6)}
+function summary(){const price=priceParts(0),news=newsPart();if(!price&&news==null)return null;
+ const parts={...price};if(news!=null)parts.news=news;const score=scoreOf(parts),way=score>=56?1:score<=44?-1:0,
+  agree=Object.values(parts).filter(v=>way?Math.sign(v)===way&&Math.abs(v)>.1:Math.abs(v)<=.25).length;
+ return{score,parts,agree,of:Object.keys(parts).length,label:labelOf(score)}}
+// امتیاز هر ارز، فقط از قیمت خودش
+const coinScore=c=>scoreOf({trend:c.trend,momentum:clamp(c.week/10),breadth:Math.sign(dayOf(c)),macd:Math.sign(c.hist.at(-1)),rsi:clamp((c.rsi-50)/20)});
+const NAMES={trend:['روند قیمت','قیمت نسبت به میانگین ۷ و ۲۵ روز'],momentum:['شتاب هفته','تغییر قیمت در ۷ روز'],breadth:['پهنای بازار','چند ارز امروز بالا رفته‌اند'],macd:['فشار خرید و فروش','از روی MACD'],rsi:['قدرت حرکت','از روی RSI'],news:['حال خبرها','خبرهای تازه اثر بیشتری دارند']};
+function factor(k,v){const w=Math.abs(v)*50;return `<div class="factor"><div class="between"><b>${NAMES[k][0]}</b><em class="${v>.1?'pos':v<-.1?'neg':''}">${v>.1?'مثبت':v<-.1?'منفی':'خنثی'}</em></div><i dir="ltr"><u style="left:${v<0?50-w:50}%;width:${Math.max(1,w)}%;background:${v>.1?GREEN:v<-.1?RED:GOLD}"></u></i><small class="mut">${NAMES[k][1]}</small></div>`}
+const head=t=>`<div class="sub"><span>${t}</span></div>`;
+function drawVerdict(){const s=summary();if(!s){set('verdict','');return}
+ const past=[...Array(30)].map((_,i)=>priceParts(29-i)).filter(Boolean).map(scoreOf),
+  then=k=>past.length>k?past.at(-1-k):null,
+  rank=coins.map((c,i)=>({c,i,v:coinScore(c)})).sort((a,b)=>b.v-a.v),
+  up=coins.filter(c=>dayOf(c)>0).length,swing=coins.length?mean(coins.map(c=>c.swing)):null,
+  top=(list||[]).slice(0,3),good=(list||[]).filter(a=>a.dir>0).length,bad=(list||[]).filter(a=>a.dir<0).length;
+ set('verdict',`<section class="card verdict">${head('امتیاز بازار')}${gauge(Math.min(98,Math.max(2,s.score)),'currentColor')}<strong class="${tone(s.score)}"><span dir="ltr">${n(s.score)}</span> · <span>${s.label}</span></strong>`+
+  `<div class="stats">${box('نشانه‌های هم‌جهت',`<bdi dir="ltr">${n(s.agree)} / ${n(s.of)}</bdi>`)}${swing!=null?box('نوسان بازار',swing>6?'زیاد':swing>3?'متوسط':'کم'):''}${coins.length?box('امروز رو به بالا',`<bdi dir="ltr">${n(up)} / ${n(coins.length)}</bdi>`):''}${fear.length?box('ترس و طمع',`${n(fear.at(-1))} · <span>${moodName(fear.at(-1))}</span>`):''}${then(1)!=null?box('دیروز (فقط قیمت)',n(then(1))):''}${then(7)!=null?box('هفتهٔ پیش (فقط قیمت)',n(then(7))):''}</div>`+
+  `<div class="explain">${s.score>=56?'خبرها یا روند قیمت فعلاً به سمت بالا اشاره دارند. این تضمین ادامهٔ رشد نیست.':s.score<=44?'خبرها یا روند قیمت فعلاً به سمت پایین اشاره دارند. عجله نکنید.':'نشانه‌ها با هم نمی‌خوانند. صبر کردن هم یک تصمیم است.'}</div>`+
+  head('این امتیاز از کجا آمد؟')+Object.entries(s.parts).map(([k,v])=>factor(k,v)).join('')+
+  (past.length>1?head('۳۰ روز گذشته')+spark(past,BLUE)+`<div class="mut">این نمودار فقط از قیمت‌ها حساب شده است، بدون خبرها.</div>`:'')+
+  (rank.length?head('رتبهٔ ارزها')+`<div class="mut">برای دیدن تحلیل کامل، روی ارز بزنید.</div>`+rank.map(({c,i,v})=>`<button type="button" class="rank" data-coin="${i}" data-goto="coins"><b data-raw>${esc(c.sym)}</b><span><small>۲۴ ساعت</small>${pct(dayOf(c))}</span><span><small>۷ روز</small>${pct(c.week)}</span><span><small>RSI</small>${n(c.rsi)}</span><em class="${tone(v)}">${n(v)}</em></button>`).join(''):'')+
+  (top.length?head('مهم‌ترین خبرها')+`<div class="mut">خبرها: ${n(good)} مثبت، ${n(bad)} منفی</div>`+top.map(card).join(''):'')+
+  `<div class="mut note2">این امتیاز فقط خلاصهٔ داده‌ها است؛ پیش‌بینی یا توصیهٔ خرید و فروش نیست.</div></section>`)}
 function drawCoins(){if(!coins.length){set('coins',msg('قیمت‌ها گرفته نشد.'));return}
  const scrolled=$('coins').querySelector('.tiles')?.scrollLeft||0;
  pick=Math.min(pick,coins.length-1);const c=coins[pick];
@@ -186,8 +217,8 @@ async function crypto_(force){if(busy||!force&&Date.now()-got<12e4)return;busy=t
   Promise.allSettled(BOTS.coins.map(async s=>[s.replace('USDT',''),(await get(api+'klines?interval=1d&limit=120&symbol='+s)).map(c=>c.slice(0,6))])).then(r=>{const all=r.flatMap(x=>x.status==='fulfilled'?[x.value]:[]);
    if(all.length){keep('candles',all);useCandles(all);fresh++}prices()}),
   get(api+'ticker/24hr?symbols='+symbols).then(t=>{const small=t.map(({symbol,highPrice,lowPrice,quoteVolume,count,priceChangePercent})=>({symbol,highPrice,lowPrice,quoteVolume,count,priceChangePercent}));keep('ticks',small);useTicks(small);if(coins.length&&!typing())drawCoins()}),
-  headlines().then(items=>{const small=items.slice(0,60).map(a=>({...a,description:a.description.slice(0,300)}));keep('news',small);useNews(small);fresh++;drawNews();drawVerdict()},()=>{if(!list){list=null;drawNews()}}),
-  get('https://api.alternative.me/fng/?limit=30').then(d=>{keep('fear',d.data||[]);useFear(d.data||[]);drawMood()}),
+  headlines(part=>{if(!list){useNews(part);drawNews();drawVerdict()}}).then(items=>{const small=items.slice(0,60).map(a=>({...a,description:a.description.slice(0,300)}));keep('news',small);useNews(small);fresh++;drawNews();drawVerdict()},()=>{if(!list){list=null;drawNews()}}),
+  get('https://api.alternative.me/fng/?limit=30').then(d=>{keep('fear',d.data||[]);useFear(d.data||[]);drawMood();drawVerdict()}),
   get('https://api.coingecko.com/api/v3/global').then(d=>{if(d.data?.total_market_cap){world=d.data;keep('world',world);drawMarket()}})];
  await Promise.allSettled(jobs);
  if(fresh===2){keep('at',Date.now());stampTime()}
@@ -202,7 +233,7 @@ $('p-crypto').addEventListener('click',e=>{const b=e.target.closest('button');if
  else if(b.dataset.lang&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
 $('refresh').onclick=()=>crypto_(true);
 // داده‌ها برای صفحه‌های تمام‌صفحه
-window.botData=()=>({coins,list,fear,world,pick:coins[pick],day:dayOf,big,money,pct,n});
+window.botData=()=>({summary,coins,list,fear,world,pick:coins[pick],day:dayOf,big,money,pct,n});
 
 // انیمیشن ورود فقط بار اول؛ بعد از آن همه‌چیز آرام و بدون تکرار
 const calm=()=>setTimeout(()=>$('p-crypto').classList.add('calm'),900);

@@ -444,6 +444,26 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 دیروز|Yesterday|پرون
 کمترین ماه|Month low|د میاشتې ټیټ
 بیشترین ماه|Month high|د میاشتې لوړ
+قبلی|Previous|پخوانی
+بعدی|Next|بل
+ارز در روند صعودی|coins trending up|اسعار پورته روان دي
+بیشتر ارزها رو به بالا هستند. باز هم با احتیاط.|Most coins are heading up. Still, be careful.|ډېری اسعار پورته روان دي. بیا هم احتیاط وکړئ.
+بیشتر ارزها رو به پایین هستند. عجله نکنید.|Most coins are heading down. Don't rush.|ډېری اسعار ښکته روان دي. بیړه مه کوئ.
+بازار هنوز جهت روشنی ندارد.|The market has no clear direction yet.|بازار لا روښانه لوری نه لري.
+کل بازار امروز کمی پایین آمده است.|The whole market is down today.|ټول بازار نن ښکته شوی دی.
+کل بازار امروز رو به بالا است.|The whole market is up today.|ټول بازار نن پورته دی.
+بهترین ارز این هفته|Best coin this week|د دې اونۍ غوره اسعار
+این هفته حتی بهترین ارز هم پایین آمده است.|This week even the best coin is down.|دا اونۍ غوره اسعار هم ښکته شوي.
+گذشتهٔ خوب، تضمین آینده نیست.|A good past does not guarantee the future.|ښه تېر د راتلونکي تضمین نه دی.
+قیمت همین لحظه|Price right now|همدا اوس بیه
+روند این ارز فعلاً صعودی است.|This coin is trending up for now.|دا اسعار اوس پورته روان دي.
+روند این ارز فعلاً نزولی است.|This coin is trending down for now.|دا اسعار اوس ښکته روان دي.
+روند این ارز فعلاً روشن نیست.|This coin has no clear trend for now.|د دې اسعارو لوری اوس روښانه نه دی.
+از ۱۰۰|out of 100|له ۱۰۰ څخه
+معامله‌گران ترسیده‌اند. تصمیم عجولانه نگیرید.|Traders are fearful. Don't make rushed decisions.|سوداګر وېرېدلي. بیړنۍ پرېکړه مه کوئ.
+طمع در بازار زیاد است. مراقب باشید.|Greed is high in the market. Be careful.|په بازار کې حرص ډېر دی. پام وکړئ.
+بازار فعلاً آرام است.|The market is calm for now.|بازار اوس آرام دی.
+اول بفهمید، بعد تصمیم بگیرید.|Understand first, then decide.|لومړی پوه شئ، بیا پرېکړه وکړئ.
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

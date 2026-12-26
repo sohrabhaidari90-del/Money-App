@@ -51,3 +51,4 @@ html[dir=ltr] #legend i{margin:0 6px 0 0}
 .ico{filter:saturate(.7)}
 .corner b.amt{font-variant-numeric:normal}
 #p-home .top>div:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#wlist .wallet{height:50vh;height:50dvh;min-height:260px}

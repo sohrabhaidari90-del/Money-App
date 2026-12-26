@@ -45,6 +45,12 @@ function study(k){if(k.length<30)return null;
   swing:mean(rows.slice(-14).map(r=>(r.h-r.l)/r.c*100))}}
 
 // نمودارها
+const bands=close=>close.map((_,i)=>{if(i<19)return null;const w=close.slice(i-19,i+1),m=mean(w),d=Math.sqrt(mean(w.map(v=>(v-m)**2)));return[m+2*d,m-2*d]});
+function signals(c){const close=c.rows.map(r=>r.c),p=c.price,b=bands(close).at(-1),s=c.short.at(-1),l=c.long.at(-1);
+ return[['RSI',c.rsi>70?-1:c.rsi<30?1:0],['MACD',Math.sign(c.hist.at(-1))],['قیمت و میانگین ۷ روز',Math.sign(p-s)],['قیمت و میانگین ۲۵ روز',Math.sign(p-l)],['ترتیب دو میانگین',Math.sign(s-l)],['باند بولینگر',p>b[0]?-1:p<b[1]?1:0]]}
+function signalBox(c){const all=signals(c),count=v=>all.filter(x=>x[1]===v).length;
+ return `<div class="sub"><span>نشانه‌های فنی</span></div><div class="votes"><b class="pos"><big>${n(count(1))}</big><span>مثبت</span></b><b><big>${n(count(0))}</big><span>خنثی</span></b><b class="neg"><big>${n(count(-1))}</big><span>منفی</span></b></div>`+
+  all.map(([name,v])=>`<div class="sig"><span>${name}</span><em class="${v>0?'pos':v<0?'neg':''}">${v>0?'مثبت':v<0?'منفی':'خنثی'}</em></div>`).join('')}
 const money=v=>'$'+n(v,v<10?4:v<1000?2:0);
 const pct=v=>`<span dir="ltr" class="${v<0?'neg':'pos'}">${v<0?'▼':'▲'} ${n(Math.abs(v),1)}%</span>`;
 const GREEN='#2ee6a6',RED='#ff5d7a',GOLD='#ffc44d',BLUE='#5aa9ff';
@@ -56,14 +62,17 @@ function gauge(value,color){const a=Math.PI*(1-value/100),x=100+64*Math.cos(a),y
   arc=(from,to,c)=>{const p=v=>`${100+80*Math.cos(Math.PI*(1-v/100))} ${100-80*Math.sin(Math.PI*(1-v/100))}`;return `<path d="M${p(from)}A80 80 0 0 1 ${p(to)}" fill="none" stroke="${c}" stroke-width="14"/>`};
  return `<svg viewBox="0 0 200 112" class="gauge" aria-hidden="true">${arc(0,32,RED)}${arc(34,66,GOLD)}${arc(68,100,GREEN)}<line class="needle" x1="100" y1="100" x2="${x}" y2="${y}" stroke="${color}" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="${color}"/></svg>`}
 const W=340;
-function chart(c,days,kind){const from=c.rows.length-Math.min(days,c.rows.length),rows=c.rows.slice(from),cut=a=>a.slice(from),step=(W-8)/rows.length,x=i=>4+step*(i+.5),
-  min=Math.min(...rows.map(r=>r.l)),max=Math.max(...rows.map(r=>r.h)),y=scale(min,max,8,168),vol=Math.max(...rows.map(r=>r.v))||1,w=Math.max(1,step*.65);
+function chart(c,days,kind,showBands){const from=c.rows.length-Math.min(days,c.rows.length),rows=c.rows.slice(from),cut=a=>a.slice(from),step=(W-8)/rows.length,x=i=>4+step*(i+.5),
+  bb=cut(bands(c.rows.map(r=>r.c))),min=Math.min(...rows.map(r=>r.l),...(showBands?bb.filter(Boolean).map(v=>v[1]):[])),max=Math.max(...rows.map(r=>r.h),...(showBands?bb.filter(Boolean).map(v=>v[0]):[])),y=scale(min,max,8,168),vol=Math.max(...rows.map(r=>r.v))||1,w=Math.max(1,step*.65);
  let svg=`<svg viewBox="0 0 ${W} 214" class="chart" id="price" direction="ltr">`+
   [0,.25,.5,.75,1].map(f=>{const v=min+(max-min)*f;return `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${W-2}" y="${y(v)-2}" text-anchor="end">${money(v)}</text>`}).join('')+
   rows.map((r,i)=>`<rect x="${x(i)-w/2}" y="${212-r.v/vol*36}" width="${w}" height="${r.v/vol*36}" fill="${r.c>=r.o?GREEN:RED}" opacity=".35"/>`).join('');
  if(kind==='line'){const d=path(rows.map(r=>r.c),x,y);svg+=`<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BLUE}" stop-opacity=".45"/><stop offset="1" stop-color="${BLUE}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${x(rows.length-1)} 172L${x(0)} 172Z" fill="url(#fade)"/><path d="${d}" fill="none" stroke="${BLUE}" stroke-width="2.2" class="draw" pathLength="1"/>`}
  else svg+=rows.map((r,i)=>{const col=r.c>=r.o?GREEN:RED;return `<line x1="${x(i)}" x2="${x(i)}" y1="${y(r.h)}" y2="${y(r.l)}" stroke="${col}"/><rect x="${x(i)-w/2}" y="${y(Math.max(r.o,r.c))}" width="${w}" height="${Math.max(1,Math.abs(y(r.o)-y(r.c)))}" fill="${col}"/>`}).join('');
  const ma=(a,col)=>`<path d="${path(cut(a).map(v=>v==null?null:Math.min(max,Math.max(min,v))),x,y)}" fill="none" stroke="${col}" stroke-width="1.3" class="draw" pathLength="1"/>`;
+ if(showBands)svg+=[0,1].map(j=>`<path d="${path(bb.map(v=>v&&v[j]),x,y)}" fill="none" stroke="#7fe3ff" stroke-width="1" stroke-dasharray="4 3"/>`).join('');
+ // کف و سقف ۳۰ روز
+ svg+=[[c.high,RED],[c.low,GREEN]].map(([v,col])=>`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="2 4" opacity=".6"/>`).join('');
  svg+=ma(c.short,GOLD)+ma(c.long,'#c58bff')+`<line id="cross" x1="0" x2="0" y1="0" y2="214" hidden/></svg>`;
  const rsi=cut(c.rsiAll),ry=scale(0,100,4,56),hist=cut(c.hist),hm=Math.max(...hist.map(Math.abs))||1;
  const under=`<div class="sub"><span>RSI</span><b>${n(c.rsi)}</b></div><svg viewBox="0 0 ${W} 60" class="chart" direction="ltr"><rect x="0" width="${W}" y="${ry(70)}" height="${ry(30)-ry(70)}" fill="#ffffff0a"/>`+
@@ -73,7 +82,7 @@ function chart(c,days,kind){const from=c.rows.length-Math.min(days,c.rows.length
   hist.map((v,i)=>`<rect x="${x(i)-w/2}" y="${v>0?25-v/hm*23:25}" width="${w}" height="${Math.abs(v)/hm*23}" fill="${v>0?GREEN:RED}"/>`).join('')+'</svg>';
  return{svg,under,rows,x,step}}
 
-let coins=[],list=null,fear=[],pick=0,days=30,kind='candle',filter=0,updated='';
+let coins=[],list=null,fear=[],pick=0,days=30,kind='candle',band=0,filter=0,updated='';
 const chips=(name,now,items)=>`<div class="seg" data-seg="${name}">${items.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===now}">${t}</button>`).join('')}</div>`;
 function drawVerdict(){if(!list&&!coins.length){$('verdict').innerHTML='';return}
  const good=(list||[]).filter(a=>a.dir>0),bad=(list||[]).filter(a=>a.dir<0),sum=x=>x.reduce((s,a)=>s+a.weight,0),
@@ -85,15 +94,17 @@ function drawVerdict(){if(!list&&!coins.length){$('verdict').innerHTML='';return
   (coins.length?meter('روند قیمت',trend)+`<div class="mut">روند قیمت: ${n(rising)} صعودی، ${n(falling)} نزولی</div>`:'')+
   `<div class="explain">${score>.5?'خبرها یا روند قیمت فعلاً به سمت بالا اشاره دارند. این تضمین ادامهٔ رشد نیست.':score<-.5?'خبرها یا روند قیمت فعلاً به سمت پایین اشاره دارند. عجله نکنید.':'نشانه‌ها با هم نمی‌خوانند. صبر کردن هم یک تصمیم است.'}</div></section>`}
 function drawCoins(){if(!coins.length){$('coins').innerHTML=msg('قیمت‌ها گرفته نشد.');return}
- pick=Math.min(pick,coins.length-1);const c=coins[pick],g=chart(c,days,kind),
+ const scrolled=$('coins').querySelector('.tiles')?.scrollLeft||0;
+ pick=Math.min(pick,coins.length-1);const c=coins[pick],g=chart(c,days,kind,band),
   stat=(label,value)=>`<div class="stat"><span>${label}</span>${value}</div>`;
- $('coins').innerHTML=`<div class="tiles">${coins.map((k,i)=>`<button type="button" class="tile" data-coin="${i}" aria-pressed="${i===pick}"><b data-raw>${esc(k.sym)}</b>${pct(k.day)}<small dir="ltr">${money(k.price)}</small>${spark(k.rows.slice(-30).map(r=>r.c),k.week<0?RED:GREEN)}</button>`).join('')}</div>`+
-  `<section class="card pro"><div class="between"><b class="sym" data-raw>${esc(c.sym)} / USDT</b><b class="big" dir="ltr">${money(c.price)}</b></div>`+
-  `<div class="between">${chips('days',days,[[30,'۳۰ روز'],[90,'۹۰ روز']])}${chips('kind',kind,[['candle','شمعی'],['line','خطی']])}</div>`+
-  `<div class="tip" id="tip">برای دیدن جزئیات هر روز، روی نمودار انگشت بکشید.</div>${g.svg}<div class="legend"><span style="--c:${GOLD}">میانگین ۷ روز</span><span style="--c:#c58bff">میانگین ۲۵ روز</span></div>${g.under}`+
+ $('coins').innerHTML=`<div class="tiles">${coins.map((k,i)=>`<button type="button" class="tile" data-coin="${i}" aria-pressed="${i===pick}"><b data-raw>${esc(k.sym)}</b>${pct(k.day)}<small dir="ltr" data-live="${esc(k.sym)}">${money(k.shown??k.price)}</small>${spark(k.rows.slice(-30).map(r=>r.c),k.week<0?RED:GREEN)}</button>`).join('')}</div>`+
+  `<section class="card pro"><div class="between"><b class="sym" data-raw>${esc(c.sym)} / USDT</b><b class="big" dir="ltr" data-live="${esc(c.sym)}">${money(c.shown??c.price)}</b></div>`+
+  `<div class="between">${chips('days',days,[[30,'۳۰ روز'],[90,'۹۰ روز']])}${chips('kind',kind,[['candle','شمعی'],['line','خطی']])}${chips('band',band,[[0,'بدون باند'],[1,'باند بولینگر']])}</div>`+
+  `<div class="tip" id="tip">برای دیدن جزئیات هر روز، روی نمودار انگشت بکشید.</div>${g.svg}<div class="legend"><span style="--c:${RED}">سقف ۳۰ روز</span><span style="--c:${GREEN}">کف ۳۰ روز</span><span style="--c:${GOLD}">میانگین ۷ روز</span><span style="--c:#c58bff">میانگین ۲۵ روز</span></div>${g.under}`+
   `<div class="stats">${stat('۲۴ ساعت',pct(c.day))}${stat('۷ روز',pct(c.week))}${stat('روند',`<b class="${c.trend>0?'pos':c.trend<0?'neg':''}">${c.trend>0?'صعودی':c.trend<0?'نزولی':'بدون روند روشن'}</b>`)}${stat('نوسان روزانه',`<b>${c.swing>6?'زیاد':c.swing>3?'متوسط':'کم'}</b>`)}${stat('کف ۳۰ روز',`<b dir="ltr">${money(c.low)}</b>`)}${stat('سقف ۳۰ روز',`<b dir="ltr">${money(c.high)}</b>`)}</div>`+
-  `<div class="explain">${c.rsi>70?'خیلی سریع بالا رفته است؛ احتمال برگشت یا توقف هست.':c.rsi<30?'خیلی سریع پایین آمده است؛ احتمال برگشت یا توقف هست.':'سرعت حرکت قیمت عادی است.'}</div></section>`;
+  `<div class="explain">${c.rsi>70?'خیلی سریع بالا رفته است؛ احتمال برگشت یا توقف هست.':c.rsi<30?'خیلی سریع پایین آمده است؛ احتمال برگشت یا توقف هست.':'سرعت حرکت قیمت عادی است.'}</div>${signalBox(c)}</section>`;
  const svg=$('price'),cross=svg.querySelector('#cross');
+ const strip=$('coins').querySelector('.tiles');strip.scrollLeft=scrolled;
  const move=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(g.rows.length-1,Math.floor(((e.clientX-b.left)/b.width*W-4)/g.step))),r=g.rows[i];
   cross.removeAttribute('hidden');cross.setAttribute('x1',g.x(i));cross.setAttribute('x2',g.x(i));
   $('tip').innerHTML=`<bdi>${new Date(r.t).toLocaleDateString(DLOC()+'-u-ca-persian',{day:'numeric',month:'short'})}</bdi> <span>باز</span> <b>${money(r.o)}</b> <span>بسته</span> <b class="${r.c<r.o?'neg':'pos'}">${money(r.c)}</b> <span>بالا</span> <b>${money(r.h)}</b> <span>پایین</span> <b>${money(r.l)}</b>`};
@@ -119,10 +130,20 @@ async function crypto_(force){if(busy||!force&&Date.now()-got<3e5)return;busy=tr
 $('p-crypto').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.coin){pick=+b.dataset.coin;drawCoins()}
  else if(b.parentElement.dataset.seg){const k=b.parentElement.dataset.seg,v=b.dataset.v;
-  if(k==='days'){days=+v;drawCoins()}else if(k==='kind'){kind=v;drawCoins()}else{filter=+v;drawNews()}}
+  if(k==='days'){days=+v;drawCoins()}else if(k==='kind'){kind=v;drawCoins()}else if(k==='band'){band=+v;drawCoins()}else{filter=+v;drawNews()}}
  else if(b.dataset.lang&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
 $('refresh').onclick=()=>crypto_(true);
 $('opencrypto').onclick=()=>{go('crypto');crypto_()};
+
+// قیمت زنده هر ۱۰ ثانیه، فقط وقتی همین صفحه باز است
+async function live(){if(document.hidden||document.body.dataset.page!=='crypto'||!coins.length)return;
+ try{const d=await get('https://data-api.binance.vision/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(BOTS.coins)));
+  for(const t of d){const sym=t.symbol.replace('USDT',''),c=coins.find(x=>x.sym===sym),v=+t.price;if(!c||!(v>0)||v===c.shown)continue;
+   const way=v>(c.shown??c.price)?'flash-up':'flash-down';c.shown=v;
+   document.querySelectorAll(`#coins [data-live="${sym}"]`).forEach(e=>{e.textContent=money(v);e.classList.remove('flash-up','flash-down');void e.offsetWidth;e.classList.add(way)})}}catch{}}
+setInterval(live,10000);
+const bar=document.querySelector('meta[name=theme-color]'),plain=bar?.content;
+if(bar)new MutationObserver(()=>bar.content=document.body.dataset.page==='crypto'?'#0a0f1f':plain).observe(document.body,{attributeFilter:['data-page']});
 
 // بعد از تغییر زبان به همان صفحه برگرد
 let back=null;try{back=sessionStorage.getItem('money-page');sessionStorage.removeItem('money-page')}catch{}

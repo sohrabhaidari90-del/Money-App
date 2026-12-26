@@ -313,6 +313,12 @@ const D=`
 خبرهای مهم|Important news|مهم خبرونه
 مثبت|Positive|مثبت
 منفی|Negative|منفي
+قیمت و میانگین ۷ روز|Price vs 7-day average|بیه او د ۷ ورځو اوسط
+قیمت و میانگین ۲۵ روز|Price vs 25-day average|بیه او د ۲۵ ورځو اوسط
+ترتیب دو میانگین|Order of the two averages|د دوو اوسطونو ترتیب
+باند بولینگر|Bollinger bands|د بولینګر بانډ
+بدون باند|No bands|بې بانډه
+نشانه‌های فنی|Technical signals|تخنیکي نښې
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

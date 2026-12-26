@@ -99,7 +99,7 @@ body[data-page=crypto] #curs{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .bhero{display:flex;gap:12px;align-items:center;margin-bottom:10px}.bhero small{display:block}
 .borb{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:radial-gradient(#5aa9ff55,transparent 70%);animation:hover 3s ease-in-out infinite}
-.loading .borb{animation:think 1s linear infinite}@keyframes think{50%{transform:scale(1.12);filter:hue-rotate(60deg)}}
+.loading .borb{animation:think 1s linear infinite}@keyframes think{50%{transform:scale(1.12);opacity:.7}}
 .live{font-weight:800}.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--in);margin-inline-end:6px;animation:beep 1.4s infinite}
 .bar{gap:6px;margin-bottom:10px;flex-wrap:wrap}
 .seg{display:inline-flex;gap:2px;background:var(--inset);border:1px solid var(--line);border-radius:99px;padding:3px}
@@ -154,3 +154,11 @@ body[data-page=tools] #curs{display:none}
 .trend{display:block;width:100%;touch-action:pan-y;direction:ltr}
 .heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}.heat i{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--out);color:var(--ink);font-style:normal;font-size:10px}
 .fine{color:var(--in)}.bad{color:var(--out)}
+/* روان‌تر */
+#p-crypto.calm .card,#p-crypto.calm .draw,#p-crypto.calm .needle,#p-crypto.calm .meter u,#p-crypto.calm .perf u{animation:none!important}
+body[data-page=crypto] nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#p-crypto button,#binance{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+#p-crypto button:active,#binance:active{transform:scale(.96)}
+.tiles{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#p-crypto .news{content-visibility:auto;contain-intrinsic-size:auto 110px}
+#verdict,#coins{min-height:40px}

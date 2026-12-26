@@ -122,7 +122,7 @@ const photoOf=c=>{const l=ready(c);if(!l.length)return null;const [t,name]=l[tur
 const setPhoto=w=>{const p=photoOf(w.dataset.w);if(!p)return;const img=w.querySelector('img');img.hidden=false;img.src=p.url;w.querySelector('.place').textContent=p.name};
 const credits=()=>{const l=Object.values(photos);$('credits').hidden=!l.length;
  $('credits').querySelector('div').innerHTML=[...Object.values(PLACES).flat(),...Object.keys(NOTES).map(c=>[NOTES[c],NOTE_NAMES[c]])].filter(([t])=>photos[t]?.file).map(([t,n])=>`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photos[t].file)}" target="_blank" rel="noopener">${n}</a>`).join('، ')};
-add('#p-wallets','beforeend','<details id="credits" class="mut" hidden><summary aria-label="عکس‌ها از Wikimedia Commons" title="عکس‌ها از Wikimedia Commons">i</summary><div></div></details>');
+add('#p-wallets','beforeend','<details id="credits" class="mut" hidden><summary aria-label="عکس‌ها از Wikimedia Commons" title="عکس‌ها از Wikimedia Commons">عکس‌ها از Wikimedia Commons</summary><div></div></details>');
 async function getPhotos(){
  const titles=[...Object.values(PLACES).flat().map(p=>p[0]),...Object.values(NOTES)];
  if(loading||titles.every(t=>photos[t]))return;loading=true;

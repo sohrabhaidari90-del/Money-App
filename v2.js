@@ -18,5 +18,7 @@ page.append(
  group('💾 معلومات و پشتیبان',rows(el('export'),restore,el('csv'))),
  group('📅 تقویم',rows(el('cal'))),
  note);
+// منبع عکس‌ها در پایین تنظیمات
+const credits=el('credits');credits.className='card mut';page.append(credits);
 oldThemes.remove();oldTools.remove();
 })();

@@ -173,7 +173,6 @@ setInterval(live,10000);
 const bar=document.querySelector('meta[name=theme-color]'),plain=bar?.content;
 if(bar)new MutationObserver(()=>bar.content=document.body.dataset.page==='crypto'?'#0a0f1f':plain).observe(document.body,{attributeFilter:['data-page']});
 
-// بعد از تغییر زبان به همان صفحه برگرد
-let back=null;try{back=sessionStorage.getItem('money-page');sessionStorage.removeItem('money-page')}catch{}
-if(back&&document.getElementById('p-'+back)){go(back);if(back==='crypto')crypto_()}
+// بعد از رفرش یا تغییر زبان روی همان صفحه بمان
+if(window.resume?.()==='crypto')crypto_();
 })();

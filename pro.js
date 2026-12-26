@@ -167,7 +167,7 @@ const homeBtn=document.querySelector('nav [data-go=home]');homeBtn.dataset.go='w
 homeBtn.querySelector('span').textContent='کیف‌ها';
 // دکمهٔ برگشت گوشی: یک صفحه عقب، نه خروج از برنامه
 const baseGo=go,show=p=>{baseGo(p);document.body.dataset.page=p;if(p==='wallets')toCard()};
-let stack=['wallets'];history.replaceState({s:stack},'');
+const kept=history.state?.s;let stack=['wallets'];history.replaceState({s:stack},'');
 go=p=>{const at=stack.indexOf(p);show(p);
  if(at<0){stack=[...stack,p];history.pushState({s:stack},'')}
  else if(at<stack.length-1){const n=stack.length-1-at;stack=stack.slice(0,at+1);history.go(-n)}};
@@ -198,6 +198,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
 auto();getPhotos();
 rateFields();window.setRates=r=>{rates=r;save('money-rates',rates);rateFields()};
 showCur();debtsView();render();go('wallets');
+// بعد از رفرش روی همان صفحه بمان (پس از ساخته‌شدن همهٔ صفحه‌ها صدا زده می‌شود)
+window.resume=()=>{const p=kept?.[kept.length-1];if(!p||!document.getElementById('p-'+p))return;stack=kept;history.replaceState({s:stack},'');show(p);return p};
 })();
 
 // دکمهٔ نصب در صفحهٔ اول؛ اگر مرورگر پنجرهٔ نصب ندهد، راه دستی را نشان می‌دهد

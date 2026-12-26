@@ -1,6 +1,6 @@
 // چیدمان گروهی تنظیمات و انتخاب زبان
 // تغییر زبان، با ماندن روی همان صفحه
-function setLang(l){try{localStorage.setItem('money-lang',l);sessionStorage.setItem('money-page',document.body.dataset.page);sessionStorage.setItem('money-open','1');sessionStorage.setItem('money-away',Date.now())}catch{}location.reload()}
+function setLang(l){try{localStorage.setItem('money-lang',l);sessionStorage.setItem('money-open','1');sessionStorage.setItem('money-away',Date.now())}catch{}location.reload()}
 (()=>{
 const page=document.getElementById('p-set'),el=id=>document.getElementById(id);
 const group=(title,...nodes)=>{const s=document.createElement('section');s.className='group';const h=document.createElement('h2');h.textContent=title;const box=document.createElement('div');box.className='card';box.append(...nodes);s.append(h,box);return s};

@@ -98,3 +98,10 @@ body[data-page=wallets] #curs,body[data-page=home] #curs,body[data-page=set] #cu
 #wlist b.amt{font-size:19px;max-width:100%;overflow-wrap:anywhere;padding:0 6px}
 #wlist .wallet small{color:#fff;opacity:.92;font-size:11px}
 #credits{margin:0 0 12px;text-align:center}#credits a{color:inherit}
+/* عکس کل کارت را می‌پوشاند و واحد پول شفاف روی آن است */
+#wlist .wallet{justify-content:flex-end;min-height:210px;padding:0 0 10px;isolation:isolate}
+#wlist .photo{position:absolute;inset:0;height:100%;margin:0;z-index:-1}
+#wlist .photo em{padding-bottom:70px}
+#wlist .photo::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000c);pointer-events:none}
+#wlist .place{inset:12px auto auto 8px;max-width:calc(100% - 52px);padding:3px 8px;border-radius:12px;background:#0007}
+#wlist .wname,#wlist b.amt,#wlist .wallet small{position:relative;text-shadow:0 1px 4px #000}

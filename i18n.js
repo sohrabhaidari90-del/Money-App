@@ -414,6 +414,36 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 در اول ماه این پیش‌بینی دقیق نیست.|This forecast is rough early in the month.|د میاشتې په پیل کې دا اټکل دقیق نه دی.
 ✕ بستن|✕ Close|✕ بندول
 بستن|Close|بندول
+نگاه کلی ربات به خبرها و قیمت‌ها|The bot's overview of news and prices|د خبرونو او بیو عمومي کتنه
+اندازه و حال تمام بازار|Size and mood of the whole market|د ټول بازار اندازه او حالت
+کدام ارز جلوتر است|Which coin is ahead|کوم اسعار مخکې دي
+تحلیل ارز|Coin analysis|د اسعارو شننه
+قیمت، نمودار و نشانه‌ها|Price, chart and signals|بیه، ګراف او نښې
+حال‌وهوای بازار|Market mood|د بازار حالت
+ترس و طمع معامله‌گران|Traders' fear and greed|د سوداګرو وېره او حرص
+راهنمای ساده|Simple guide|ساده لارښود
+معنی کلمه‌ها و اصول ایمنی|Terms and safety rules|د کلمو معنا او امنیتي اصول
+در یک نگاه|At a glance|په یوه نظر
+قوی‌ترین این هفته|Strongest this week|د دې اونۍ تر ټولو قوي
+ضعیف‌ترین این هفته|Weakest this week|د دې اونۍ تر ټولو کمزوری
+میانگین RSI|Average RSI|اوسط RSI
+بالاتر از میانگین ۲۵ روز|Above 25-day average|د ۲۵ ورځو له اوسط پورته
+خبرهای پراهمیت|High-impact news|ډېر مهم خبرونه
+سهم اتریوم|Ethereum share|د ایتریم برخه
+سهم بقیه|Others' share|د نورو برخه
+نسبت معامله به ارزش|Volume to value ratio|د معاملې او ارزښت نسبت
+میانگین هفته|Weekly average|د اونۍ اوسط
+ارزهای رو به بالا|Coins going up|پورته تلونکي اسعار
+روزهای سبز در ۳۰ روز|Green days in 30|په ۳۰ ورځو کې شنې ورځې
+روزهای پیاپی صعودی|Rising days in a row|پرله پسې د لوړېدو ورځې
+روزهای پیاپی نزولی|Falling days in a row|پرله پسې د ټیټېدو ورځې
+بهترین روز ماه|Best day this month|د میاشتې غوره ورځ
+بدترین روز ماه|Worst day this month|د میاشتې بده ورځ
+میانگین قیمت ۳۰ روز|30-day average price|د ۳۰ ورځو اوسط بیه
+فاصله تا کف ۳۰ روز|Distance to 30-day low|د ۳۰ ورځو تر ټیټې واټن
+دیروز|Yesterday|پرون
+کمترین ماه|Month low|د میاشتې ټیټ
+بیشترین ماه|Month high|د میاشتې لوړ
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

@@ -201,6 +201,9 @@ $('p-crypto').addEventListener('click',e=>{const b=e.target.closest('button');if
   if(k==='days'){days=+v;drawCoins()}else if(k==='kind'){kind=v;drawCoins()}else if(k==='band'){band=+v;drawCoins()}else{filter=+v;drawNews()}}
  else if(b.dataset.lang&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
 $('refresh').onclick=()=>crypto_(true);
+// داده‌ها برای صفحه‌های تمام‌صفحه
+window.botData=()=>({coins,list,fear,world,pick:coins[pick],day:dayOf,big,money,pct,n});
+
 // انیمیشن ورود فقط بار اول؛ بعد از آن همه‌چیز آرام و بدون تکرار
 const calm=()=>setTimeout(()=>$('p-crypto').classList.add('calm'),900);
 $('opencrypto').onclick=()=>{go('crypto');crypto_();calm()};

@@ -319,6 +319,43 @@ const D=`
 باند بولینگر|Bollinger bands|د بولینګر بانډ
 بدون باند|No bands|بې بانډه
 نشانه‌های فنی|Technical signals|تخنیکي نښې
+تریلیون دلار|trillion USD|تریلیون ډالر
+میلیارد دلار|billion USD|میلیارد ډالر
+میلیون دلار|million USD|میلیون ډالر
+کل بازار ارز دیجیتال|Whole crypto market|ټول کریپټو بازار
+ارزش کل بازار|Total market value|د بازار ټول ارزښت
+تغییر ۲۴ ساعت|24h change|د ۲۴ ساعتو بدلون
+سهم بیت‌کوین|Bitcoin share|د بټکوین برخه
+معاملهٔ ۲۴ ساعت|24h volume|د ۲۴ ساعتو معاملې
+مقایسهٔ ۷ روز|7-day comparison|د ۷ ورځو پرتله
+جزئیات بیشتر|More details|نور جزئیات
+بیشترین ۲۴ ساعت|24h high|د ۲۴ ساعتو لوړه بیه
+کمترین ۲۴ ساعت|24h low|د ۲۴ ساعتو ټیټه بیه
+تعداد معامله‌ها|Number of trades|د معاملو شمېر
+فاصله از سقف ۹۰ روز|From 90-day high|د ۹۰ ورځو له لوړې کچې واټن
+قیمت به تومان|Price in toman|بیه په تومان
+جای قیمت بین کف و سقف ۹۰ روز|Price position in the 90-day range|د ۹۰ ورځو په لړ کې د بیې ځای
+ماشین‌حساب ریسک|Risk calculator|د خطر حسابګر
+اگر این مقدار دلار بخرم:|If I buy this many dollars:|که دومره ډالر واخلم:
+مقدار ارزی که می‌گیرید|Coins you would get|هغه اسعار چې ترلاسه کوئ
+اگر ۱۰٪ پایین بیاید|If it falls 10%|که ۱۰٪ ښکته شي
+اگر ۳۰٪ پایین بیاید|If it falls 30%|که ۳۰٪ ښکته شي
+اگر به کف ۳۰ روز برسد|If it hits the 30-day low|که د ۳۰ ورځو ټیټې ته ورسي
+اگر به سقف ۳۰ روز برسد|If it hits the 30-day high|که د ۳۰ ورځو لوړې ته ورسي
+سفارش‌های همین لحظه|Orders right now|همدا اوس سپارښتنې
+خریداران|Buyers|پېرودونکي
+فروشندگان|Sellers|پلورونکي
+این‌ها یعنی چه؟|What do these mean?|دا څه معنا لري؟
+RSI چیست؟|What is RSI?|RSI څه دی؟
+سرعت بالا یا پایین رفتن قیمت را از ۰ تا ۱۰۰ نشان می‌دهد. بالای ۷۰ یعنی تند بالا رفته و زیر ۳۰ یعنی تند پایین آمده.|It shows how fast the price is rising or falling, from 0 to 100. Above 70 means a sharp rise, below 30 a sharp fall.|د بیې د پورته یا ښکته کېدو سرعت له ۰ تر ۱۰۰ ښيي. له ۷۰ پورته ګړندی لوړېدل او له ۳۰ ښکته ګړندی لوېدل دي.
+MACD چیست؟|What is MACD?|MACD څه دی؟
+دو میانگین قیمت را مقایسه می‌کند تا ببیند فشار خرید بیشتر است یا فشار فروش.|It compares two price averages to see whether buying or selling pressure is stronger.|دوه اوسطې بیې پرتله کوي چې د پېرلو فشار ډېر دی که د پلورلو.
+شمع‌ها چه می‌گویند؟|What do candles say?|شمعې څه وايي؟
+هر شمع یک روز است. سبز یعنی قیمت آخر روز بالاتر از اول روز بوده و سرخ یعنی پایین‌تر.|Each candle is one day. Green means it closed above its opening price, red means below.|هره شمع یوه ورځ ده. شنه یعنی د ورځې پای بیه له پیل لوړه وه او سره یعنی ټیټه.
+باند بولینگر چیست؟|What are Bollinger bands?|د بولینګر بانډ څه دی؟
+محدودهٔ عادی حرکت قیمت است. بیرون رفتن از آن یعنی حرکت غیرعادی بوده است.|They mark the normal range of price movement. Leaving it means the move was unusual.|د بیې د عادي حرکت حد دی. ترې وتل غیرعادي حرکت دی.
+چند قانون ایمنی|A few safety rules|څو امنیتي اصول
+با پول قرضی یا پول خرج خانه وارد بازار نشوید. رمز و کد تأیید خود را به هیچ‌کس ندهید. هر کس سود تضمینی وعده بدهد، احتمالاً کلاهبردار است.|Don't trade with borrowed money or household money. Never give anyone your password or verification code. Anyone promising guaranteed profit is probably a scammer.|په پور یا د کور په خرڅ پیسو معامله مه کوئ. خپل پټنوم او تایید کوډ چا ته مه ورکوئ. هر څوک چې تضمیني ګټه ژمنه کړي، ښايي ټګ وي.
 {}: {}٪|{}: {}%|{}: {}٪`;
 const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند

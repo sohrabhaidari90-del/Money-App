@@ -166,7 +166,7 @@ body[data-page=crypto] nav{backdrop-filter:none!important;-webkit-backdrop-filte
 #p-crypto{animation:none}
 #p-crypto .card:not(.mut):not(.src):not(.stale):not(.news){cursor:pointer;position:relative}
 #p-crypto .card:not(.mut):not(.src):not(.stale):not(.news):not(.full)::after{content:"⛶";position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);opacity:.7;pointer-events:none}
-#p-crypto .card.full{position:fixed!important;inset:0;z-index:30;margin:0;border-radius:0;overflow-y:auto;overscroll-behavior:contain;content-visibility:visible;animation:zoomin .28s ease-out!important;padding:env(safe-area-inset-top) max(14px,calc(50% - 280px)) calc(24px + env(safe-area-inset-bottom))}
+#p-crypto .card.full{position:fixed!important;inset:0;z-index:30;margin:0;border-radius:0;overflow-y:auto;overscroll-behavior:contain;content-visibility:visible;animation:softin .36s cubic-bezier(.22,.8,.3,1)!important;padding:env(safe-area-inset-top) max(14px,calc(50% - 280px)) calc(24px + env(safe-area-inset-bottom))}
 #p-crypto .card.full>*:not(.fx):not(.banner){zoom:1.08}
 @keyframes zoomin{from{transform:scale(.94);opacity:.4}}
 #p-crypto .fx{position:sticky;top:0;z-index:2;display:block;width:100%;padding:12px;margin-bottom:10px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800}
@@ -187,11 +187,6 @@ body.boxed{overflow:hidden}body.boxed nav,body.boxed #toast{display:none}
 [data-kind=coins] .sky i{top:var(--y);left:-20%;width:18%;height:2px;border-radius:2px;animation:fly 2.6s calc(var(--i)*-.31s) linear infinite}@keyframes fly{to{transform:translateX(750%)}}
 [data-kind=mood] .sky i:nth-child(-n+4){left:50%;top:51px;width:80px;height:80px;margin:-40px;background:none;border:2px solid var(--tone);animation:beat 2.4s calc(var(--i)*-.6s) ease-out infinite}@keyframes beat{from{transform:scale(.6);opacity:.9}to{transform:scale(2.6);opacity:0}}
 [data-kind=botguide] .sky i{top:100%;animation:rise-up 4s calc(var(--i)*-.37s) linear infinite}@keyframes rise-up{to{transform:translateY(-190px);opacity:0}}
-#p-crypto .card.full[data-kind=market]{animation-name:fromside!important}@keyframes fromside{from{transform:translateX(40%);opacity:0}}
-#p-crypto .card.full[data-kind=week]{animation-name:fromdown!important}@keyframes fromdown{from{transform:translateY(40%);opacity:0}}
-#p-crypto .card.full[data-kind=coins]{animation-name:reveal!important}@keyframes reveal{from{clip-path:circle(0 at 50% 30%)}to{clip-path:circle(150% at 50% 30%)}}
-#p-crypto .card.full[data-kind=mood]{animation-name:flip!important}@keyframes flip{from{transform:perspective(900px) rotateY(70deg);opacity:0}}
-#p-crypto .card.full[data-kind=botguide]{animation-name:drop!important}@keyframes drop{from{transform:translateY(-30%);opacity:0}}
 .more{margin-top:12px}.more .stat{border:1px solid color-mix(in srgb,var(--tone) 35%,transparent)}.more .stat b{font-size:15px}
 .ring{width:150px;height:150px;margin:6px auto 10px;border-radius:50%;background:conic-gradient(#f7931a var(--a),#627eea 0 var(--b),var(--line) 0);-webkit-mask:radial-gradient(transparent 52%,#000 53%);mask:radial-gradient(transparent 52%,#000 53%);animation:turn .8s ease-out}
 .scale{position:relative;height:14px;border-radius:9px;margin:14px 8px 6px;background:linear-gradient(90deg,#ff5d7a,#ffc44d,#2ee6a6)}.scale u{position:absolute;top:-4px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
@@ -254,3 +249,9 @@ body[data-page=crypto]{overscroll-behavior-y:contain}
 #p-crypto .full{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.8}
 #p-crypto .stat span{font-size:11px}#p-crypto .stat b{font-size:14px}.factor small,#botmenu small,.full .mut{font-size:12px}.rank small{font-size:10px}
 .full .chart text{font-size:10px}
+/* باز شدن نرم و یک‌شکل همهٔ صفحه‌ها */
+@keyframes softin{from{opacity:0;transform:translateY(22px)}}
+body.boxed #p-crypto::before{content:"";position:fixed;inset:0;z-index:29;background:var(--base)}
+#p-crypto .card.full{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#p-crypto .full .badge,#p-crypto .full .key strong,#p-crypto .full .say p{animation:softin .45s cubic-bezier(.22,.8,.3,1) both}
+#p-crypto .full.still .badge,#p-crypto .full.still .key strong,#p-crypto .full.still .say p{animation:none!important}

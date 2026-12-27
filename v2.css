@@ -279,3 +279,8 @@ body.boxed #p-crypto::before{content:"";position:fixed;inset:0;z-index:29;backgr
 .corr{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;font-size:10px;text-align:center;margin:8px 0}.corr b{font-size:9px;align-self:center}.corr span:not(:first-child){padding:6px 0;border-radius:6px;background:color-mix(in srgb,var(--c) var(--a),var(--inset))}
 #p-crypto .lab .ans{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--inset);color:var(--ink);font:inherit}#p-crypto .lab .ans.ok{border-color:var(--in);background:color-mix(in srgb,var(--in) 25%,var(--inset))}#p-crypto .lab .ans.bad{border-color:var(--out);background:color-mix(in srgb,var(--out) 25%,var(--inset))}
 #lab-settings .bar{flex-direction:column;gap:10px}#lab-journal [data-cut]{border:0;background:var(--inset);color:var(--mute);border-radius:8px;padding:2px 8px}
+
+/* تمام‌صفحه */
+#p-crypto{background:linear-gradient(var(--base) env(safe-area-inset-top),transparent 110px),radial-gradient(120% 40% at 100% 0,var(--glow),transparent),var(--base)}
+nav{bottom:calc(10px + env(safe-area-inset-bottom))!important;padding-bottom:6px!important}
+body{padding-top:calc(12px + env(safe-area-inset-top))}body[data-page=crypto]{padding-top:0}

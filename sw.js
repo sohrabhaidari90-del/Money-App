@@ -1,4 +1,4 @@
-const C='money-v61',F=['./','index.html','pro.css','app.js','rates.js','lock.js','icons.js','start.js','i18n.js','bots.js','full.js','lab.js','bots-config.js','art/robot.png','v2.css','fonts/vazirmatn.woff2','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='money-v62',F=['./','index.html','pro.css','app.js','rates.js','screen.js','lock.js','icons.js','start.js','i18n.js','bots.js','full.js','lab.js','bots-config.js','art/robot.png','v2.css','fonts/vazirmatn.woff2','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('money-img')])));
 // network first, so updates arrive; cache when offline

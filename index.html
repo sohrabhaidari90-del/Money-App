@@ -119,20 +119,20 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <div class="page" id="p-home" hidden>
 <div class="top"><div><small id="hello" data-raw></small><h1>کیف پول من</h1></div><div><button type="button" class="round" data-refresh aria-label="تازه‌سازی">⟳</button> <button type="button" class="round" id="eye" aria-label="پنهان‌کردن مبلغ‌ها"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button> <button type="button" class="round" id="themeq" aria-label="حالت شب و روز"></button></div></div>
 <div class="tabs" id="cpick" hidden></div>
-<header class="hero">
+<header data-frame="home.hero" class="hero">
 <div>💳 پول موجود در حساب</div>
 <div class="big"><span id="balance">۰</span> <small id="unit">تومان</small></div>
 <div>کل پس‌انداز: <b id="saved">۰</b></div>
 </header>
-<div class="month card"><button type="button" id="prevm" aria-label="ماه قبل">‹</button><b id="mname"></b><button type="button" id="nextm" aria-label="ماه بعد">›</button></div>
-<section class="stats">
+<div data-frame="home.month" class="month card"><button type="button" id="prevm" aria-label="ماه قبل">‹</button><b id="mname"></b><button type="button" id="nextm" aria-label="ماه بعد">›</button></div>
+<section data-frame="home.stats" class="stats">
 <div class="card stat" style="--c:var(--in)"><span>درآمد</span><b id="tin">۰</b></div>
 <div class="card stat" style="--c:var(--out)"><span>مصرف</span><b id="tout">۰</b></div>
 <div class="card stat" style="--c:var(--save)"><span>پس‌انداز</span><b id="tsave">۰</b></div>
 </section>
-<section class="card"><input class="field" id="q" type="search" placeholder="جستجو در توضیح و دسته" aria-label="جستجو"><div id="list"></div></section>
+<section data-frame="home.list" class="card"><input class="field" id="q" type="search" placeholder="جستجو در توضیح و دسته" aria-label="جستجو"><div id="list"></div></section>
 <div id="wrates" hidden></div>
-<button type="button" class="workcard" id="gowork"><span class="wicon"><svg class="chrono" viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true"><circle class="c-dash" cx="32" cy="32" r="28" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="2 6"/><g class="c-arc"><path d="M32 9a23 23 0 0 1 23 23" stroke="#a78bfa" stroke-width="3.5"/><path d="M32 55a23 23 0 0 1-23-23" stroke="#22d3ee" stroke-width="3.5"/><circle cx="55" cy="32" r="3" fill="#fff"/></g><path d="M32 17l13 7.5v15L32 47l-13-7.5v-15z" fill="#8b6bff" fill-opacity=".22" stroke="#8b6bff" stroke-width="1.2" stroke-linejoin="round"/><path class="c-min" d="M32 32V21" stroke="#fff" stroke-width="2.4"/><path class="c-hour" d="M32 32h7" stroke="#2ee6a6" stroke-width="3"/><circle class="c-dot" cx="32" cy="32" r="3" fill="#2ee6a6"/></svg></span><span class="wtext"><b>کار ساعتی</b><small>درآمد این ماه از کار</small></span><b class="amt" id="wcard"></b></button>
+<button data-frame="home.work" type="button" class="workcard" id="gowork"><span class="wicon"><svg class="chrono" viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true"><circle class="c-dash" cx="32" cy="32" r="28" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="2 6"/><g class="c-arc"><path d="M32 9a23 23 0 0 1 23 23" stroke="#a78bfa" stroke-width="3.5"/><path d="M32 55a23 23 0 0 1-23-23" stroke="#22d3ee" stroke-width="3.5"/><circle cx="55" cy="32" r="3" fill="#fff"/></g><path d="M32 17l13 7.5v15L32 47l-13-7.5v-15z" fill="#8b6bff" fill-opacity=".22" stroke="#8b6bff" stroke-width="1.2" stroke-linejoin="round"/><path class="c-min" d="M32 32V21" stroke="#fff" stroke-width="2.4"/><path class="c-hour" d="M32 32h7" stroke="#2ee6a6" stroke-width="3"/><circle class="c-dot" cx="32" cy="32" r="3" fill="#2ee6a6"/></svg></span><span class="wtext"><b>کار ساعتی</b><small>درآمد این ماه از کار</small></span><b class="amt" id="wcard"></b></button>
 </div>
 <div class="page" id="p-add" hidden><h1 id="ftitle">ثبت جدید</h1><form class="card" id="form" autocomplete="off">
 <div class="tabs">
@@ -150,13 +150,13 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 </form></div>
 <div class="page" id="p-report" hidden><h1>گزارش</h1>
 <div class="month card"><button type="button" id="rprev" aria-label="ماه قبل">‹</button><b id="rname"></b><button type="button" id="rnext" aria-label="ماه بعد">›</button></div>
-<section class="card"><h2>🧮 بودجهٔ مصرف این ماه</h2><div class="track"><div class="fill" id="bfill"></div></div><div class="mut"><span id="btext"></span> <b class="amt" id="bleft"></b></div><div class="line" style="margin-top:8px"><input class="field" id="budget" inputmode="numeric" placeholder="سقف مصرف ماهانه" aria-label="سقف مصرف ماهانه"><button type="button" class="go" id="setbudget">ذخیره</button></div></section>
-<section class="card"><h2>🧾 مصرف‌ها در کجا رفته؟</h2><div id="cats"></div></section>
-<section class="card"><h2>📊 شش ماه اخیر</h2><div class="bars" id="mbars"></div></section>
+<section data-frame="report.budget" class="card"><h2>🧮 بودجهٔ مصرف این ماه</h2><div class="track"><div class="fill" id="bfill"></div></div><div class="mut"><span id="btext"></span> <b class="amt" id="bleft"></b></div><div class="line" style="margin-top:8px"><input class="field" id="budget" inputmode="numeric" placeholder="سقف مصرف ماهانه" aria-label="سقف مصرف ماهانه"><button type="button" class="go" id="setbudget">ذخیره</button></div></section>
+<section data-frame="report.cats" class="card"><h2>🧾 مصرف‌ها در کجا رفته؟</h2><div id="cats"></div></section>
+<section data-frame="report.months" class="card"><h2>📊 شش ماه اخیر</h2><div class="bars" id="mbars"></div></section>
 </div>
 <div class="page" id="p-debt" hidden><h1>قرض و طلب</h1>
-<section class="stats" style="grid-template-columns:1fr 1fr"><div class="card stat" style="--c:var(--in)"><span>طلب من</span><b class="amt" id="owed"></b></div><div class="card stat" style="--c:var(--out)"><span>قرض من</span><b class="amt" id="owe"></b></div></section>
-<form class="card" id="dform" autocomplete="off">
+<section data-frame="debt.total" class="stats" style="grid-template-columns:1fr 1fr"><div class="card stat" style="--c:var(--in)"><span>طلب من</span><b class="amt" id="owed"></b></div><div class="card stat" style="--c:var(--out)"><span>قرض من</span><b class="amt" id="owe"></b></div></section>
+<form data-frame="debt.form" class="card" id="dform" autocomplete="off">
 <div class="tabs" style="grid-template-columns:1fr 1fr"><button type="button" class="tab" data-k="owed" style="--c:var(--in)">قرض دادم</button><button type="button" class="tab" data-k="owe" style="--c:var(--out)">قرض گرفتم</button></div>
 <input class="field" id="dname" placeholder="نام شخص" aria-label="نام شخص" maxlength="40" required>
 <div class="two"><input class="field" id="damount" inputmode="decimal" placeholder="مبلغ" aria-label="مبلغ" required><select class="field" id="dcur" aria-label="واحد پول"><option value="T">تومان</option><option value="AFN">افغانی</option><option value="USD">دالر</option><option value="EUR">یورو</option></select></div>
@@ -165,23 +165,23 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <button class="go" id="dgo">ثبت کن</button></form>
 <section class="card"><div id="dlist"></div><div class="mut" style="margin-top:8px">این مبلغ‌ها در موجودی حساب نمی‌شوند.</div></section>
 </div>
-<div class="page" id="p-work" hidden><div class="top"><h1>کار ساعتی</h1><div style="display:flex;gap:8px"><button type="button" class="round" data-refresh aria-label="تازه‌سازی">⟳</button><button type="button" class="round" id="wlook" aria-label="حالت شب و روز"></button></div></div>
-<section class="whero"><div class="wring" id="wring"><span class="wicon"><svg class="chrono" viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true"><circle class="c-dash" cx="32" cy="32" r="28" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="2 6"/><g class="c-arc"><path d="M32 9a23 23 0 0 1 23 23" stroke="#a78bfa" stroke-width="3.5"/><path d="M32 55a23 23 0 0 1-23-23" stroke="#22d3ee" stroke-width="3.5"/><circle cx="55" cy="32" r="3" fill="#fff"/></g><path d="M32 17l13 7.5v15L32 47l-13-7.5v-15z" fill="#8b6bff" fill-opacity=".22" stroke="#8b6bff" stroke-width="1.2" stroke-linejoin="round"/><path class="c-min" d="M32 32V21" stroke="#fff" stroke-width="2.4"/><path class="c-hour" d="M32 32h7" stroke="#2ee6a6" stroke-width="3"/><circle class="c-dot" cx="32" cy="32" r="3" fill="#2ee6a6"/></svg></span></div><div><span class="mut">درآمد این ماه</span><b class="amt" id="wsum"></b><small class="mut" id="wname2"></small></div></section>
-<div class="wtiles">
+<div class="page" id="p-work" hidden><div class="top"><h1>کار ساعتی</h1><div style="display:flex;gap:8px"><button type="button" class="round" data-refresh aria-label="تازه‌سازی">⟳</button><button type="button" class="round" id="gowset" aria-label="تنظیمات کار">⚙</button><button type="button" class="round" id="wlook" aria-label="حالت شب و روز"></button></div></div>
+<section data-frame="work.hero" class="whero"><div class="wring" id="wring"><span class="wicon"><svg class="chrono" viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true"><circle class="c-dash" cx="32" cy="32" r="28" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="2 6"/><g class="c-arc"><path d="M32 9a23 23 0 0 1 23 23" stroke="#a78bfa" stroke-width="3.5"/><path d="M32 55a23 23 0 0 1-23-23" stroke="#22d3ee" stroke-width="3.5"/><circle cx="55" cy="32" r="3" fill="#fff"/></g><path d="M32 17l13 7.5v15L32 47l-13-7.5v-15z" fill="#8b6bff" fill-opacity=".22" stroke="#8b6bff" stroke-width="1.2" stroke-linejoin="round"/><path class="c-min" d="M32 32V21" stroke="#fff" stroke-width="2.4"/><path class="c-hour" d="M32 32h7" stroke="#2ee6a6" stroke-width="3"/><circle class="c-dot" cx="32" cy="32" r="3" fill="#2ee6a6"/></svg></span></div><div><span class="mut">درآمد این ماه</span><b class="amt" id="wsum"></b><small class="mut" id="wname2"></small></div></section>
+<div data-frame="work.tiles" class="wtiles">
 <div style="--tone:#3b82f6"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3M19 6l1.5-1.5"/></svg></i><span>ساعت کار</span><b id="whours"></b></div>
 <div style="--tone:#10b981"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></i><span>روزهای کار</span><b id="wdays"></b></div>
 <div style="--tone:#f59f00"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg></i><span>درآمد امروز</span><b class="amt" id="wtoday"></b></div>
 <div style="--tone:#a855f7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><span>میانگین هر روز</span><b class="amt" id="wavg"></b></div>
 </div>
-<div class="lmoney" id="lmoney" hidden><span>💸 همین حالا درآورده‌اید</span><b><em id="lsum" class="amt"></em> <small id="lunit"></small></b><p><span>هر دقیقه:</span> <em id="lmin"></em></p></div>
-<section class="card punch"><div><span id="wstate">شیفت در جریان نیست</span><b id="wlive" dir="ltr"></b></div><button type="button" class="go" id="wpunch">▶ شروع کار</button></section>
-<section class="card goal"><h2>🎯 هدف درآمد این ماه <span id="gpct"></span></h2><div class="track"><div class="fill" id="gbar"></div></div>
+<div data-frame="work.money"><div class="lmoney" id="lmoney" hidden><span>💸 همین حالا درآورده‌اید</span><b><em id="lsum" class="amt"></em> <small id="lunit"></small></b><p><span>هر دقیقه:</span> <em id="lmin"></em></p></div></div>
+<section data-frame="work.punch" class="card punch"><div><span id="wstate">شیفت در جریان نیست</span><b id="wlive" dir="ltr"></b></div><button type="button" class="go" id="wpunch">▶ شروع کار</button></section>
+<section data-frame="work.goal" class="card goal"><h2>🎯 هدف درآمد این ماه <span id="gpct"></span></h2><div class="track"><div class="fill" id="gbar"></div></div>
 <p class="mut" id="gask">هدف‌تان را بنویسید تا بگویم چند شیفت دیگر مانده.</p>
 <div id="gneed" hidden><p><span>مانده:</span> <b id="gleft" class="amt"></b></p><div class="result"><div><span class="mut">ساعت دیگر</span><b id="ghours"></b></div><div><span class="mut">تقریباً چند شیفت</span><b id="gshifts"></b></div></div></div>
 <p id="gdone" hidden>🎉 به هدف این ماه رسیدید!</p>
 <div class="line"><input class="field" id="ginput" inputmode="decimal" placeholder="مبلغ هدف" aria-label="مبلغ هدف"><button type="button" class="go" id="gset">ذخیره</button></div></section>
-<section class="card"><h2>هفت روز اخیر</h2><div class="week" id="wweek"></div></section>
-<h2 class="whead2">ثبت شیفت دستی</h2>
+<section data-frame="work.week" class="card"><h2>هفت روز اخیر</h2><div class="week" id="wweek"></div></section>
+<details id="wmanual" data-frame="work.manual"><summary class="card">✏️ ثبت شیفت دستی</summary>
 <form class="card" id="wform" autocomplete="off">
 <div class="jcal">
 <div class="jhead"><button type="button" id="cprev" aria-label="ماه قبل">‹</button><div><b id="ctitle" data-raw></b><small id="cpicked" data-raw></small></div><button type="button" id="cnext" aria-label="ماه بعد">›</button></div>
@@ -194,18 +194,30 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <div class="two"><input class="field" id="wrate" inputmode="decimal" placeholder="مزد هر ساعت" aria-label="مزد هر ساعت"><select class="field" id="wcur" aria-label="واحد پول"><option value="T">تومان</option><option value="AFN">افغانی</option><option value="USD">دالر</option><option value="EUR">یورو</option></select></div>
 <input class="field" id="wnote" placeholder="توضیح (اختیاری)" aria-label="توضیح" maxlength="80">
 <div class="result"><div><span class="mut">ساعت کار</span><b id="wtime"></b></div><div><span class="mut">درآمد این شیفت</span><b class="amt"><span id="wpay"></span> <small id="wunit"></small></b></div></div>
-<button class="go" id="wgo">ثبت شیفت</button></form>
+<button class="go" id="wgo">ثبت شیفت</button></form></details>
+<div data-frame="work.list">
 <div class="month card"><button type="button" id="wprev" aria-label="ماه قبل">‹</button><b id="wname"></b><button type="button" id="wnext" aria-label="ماه بعد">›</button></div>
 <button type="button" class="go" id="wshare">📤 گزارش ماه به‌صورت عکس</button>
 <button type="button" class="go" id="wsend">ثبت جمع ماه در درآمد کیف</button>
-<section class="card"><div id="slist"></div></section>
+<section class="card"><div id="slist"></div></section></div>
 </div>
+<div class="page" id="p-wset" hidden><h1>تنظیمات کار</h1>
+<section class="group"><h2>💰 مزد</h2><div class="card">
+<label class="opt"><span>مزد هر ساعت</span><input id="srate" inputmode="decimal" placeholder="مبلغ"></label><label class="opt"><span>واحد پول</span><select id="scur"><option value="T">تومان</option><option value="AFN">افغانی</option><option value="USD">دالر</option><option value="EUR">یورو</option></select></label><label class="opt"><span>اضافه‌کاری بعد از</span><select id="soh"><option value="0">ندارم</option><option value="8">۸ ساعت</option><option value="9">۹ ساعت</option><option value="10">۱۰ ساعت</option><option value="12">۱۲ ساعت</option></select></label><label class="opt"><span>ضریب اضافه‌کاری</span><select id="sox"><option value="1.25">۱٫۲۵ برابر</option><option value="1.4">۱٫۴ برابر</option><option value="1.5">۱٫۵ برابر</option><option value="2">۲ برابر</option></select></label><label class="opt"><span>مزد روز جمعه</span><select id="sfx"><option value="1">عادی</option><option value="1.4">۱٫۴ برابر</option><option value="1.5">۱٫۵ برابر</option><option value="2">۲ برابر</option></select></label></div></section>
+<section class="group"><h2>🕒 ساعت‌ها</h2><div class="card">
+<label class="opt"><span>شروع همیشگی</span><input id="sfrom" type="time"></label>
+<label class="opt"><span>ختم همیشگی</span><input id="sto" type="time"></label>
+<label class="opt"><span>استراحت همیشگی (دقیقه)</span><input id="srest" inputmode="numeric" placeholder="۰"></label><label class="opt"><span>گرد کردن دقیقه‌ها</span><select id="sround"><option value="0">دقیق</option><option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option></select></label><label class="opt"><span>ریختن سکه</span><select id="scoins"><option value="on">روشن</option><option value="off">خاموش</option></select></label></div></section>
+<section class="group"><h2>🧩 نمایش کادرها</h2><div class="card" id="wframes"></div></section>
+<button type="button" class="go" id="ssave">ذخیره</button></div>
 <div class="page" id="p-set" hidden><h1>تنظیمات</h1>
 <section class="group"><h2>🌙 ظاهر</h2><div class="card"><div class="tabs">
 <button type="button" class="tab" data-th="light" style="--c:var(--acc)">☀ روز</button>
 <button type="button" class="tab" data-th="dark" style="--c:var(--acc)">🌙 شب</button>
 <button type="button" class="tab" data-th="auto" style="--c:var(--acc)">📱 خودکار</button></div></div></section>
 <section class="group"><h2>🎨 شخصی‌سازی</h2><div class="card"><div class="swatches"><button type="button" data-sw="blue" aria-label="آبی"></button><button type="button" data-sw="purple" aria-label="بنفش"></button><button type="button" data-sw="green" aria-label="سبز"></button><button type="button" data-sw="teal" aria-label="فیروزه‌ای"></button><button type="button" data-sw="rose" aria-label="گلابی"></button><button type="button" data-sw="amber" aria-label="طلایی"></button></div><label class="opt"><span>نام شما</span><input data-pref="money-name" maxlength="30" placeholder="اختیاری"></label><label class="opt"><span>فونت فارسی و پښتو</span><select data-pref="money-font-fa" data-d="vazir"><option value="vazir">وزیر</option><option value="noto">نوتو</option><option value="naskh">نسخ</option><option value="shabnam">شبنم</option><option value="sahel">ساحل</option></select></label><label class="opt"><span>فونت انگلیسی</span><select data-pref="money-font-en" data-d="inter"><option value="inter">Inter</option><option value="nunito">Nunito</option><option value="poppins">Poppins</option><option value="vazir">Vazirmatn</option></select></label><label class="opt"><span>اندازهٔ نوشته</span><select data-pref="money-size" data-d="mid"><option value="small">کوچک</option><option value="mid">متوسط</option><option value="big">بزرگ</option></select></label><label class="opt"><span>گوشه‌ها</span><select data-pref="money-round" data-d="mid"><option value="small">تیز</option><option value="mid">متوسط</option><option value="big">گرد</option></select></label><label class="opt"><span>پس‌زمینه</span><select data-pref="money-bg" data-d="soft"><option value="soft">ملایم</option><option value="warm">گرم</option><option value="cool">سرد</option><option value="plain">ساده</option></select></label><label class="opt"><span>حرکت و افکت</span><select data-pref="money-motion" data-d="on"><option value="on">روشن</option><option value="off">خاموش</option></select></label><label class="opt"><span>تمام‌صفحه</span><select data-pref="money-full" data-d="on"><option value="on">روشن</option><option value="off">خاموش</option></select></label></div></section>
+<section class="group"><h2>🧩 نمایش کادرها</h2><div class="card" id="frames"></div></section>
+<section class="group"><h2>⚙ رفتار برنامه</h2><div class="card"><label class="opt"><span>صفحهٔ شروع</span><select data-app="money-start"><option value="home">خانه</option><option value="work">کار ساعتی</option><option value="add">ثبت جدید</option><option value="report">گزارش</option><option value="debt">قرض</option></select></label><label class="opt"><span>نوع پیش‌فرض ثبت</span><select data-app="money-deftype"><option value="out">مصرف</option><option value="in">درآمد</option><option value="save">پس‌انداز</option></select></label><label class="opt"><span>لرزش هنگام ثبت</span><select data-app="money-buzz"><option value="off">خاموش</option><option value="on">روشن</option></select></label></div></section>
 <section class="group"><h2>🌐 زبان</h2><div class="card"><div class="tabs" id="langs" data-raw>
 <button type="button" class="tab" data-lang="fa" lang="fa" style="--c:var(--acc)">فارسی</button>
 <button type="button" class="tab" data-lang="en" lang="en" style="--c:var(--acc)">English</button>
@@ -220,9 +232,9 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 </main>
 <nav aria-label="صفحه‌ها">
 <button type="button" data-go="home">🏠<span>خانه</span></button>
-<button type="button" data-go="report">📊<span>گزارش</span></button>
+<button data-frame="nav.report" type="button" data-go="report">📊<span>گزارش</span></button>
 <button type="button" data-go="add" class="fab" aria-label="ثبت جدید">➕</button>
-<button type="button" data-go="debt">🤝<span>قرض</span></button>
+<button data-frame="nav.debt" type="button" data-go="debt">🤝<span>قرض</span></button>
 <button type="button" data-go="set">⚙<span>تنظیمات</span></button></nav>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
@@ -237,6 +249,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <script src="bots-config.js"></script>
 <script src="bots.js"></script>
 <script src="full.js"></script><script src="lab.js"></script>
+<script src="settings.js"></script>
 <style>
 #lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;gap:10px;overflow:auto}
 #lock[hidden]{display:none}#lock input{text-align:center;font-size:24px;letter-spacing:8px;width:240px}

@@ -3,7 +3,7 @@
 const hm=m=>Math.floor(m/60).toLocaleString(LOC)+':'+Math.round(m%60).toLocaleString(LOC,{minimumIntegerDigits:2});
 const shifts=()=>cleanShifts(load('money-shifts',[]));
 const wage=()=>{const w=load('money-wage',{});return{rate:w.rate>0?w.rate:0,cur:CUR[w.cur]?w.cur:'T'}};
-const pay=x=>x.min/60*x.rate;
+const pay=shiftPay;
 const month=off=>{const k=mkey(monthDate(off));return shifts().filter(x=>mkey(new Date(x.date+'T12:00'))===k).sort((a,b)=>a.date.localeCompare(b.date))};
 const sumIn=(l,c)=>l.filter(x=>x.cur===c).reduce((a,x)=>a+pay(x),0);
 
@@ -11,10 +11,10 @@ const sumIn=(l,c)=>l.filter(x=>x.cur===c).reduce((a,x)=>a+pay(x),0);
 let lastCoin=0;
 function live(){const start=Number(load('money-shift-live',0)),{rate,cur:c}=wage(),on=start>0&&rate>0;
  $('lmoney').hidden=!on;if(!on)return;
- const earned=(Date.now()-start)/36e5*rate;
+ const earned=shiftPay({min:(Date.now()-start)/6e4,rate,date:iso(new Date(start)),...(s=>({oh:+s.oh||0,ox:+s.ox||1.5,fx:+s.fx||1}))(load('money-work-set',{}))});
  $('lsum').textContent=fa(earned,c);$('lunit').textContent=CUR[c].n;
  $('lmin').textContent=fa(rate/60,c);
- if(Date.now()-lastCoin>2500&&document.documentElement.dataset.motion!=='off'){lastCoin=Date.now();const s=document.createElement('i');s.className='drop';s.style.left=15+Math.random()*70+'%';$('lmoney').append(s);setTimeout(()=>s.remove(),1800)}}
+ if(Date.now()-lastCoin>2500&&document.documentElement.dataset.motion!=='off'&&load('money-work-set',{}).coins!=='off'){lastCoin=Date.now();const s=document.createElement('i');s.className='drop';s.style.left=15+Math.random()*70+'%';$('lmoney').append(s);setTimeout(()=>s.remove(),1800)}}
 setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='work')live()},200);
 $('wpunch').addEventListener('click',()=>setTimeout(live,0));
 

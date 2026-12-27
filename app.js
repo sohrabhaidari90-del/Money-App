@@ -59,7 +59,7 @@ function setCur(c){cur=c;pref('money-cur',c);render()}
 $('cpick').onclick=e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c)};
 
 // ── ثبت و ویرایش ──
-let type='out',editing=null;
+let type=CATS[pref('money-deftype')]?pref('money-deftype'):'out',editing=null;
 function setType(t){type=t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('cat').innerHTML=CATS[t].map(c=>`<option>${c}</option>`).join('')}
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
 function markDay(){document.querySelectorAll('[data-ago]').forEach(b=>b.setAttribute('aria-pressed',$('date').value===ago(+b.dataset.ago)));$('jdate').textContent=$('date').value?shDate($('date').value):''}

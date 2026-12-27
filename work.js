@@ -1,12 +1,18 @@
 // کار ساعتی: هر شیفت با مزد همان روز در money-shifts نگه داشته می‌شود
 const goodShift=x=>x&&/^\w+$/.test(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&Number.isInteger(x.min)&&x.min>0&&x.min<=1440&&Number.isFinite(x.rate)&&x.rate>0;
 const clock=s=>/^\d\d:\d\d$/.test(s)?s:'';
-const cleanShifts=l=>(Array.isArray(l)?l:[]).filter(goodShift).map(x=>({id:x.id,date:x.date,from:clock(x.from),to:clock(x.to),rest:Number(x.rest)>0?Math.floor(x.rest):0,min:x.min,rate:x.rate,cur:CUR[x.cur]?x.cur:'T',note:String(x.note||'').slice(0,80)}));
+const cleanShifts=l=>(Array.isArray(l)?l:[]).filter(goodShift).map(x=>({id:x.id,date:x.date,from:clock(x.from),to:clock(x.to),rest:Number(x.rest)>0?Math.floor(x.rest):0,min:x.min,rate:x.rate,oh:+x.oh||0,ox:+x.ox>0?+x.ox:1,fx:+x.fx>0?+x.fx:1,cur:CUR[x.cur]?x.cur:'T',note:String(x.note||'').slice(0,80)}));
+// مزد یک شیفت با اضافه‌کاری و جمعه‌کاری (ضریب‌ها همان وقت ثبت ذخیره شده‌اند)
+function shiftPay(x){const over=x.oh>0?Math.max(0,x.min-x.oh*60):0,fri=new Date(x.date+'T12:00').getDay()===5;
+ return (x.min-over+over*(x.ox||1))/60*x.rate*(fri?x.fx||1:1)}
+const workSet=()=>load('money-work-set',{});
+const extra_=()=>{const s=workSet();return{oh:+s.oh||0,ox:+s.ox||1.5,fx:+s.fx||1}};
+const rounded=m=>{const r=+workSet().round||0;return r?Math.max(r,Math.round(m/r)*r):m};
 (()=>{
 let shifts=cleanShifts(load('money-shifts',[])),editing=null,mode='time';
 const keep=()=>{save('money-shifts',shifts);render()};
 const hm=m=>Math.floor(m/60).toLocaleString(LOC)+':'+(m%60).toLocaleString(LOC,{minimumIntegerDigits:2});
-const pay=x=>{const v=x.min/60*x.rate;return CUR[x.cur].d?Math.round(v*100)/100:Math.round(v)};
+const pay=x=>{const v=shiftPay(x);return CUR[x.cur].d?Math.round(v*100)/100:Math.round(v)};
 const whole=id=>Number(latin($(id).value).replace(/[^\d]/g,''))||0;
 const toMin=s=>{const [h,m]=s.split(':');return h*60+ +m};
 // شیفتی که از نیمه‌شب بگذرد هم درست حساب می‌شود
@@ -15,7 +21,7 @@ function minutes(){
  const a=$('wfrom').value,b=$('wto').value;if(!a||!b||a===b)return 0;
  return (toMin(b)-toMin(a)+1440)%1440-whole('wrest')}
 function preview(){const m=minutes(),rate=num($('wrate').value,$('wcur').value),ok=m>0&&m<=1440;
- $('wtime').textContent=ok?hm(m):'—';$('wpay').textContent=ok&&rate?fa(pay({min:m,rate,cur:$('wcur').value}),$('wcur').value)+' ':'—';$('wunit').textContent=ok&&rate?CUR[$('wcur').value].n:''}
+ $('wtime').textContent=ok?hm(rounded(m)):'—';$('wpay').textContent=ok&&rate?fa(pay({min:rounded(m),rate,cur:$('wcur').value,date:$('wdate').value,...extra_()}),$('wcur').value)+' ':'—';$('wunit').textContent=ok&&rate?CUR[$('wcur').value].n:''}
 function setMode(v){mode=v;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v));$('bytime').hidden=v!=='time';$('byspan').hidden=v!=='span';preview()}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 for(const id of ['wfrom','wto','wrest','whour','wmin','wcur'])$(id).oninput=preview;
@@ -40,20 +46,20 @@ function setDay(date){const key=mkey(new Date(date+'T12:00'));page=0;
 // با عوض‌کردن ماه، همان روز از ماه تازه انتخاب می‌شود
 function turn(step){const no=dayNo(new Date($('wdate').value+'T12:00'));page=Math.max(0,page+step);
  const l=daysOf(page).filter(d=>iso(d)<=ago(0));$('wdate').value=iso(l[Math.min(no,l.length)-1]);drawCal()}
-$('cprev').onclick=()=>turn(1);$('cnext').onclick=()=>turn(-1);
-$('cgrid').onclick=e=>{const b=e.target.closest('[data-d]');if(b){$('wdate').value=b.dataset.d;drawCal()}};
-document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>setDay(ago(+b.dataset.day)));
+$('cprev').onclick=()=>{turn(1);preview()};$('cnext').onclick=()=>{turn(-1);preview()};
+$('cgrid').onclick=e=>{const b=e.target.closest('[data-d]');if(b){$('wdate').value=b.dataset.d;drawCal();preview()}};
+document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{setDay(ago(+b.dataset.day));preview()});
 // مزد ساعت و ساعت‌های آخر به یاد می‌ماند
-function reset(){editing=null;const last=load('money-wage',{});$('wform').reset();setDay(ago(0));$('wcur').value=CUR[last.cur]?last.cur:cur;$('wrate').value=last.rate>0?fa(last.rate,$('wcur').value):'';$('wfrom').value=clock(last.from);$('wto').value=clock(last.to);$('wgo').textContent='ثبت شیفت';setMode('time')}
+function reset(){editing=null;const last=load('money-wage',{});$('wform').reset();setDay(ago(0));$('wcur').value=CUR[last.cur]?last.cur:cur;$('wrate').value=last.rate>0?fa(last.rate,$('wcur').value):'';const s=workSet();$('wfrom').value=clock(s.from)||clock(last.from);$('wto').value=clock(s.to)||clock(last.to);$('wrest').value=s.rest||'';$('wgo').textContent='ثبت شیفت';setMode('time')}
 $('wform').onsubmit=e=>{e.preventDefault();const min=minutes(),rate=num($('wrate').value,$('wcur').value);
  if(!$('wdate').value||!(min>0&&min<=1440)||!rate){$('status').textContent='⚠️ تاریخ، ساعت کار و مزد هر ساعت را درست وارد کنید.';return}
- const t=mode==='time',x={id:editing||Date.now().toString(36),date:$('wdate').value,from:t?$('wfrom').value:'',to:t?$('wto').value:'',rest:t?whole('wrest'):0,min,rate,cur:$('wcur').value,note:$('wnote').value.trim()};
+ const before=shifts.find(y=>y.id===editing),t=mode==='time',x={id:editing||Date.now().toString(36),date:$('wdate').value,from:t?$('wfrom').value:'',to:t?$('wto').value:'',rest:t?whole('wrest'):0,min:editing?min:rounded(min),...(before?{oh:before.oh,ox:before.ox,fx:before.fx}:extra_()),rate,cur:$('wcur').value,note:$('wnote').value.trim()};
  shifts=shifts.filter(y=>y.id!==x.id).concat(x);save('money-wage',{rate,cur:x.cur,from:x.from,to:x.to});keep();reset();$('status').textContent='✅ ثبت شد'};
 $('slist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=shifts.find(y=>y.id===b.closest('.debtrow').dataset.id);
- if(b.dataset.a==='edit'){reset();editing=x.id;setDay(x.date);$('wcur').value=x.cur;$('wrate').value=fa(x.rate,x.cur);$('wnote').value=x.note;
+ if(b.dataset.a==='edit'){reset();$('wmanual').open=true;editing=x.id;setDay(x.date);$('wcur').value=x.cur;$('wrate').value=fa(x.rate,x.cur);$('wnote').value=x.note;
   if(x.from){$('wfrom').value=x.from;$('wto').value=x.to;$('wrest').value=x.rest||''}else{setMode('span');$('whour').value=Math.floor(x.min/60);$('wmin').value=x.min%60}
   $('wgo').textContent='ذخیره تغییرات';preview();scrollTo(0,0)}
- else{shifts=shifts.filter(y=>y!==x);keep();toast('🗑️ حذف شد','برگرداندن',()=>{shifts.push(x);keep()})}};
+ else if(b.dataset.a==='del'){shifts=shifts.filter(y=>y!==x);keep();toast('🗑️ حذف شد','برگرداندن',()=>{shifts.push(x);keep()})}};
 const monthList=off=>{const k=mkey(monthDate(off));return shifts.filter(x=>mkey(new Date(x.date+'T12:00'))===k).sort((a,b)=>b.date.localeCompare(a.date))};
 const sums=l=>{const s={};l.forEach(x=>s[x.cur]=(s[x.cur]||0)+pay(x));return Object.entries(s)};
 const money=l=>sums(l).map(([c,v])=>`<div>${fa(v,c)} <small>${CUR[c].n}</small></div>`).join('')||fa(0);
@@ -88,12 +94,13 @@ $('wpunch').onclick=()=>{const s=running(),rate=num($('wrate').value,$('wcur').v
  if(!s){save('money-shift-live',Date.now());save('money-wage',{...load('money-wage',{}),rate,cur:$('wcur').value});tick();return}
  const min=Math.round((Date.now()-s)/60000),a=new Date(s);
  if(min<1||min>1440){localStorage.removeItem('money-shift-live');tick();$('status').textContent=min<1?'کمتر از یک دقیقه بود و ثبت نشد.':'⚠️ بیشتر از ۲۴ ساعت گذشته؛ این شیفت را دستی ثبت کنید.';return}
- shifts.push({id:Date.now().toString(36),date:iso(a),from:hhmm(a),to:hhmm(new Date()),rest:0,min,rate,cur:$('wcur').value,note:''});
+ shifts.push({id:Date.now().toString(36),date:iso(a),from:hhmm(a),to:hhmm(new Date()),rest:0,min:rounded(min),...extra_(),rate,cur:$('wcur').value,note:''});
  localStorage.removeItem('money-shift-live');keep();tick();$('status').textContent='✅ ثبت شد'};
 setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='work')tick()},1000);tick();
 $('wprev').onclick=()=>$('prevm').click();$('wnext').onclick=()=>$('nextm').click();
 $('gowork').onclick=()=>{reset();go('work')};
 $('cal').addEventListener('click',drawCal);
+window.resetShift=reset;
 window.reloadShifts=()=>{shifts=cleanShifts(load('money-shifts',[]));render()};
 reset();
 })();

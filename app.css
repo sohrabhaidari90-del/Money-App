@@ -108,3 +108,15 @@ body[data-page=work] nav{background:#141b31!important;border-color:#252f4f!impor
 #p-home #opencrypto .face img{width:56px;height:56px;filter:drop-shadow(0 5px 6px #0007)}
 @keyframes botfloat{50%{transform:translateY(-4px)}}
 @keyframes botring{0%{opacity:.8;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.15)}}
+
+/* آیکن آیندهٔ کار ساعتی؛ هم‌اندازهٔ آیکن ربات */
+#p-home .workcard .wicon{position:relative;width:64px;height:64px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#1b2464,#070b22 75%);box-shadow:0 0 0 1.5px #22d3ee88,0 0 18px #22d3ee55,inset 0 0 16px #8b6bff66}
+#p-home .workcard .wicon::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff33 50%,transparent 60%);transform:translateX(-100%);animation:scan 3.4s ease-in-out infinite}
+.wicon .chrono{width:56px;height:56px;filter:drop-shadow(0 0 3px #22d3ee)}
+.chrono *{transform-origin:32px 32px}
+.c-dash{animation:spin 18s linear infinite}.c-arc{animation:spin 6s linear infinite reverse}
+.c-min{animation:spin 8s linear infinite}.c-hour{animation:spin 48s linear infinite}
+.c-dot{animation:glow 1.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{opacity:.35}}
+@keyframes scan{55%,100%{transform:translateX(100%)}}

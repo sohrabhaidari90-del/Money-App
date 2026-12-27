@@ -9,7 +9,7 @@ const q=s=>page.querySelector(s),coinCard=()=>q('#coins .card.pro');
 const ALL={verdict:()=>q('#verdict .card'),market:()=>window.botData().world?q('#botmarket .card:first-child'):null,week:()=>window.botData().coins.length?q('#botmarket .card:last-child'):null,
  coins:coinCard,signals:coinCard,hold:coinCard,risk:coinCard,mood:()=>q('#mood'),news:()=>q('#news'),alerts:()=>q('#lab-alerts'),convert:()=>q('#lab-convert'),compare:()=>q('#lab-compare'),dca:()=>q('#lab-dca'),botguide:()=>q('#botguide'),sources:()=>q('.card.src')};
 // دسته‌ها؛ ترتیب ورق زدن هم همین است
-const GROUPS=[['بازار',['verdict','market','week','movers','mood','news']],['تحلیل',['coins','signals','levels','compare','corr','danger']],['ابزارهای من',['hold','journal','alerts','convert','profit','risk','dca']],['آموزش و تنظیمات',['botguide','quiz','sources','settings']]];
+const GROUPS=[['بازار',['verdict','market','movers','mood','news']],['تحلیل',['coins','levels','compare','corr','danger']],['ابزارهای من',['journal','alerts','convert','profit','risk','dca']],['آموزش و تنظیمات',['botguide','sources','settings']]];
 const lab=k=>()=>q('#lab-'+k);
 for(const k of ['movers','levels','corr','danger','journal','profit','quiz','settings'])ALL[k]=lab(k);
 const SEC=Object.fromEntries(GROUPS.flatMap(g=>g[1]).map(k=>[k,ALL[k]]));

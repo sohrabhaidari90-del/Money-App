@@ -227,7 +227,7 @@ body.boxed #p-crypto .card:not(.full) *{animation-play-state:paused}
 #botmenu b{font-size:14px}#botmenu small{font-size:10px;color:var(--mute)}#botmenu em{font-style:normal;font-weight:800;font-size:15px;margin-top:auto;color:var(--ink)}#botmenu em span{font-size:11px}
 @keyframes tilein{from{opacity:0;transform:translateY(16px) scale(.95)}}
 .picks{display:none}.full .picks{display:flex;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}.picks button{flex:0 0 auto}
-.part[data-p=signals],.part[data-p=hold],.part[data-p=risk]{display:none}
+.part[data-p=risk]{display:none}
 #p-crypto .card.full[data-sub]>:not(.fx,.banner,.dots,.picks,.part){display:none}
 #p-crypto .card.full[data-sub]>.part{display:none}
 #p-crypto .card.full[data-sub=signals]>.part[data-p=signals],#p-crypto .card.full[data-sub=hold]>.part[data-p=hold],#p-crypto .card.full[data-sub=risk]>.part[data-p=risk]{display:block}

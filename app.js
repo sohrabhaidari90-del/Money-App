@@ -29,10 +29,6 @@ function render(){
  $('today').textContent='امروز: +'+fa(sum('in',x=>real(x)&&x.date===td))+' وارده  •  −'+fa(sum('out',x=>real(x)&&x.date===td))+' مصرف';
  const pct=goal?Math.max(0,Math.min(100,s/goal*100)):0;$('goalfill').style.width=pct+'%';
  $('goaltext').textContent=goal?fa(s)+' از '+fa(goal)+' '+unit()+' ('+fa(pct)+'٪)'+(pct>=100?' 🎉 به هدف رسیدید!':''):'هنوز هدفی تعیین نشده است.';
- const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);const key=iso(d);return{d,a:sum('in',x=>real(x)&&x.date===key),b:sum('out',x=>real(x)&&x.date===key)}});
- const max=Math.max(1,...days.flatMap(d=>[d.a,d.b]));
- if(!$('bars').children.length)$('bars').innerHTML=days.map(d=>'<div class="day"><div class="pair"><i style="background:var(--in)"></i><i style="background:var(--out)"></i></div><span></span></div>').join('');
- requestAnimationFrame(()=>days.forEach((d,k)=>{const c=$('bars').children[k],b=c.querySelectorAll('i');b[0].style.height=d.a/max*100+'%';b[1].style.height=d.b/max*100+'%';b[0].title=fa(d.a);b[1].title=fa(d.b);c.querySelector('span').textContent=d.d.toLocaleDateString(LOC,{weekday:'narrow'})}));
  const by={};items.filter(x=>x.type==='out'&&real(x)).forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amount);
  const e=Object.entries(by).sort((a,b)=>b[1]-a[1]);
  $('cats').innerHTML=e.length?e.map(([k,v])=>`<div class="cr">${esc(k)} — ${fa(v)} ${unit()}<div class="track"><div class="fill" style="width:${v/o*100}%"></div></div></div>`).join(''):'هنوز مصرفی ثبت نشده است.';

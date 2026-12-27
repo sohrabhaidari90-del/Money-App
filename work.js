@@ -20,14 +20,28 @@ function setMode(v){mode=v;document.querySelectorAll('[data-m]').forEach(b=>b.se
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 for(const id of ['wfrom','wto','wrest','whour','wmin','wcur'])$(id).oninput=preview;
 $('wrate').oninput=e=>{const c=$('wcur').value,n=num(e.target.value,c);if(!/[.٫]\d?0?$/.test(e.target.value))e.target.value=n?fa(n,c):'';preview()};
+// تاریخ با ماه‌های خورشیدی؛ تاریخ اصلی در wdate می‌ماند
+const dayNo=d=>parseInt(part(d,{day:'numeric'}));
+function daysOf(off){const d=monthDate(off),key=mkey(d),today=ago(0),out=[];d.setDate(d.getDate()-dayNo(d)+1);
+ while(mkey(d)===key&&iso(d)<=today){out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+function fillDays(off,pickDate,pickNo){const l=daysOf(off);
+ $('wjd').innerHTML=l.map(d=>`<option value="${iso(d)}">${jalali(d,{day:'numeric'})} · ${d.toLocaleDateString(LOC,{weekday:'long'})}</option>`).join('');
+ const hit=l.find(d=>iso(d)===pickDate)||l[Math.min(pickNo||l.length,l.length)-1];$('wjd').value=$('wdate').value=iso(hit)}
+function setDay(date){const key=mkey(new Date(date+'T12:00'));let at=-1,n=12;
+ for(let off=0;off<120;off++){if(mkey(monthDate(off))===key){at=off;break}}
+ if(at<0){date=ago(0);at=0}n=Math.max(n,at+1);
+ $('wjm').innerHTML=Array.from({length:n},(_,off)=>`<option value="${off}">${jalali(monthDate(off),{month:'long'})} ${jalali(monthDate(off),{year:'numeric'}).replace(/\s*(AP|هـ\.ش\.|ه\.ش\.).*$/,'')}</option>`).join('');
+ $('wjm').value=at;fillDays(at,date)}
+$('wjm').onchange=()=>fillDays(+$('wjm').value,null,dayNo(new Date($('wdate').value+'T12:00')));
+$('wjd').onchange=()=>{$('wdate').value=$('wjd').value};
 // مزد ساعت و ساعت‌های آخر به یاد می‌ماند
-function reset(){editing=null;const last=load('money-wage',{});$('wform').reset();$('wdate').value=ago(0);$('wcur').value=CUR[last.cur]?last.cur:cur;$('wrate').value=last.rate>0?fa(last.rate,$('wcur').value):'';$('wfrom').value=clock(last.from);$('wto').value=clock(last.to);$('wgo').textContent='ثبت شیفت';setMode('time')}
+function reset(){editing=null;const last=load('money-wage',{});$('wform').reset();setDay(ago(0));$('wcur').value=CUR[last.cur]?last.cur:cur;$('wrate').value=last.rate>0?fa(last.rate,$('wcur').value):'';$('wfrom').value=clock(last.from);$('wto').value=clock(last.to);$('wgo').textContent='ثبت شیفت';setMode('time')}
 $('wform').onsubmit=e=>{e.preventDefault();const min=minutes(),rate=num($('wrate').value,$('wcur').value);
  if(!$('wdate').value||!(min>0&&min<=1440)||!rate){$('status').textContent='⚠️ تاریخ، ساعت کار و مزد هر ساعت را درست وارد کنید.';return}
  const t=mode==='time',x={id:editing||Date.now().toString(36),date:$('wdate').value,from:t?$('wfrom').value:'',to:t?$('wto').value:'',rest:t?whole('wrest'):0,min,rate,cur:$('wcur').value,note:$('wnote').value.trim()};
  shifts=shifts.filter(y=>y.id!==x.id).concat(x);save('money-wage',{rate,cur:x.cur,from:x.from,to:x.to});keep();reset();$('status').textContent='✅ ثبت شد'};
 $('slist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=shifts.find(y=>y.id===b.closest('.debtrow').dataset.id);
- if(b.dataset.a==='edit'){reset();editing=x.id;$('wdate').value=x.date;$('wcur').value=x.cur;$('wrate').value=fa(x.rate,x.cur);$('wnote').value=x.note;
+ if(b.dataset.a==='edit'){reset();editing=x.id;setDay(x.date);$('wcur').value=x.cur;$('wrate').value=fa(x.rate,x.cur);$('wnote').value=x.note;
   if(x.from){$('wfrom').value=x.from;$('wto').value=x.to;$('wrest').value=x.rest||''}else{setMode('span');$('whour').value=Math.floor(x.min/60);$('wmin').value=x.min%60}
   $('wgo').textContent='ذخیره تغییرات';preview();scrollTo(0,0)}
  else{shifts=shifts.filter(y=>y!==x);keep();toast('🗑️ حذف شد','برگرداندن',()=>{shifts.push(x);keep()})}};
@@ -69,6 +83,7 @@ $('wpunch').onclick=()=>{const s=running(),rate=num($('wrate').value,$('wcur').v
 setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='work')tick()},1000);tick();
 $('wprev').onclick=()=>$('prevm').click();$('wnext').onclick=()=>$('nextm').click();
 $('gowork').onclick=()=>{reset();go('work')};
+$('cal').addEventListener('click',()=>setDay($('wdate').value));
 window.reloadShifts=()=>{shifts=cleanShifts(load('money-shifts',[]));render()};
 reset();
 })();

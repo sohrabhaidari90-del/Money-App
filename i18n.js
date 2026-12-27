@@ -116,7 +116,7 @@ const D=`
 حذف شد|Deleted|ړنګ شو
 برگرداندن|Undo|بېرته راوړل
 هیچ قرض یا طلبی ثبت نشده است|No debts recorded|هیڅ پور ثبت شوی نه دی
-قرض و طلب در موجودی حساب نمی‌شود|Debts are not counted in the balance|پورونه په موجودۍ کې نه شمېرل کېږي
+این مبلغ‌ها در موجودی حساب نمی‌شوند|Debts are not counted in the balance|پورونه په موجودۍ کې نه شمېرل کېږي
 تاریخچه|History|تاریخچه
 جستجو در توضیح و دسته|Search notes and categories|په یادښت او ډله کې لټون
 جستجو|Search|لټون
@@ -652,6 +652,69 @@ RSI بالای ۷۰ یعنی چه؟|What does RSI above 70 mean?|له ۷۰ پو�
 کل پس‌انداز:|Total savings:|ټوله سپما:
 در این ماه چیزی ثبت نشده. از دکمهٔ ➕ شروع کنید|Nothing recorded this month. Start with the ➕ button|په دې میاشت کې څه نه دي ثبت شوي. د ➕ تڼۍ نه پیل وکړئ
 واحد پول|Currency|اسعار
+گزارش|Report|راپور
+قرض|Loans|پور
+قرض دادم|I lent|پور مې ورکړ
+قرض گرفتم|I borrowed|پور مې واخیست
+موعد پس دادن (اختیاری)|Due date (optional)|د بېرته ورکولو نېټه (اختیاري)
+تسویه شد|Settled|تصفیه شو
+⚠️ وقتش گذشته:|⚠️ Overdue:|⚠️ وخت یې تېر دی:
+موعد:|Due:|نېټه:
+پرداخت قسطی|Part payment|قسط
+✅ تسویه|✅ Settle|✅ تصفیه
+✏️ ویرایش|✏️ Edit|✏️ سمون
+🗑️ حذف|🗑️ Delete|🗑️ ړنګول
+مبلغ پرداخت‌شده|Amount paid|ورکړل شوی مبلغ
+✅ پرداخت ثبت شد|✅ Payment saved|✅ ورکړه ثبت شوه
+🧮 بودجهٔ مصرف این ماه|🧮 This month's budget|🧮 د دې میاشتې بودیجه
+⚠️ از بودجه بیشتر خرج شده:|⚠️ Over budget by:|⚠️ له بودیجې زیات:
+باقی مانده:|Left:|پاتې:
+✅ بودجه ذخیره شد|✅ Budget saved|✅ بودیجه خوندي شوه
+🧾 مصرف‌ها در کجا رفته؟|🧾 Where the money went|🧾 پیسې چېرته ولاړې؟
+📊 شش ماه اخیر|📊 Last six months|📊 وروستۍ شپږ میاشتې
+🎨 شخصی‌سازی|🎨 Personalise|🎨 شخصي کول
+نام شما|Your name|ستاسو نوم
+اختیاری|Optional|اختیاري
+فونت فارسی و پښتو|Persian and Pashto font|د فارسي او پښتو فونټ
+فونت انگلیسی|English font|انګلیسي فونټ
+وزیر|Vazir|وزیر
+نوتو|Noto|نوتو
+نسخ|Naskh|نسخ
+شبنم|Shabnam|شبنم
+ساحل|Sahel|ساحل
+اندازهٔ نوشته|Text size|د لیک اندازه
+کوچک|Small|کوچنی
+بزرگ|Large|لوی
+گوشه‌ها|Corners|کنجونه
+تیز|Sharp|تېز
+گرد|Round|ګرد
+پس‌زمینه|Background|شالید
+ملایم|Soft|نرم
+گرم|Warm|ګرم
+سرد|Cool|سوړ
+ساده|Plain|ساده
+حرکت و افکت|Motion and effects|حرکت او اغېزې
+تمام‌صفحه|Full screen|بشپړه پرده
+روشن|On|روښانه
+خاموش|Off|بند
+آبی|Blue|آبي
+بنفش|Purple|ارغواني
+سبز|Green|شین
+فیروزه‌ای|Teal|فیروزه یي
+گلابی|Rose|ګلابي
+طلایی|Gold|زرین
+قفل بعد از خروج|Lock after leaving|له وتلو وروسته قفل
+فوری|Immediately|سمدستي
+۳۰ ثانیه|30 seconds|۳۰ ثانیې
+۵ دقیقه|5 minutes|۵ دقیقې
+محو شدن در پس‌زمینه|Blur in background|په شالید کې تیاره کول
+رمز پشتیبان (اختیاری)|Backup password (optional)|د بیک اپ رمز (اختیاري)
+رمز پشتیبان|Backup password|د بیک اپ رمز
+⚠️ رمز پشتیبان دست‌کم ۶ حرف باشد|⚠️ Use at least 6 characters|⚠️ رمز لږ تر لږه ۶ توري وي
+⚠️ اول رمز این پشتیبان را بنویسید، بعد دوباره فایل را انتخاب کنید|⚠️ Type the backup password first, then choose the file again|⚠️ لومړی د بیک اپ رمز ولیکئ، بیا فایل وټاکئ
+⚠️ این فایل خوانده نشد. رمز و فایل را بررسی کنید|⚠️ Could not read the file. Check the password and file|⚠️ فایل ونه لوستل شو
+✅ معلومات در حافظهٔ گوشی محفوظ نگه داشته می‌شود|✅ Data is kept safely in phone storage|✅ معلومات د موبایل په حافظه کې خوندي ساتل کېږي
+معلومات در حافظهٔ گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید|Data is stored on your phone. Back up now and then|معلومات په موبایل کې خوندي کېږي. کله کله بیک اپ واخلئ
 {}: {}٪|{}: {}%|{}: {}٪`;
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
 const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);

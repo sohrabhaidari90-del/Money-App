@@ -1,4 +1,5 @@
 // کیف پول من — هستهٔ سادهٔ برنامه
+// بقیهٔ بخش‌ها: debts.js (قرض)، report.js (گزارش)، custom.js (شخصی‌سازی)، backup.js (پشتیبان)
 // ترتیب فایل: ۱) ابزارها  ۲) معلومات  ۳) صفحه‌ها  ۴) ثبت  ۵) تنظیمات  ۶) رفتن بین صفحه‌ها
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -24,9 +25,9 @@ const signed=x=>x.type==='save'&&x.cat==='برداشت از پس‌انداز'?-
 const total=(l,t)=>l.filter(x=>x.type===t).reduce((a,x)=>a+signed(x),0);
 
 // ── عدد و تاریخ ──
-const fa=n=>(CUR[cur].d?Math.round(n*100)/100:Math.round(n)).toLocaleString(LOC,{maximumFractionDigits:2});
+const fa=(n,c=cur)=>(CUR[c].d?Math.round(n*100)/100:Math.round(n)).toLocaleString(LOC,{maximumFractionDigits:2});
 const latin=v=>String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.');
-const num=v=>{const t=latin(v);if(!CUR[cur].d)return Number(t.replace(/[^\d]/g,''));return Number(t.replace(/[^\d.]/g,'').match(/^\d*(\.\d{0,2})?/)[0])||0};
+const num=(v,c=cur)=>{const t=latin(v);if(!CUR[c].d)return Number(t.replace(/[^\d]/g,''));return Number(t.replace(/[^\d.]/g,'').match(/^\d*(\.\d{0,2})?/)[0])||0};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const jalali=(d,o)=>d.toLocaleDateString((LANG==='fa'?cal:LOC)+'-u-ca-persian',o);
 const shDate=s=>jalali(new Date(s+'T12:00'),{day:'numeric',month:'long',year:'numeric'});
@@ -35,7 +36,7 @@ const mkey=d=>part(d,{year:'numeric',month:'numeric'});
 function monthDate(off){const d=new Date();d.setHours(12);for(let k=0;k<off;k++)d.setDate(d.getDate()-parseInt(part(d,{day:'numeric'})));return d}
 
 // ── صفحهٔ اول ──
-let moff=0;
+let moff=0;const hooks=[];
 function render(){
  const mine=all.filter(x=>x.cur===cur);
  $('balance').textContent=fa(total(mine,'in')-total(mine,'out')-total(mine,'save'));
@@ -47,10 +48,12 @@ function render(){
  $('cpick').innerHTML=used.map(c=>`<button type="button" class="tab" data-c="${c}" style="--c:var(--acc)" aria-pressed="${c===cur}">${CUR[c].n}</button>`).join('');
  const d=monthDate(moff),key=mkey(d),m=mine.filter(x=>mkey(new Date(x.date+'T12:00'))===key).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
  $('mname').textContent=jalali(d,{month:'long',year:'numeric'});$('nextm').disabled=!moff;
- const real=m.filter(x=>!x.move);
+ const real=m.filter(x=>!x.move),q=$('q').value.trim(),found=q?mine.filter(x=>(x.cat+' '+(x.note||'')).includes(q)).sort((a,b)=>b.date.localeCompare(a.date)):m;
  for(const t of ['in','out','save'])$('t'+t).textContent=fa(total(real,t));
- $('list').innerHTML=m.length?m.map(x=>`<div class="row" style="--c:var(--${x.type})"><span style="font-size:22px">${TYPES[x.type].i}</span><div class="mid">${esc(x.cat)}${x.note?' · '+esc(x.note):''}<div class="mut">${shDate(x.date)}</div></div><span class="amt">${x.type==='out'||signed(x)<0?'−':'+'}${fa(x.amount)}</span><button data-e="${x.id}" aria-label="ویرایش">✏️</button><button data-d="${x.id}" aria-label="حذف">🗑️</button></div>`).join(''):'<div class="mut">در این ماه چیزی ثبت نشده. از دکمهٔ ➕ شروع کنید.</div>';
+ $('list').innerHTML=found.length?found.map(x=>`<div class="row" style="--c:var(--${x.type})"><span style="font-size:22px">${TYPES[x.type].i}</span><div class="mid">${esc(x.cat)}${x.note?' · '+esc(x.note):''}<div class="mut">${shDate(x.date)}</div></div><span class="amt">${x.type==='out'||signed(x)<0?'−':'+'}${fa(x.amount)}</span><button data-e="${x.id}" aria-label="ویرایش">✏️</button><button data-d="${x.id}" aria-label="حذف">🗑️</button></div>`).join(''):'<div class="mut">در این ماه چیزی ثبت نشده. از دکمهٔ ➕ شروع کنید.</div>';
+ hooks.forEach(h=>h());
 }
+$('q').oninput=()=>render();
 $('prevm').onclick=()=>{moff++;render()};$('nextm').onclick=()=>{moff--;render()};
 function setCur(c){cur=c;pref('money-cur',c);render()}
 $('cpick').onclick=e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c)};
@@ -101,17 +104,6 @@ document.querySelectorAll('#langs [data-lang]').forEach(b=>{b.setAttribute('aria
 const calLabel=()=>$('cal').textContent='📅 ماه‌ها: '+(cal==='fa-IR'?'ایرانی':'افغانی');
 $('cal').onclick=()=>{cal=cal==='fa-IR'?'fa-AF':'fa-IR';pref('cal',cal);calLabel();render()};
 
-// پشتیبان: همهٔ معلومات پول، حتی بخش‌هایی که فعلاً در برنامه نیست (مثل قرض‌ها)
-$('export').onclick=()=>{const money=load('money',{});
- const data={items:all,goals:money.goals,debts:load('money-debts',[]),budgets:load('money-budget',{}),rates:load('money-rates',{})};
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='money-backup-'+ago(0)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('import').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());
- const found=clean(d.items),ids=new Set(found.map(x=>x.id));all=all.filter(x=>!ids.has(x.id)).concat(found);
- if(d.goals)save('money',{...load('money',{}),goals:d.goals});
- if(Array.isArray(d.debts))save('money-debts',d.debts);
- if(d.budgets)save('money-budget',d.budgets);
- keep();$('status').textContent='✅ پشتیبان بازگردانده شد.'}catch{$('status').textContent='⚠️ این فایل خوانده نشد.'}e.target.value=''};
-
 // ── رفتن بین صفحه‌ها؛ دکمهٔ برگشت گوشی یک صفحه عقب می‌رود ──
 function show(p){document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!=='p-'+p);
  document.querySelectorAll('nav button').forEach(b=>b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.dataset.page=p;scrollTo(0,0)}
@@ -124,5 +116,5 @@ addEventListener('popstate',e=>{stack=e.state?.s||['home'];show(stack[stack.leng
 window.resume=()=>{const p=kept?.[kept.length-1];if(!p||!$('p-'+p))return;stack=kept;history.replaceState({s:stack},'');show(p);return p};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='add')reset();go(b.dataset.go)});
 
-theme(pref('theme'));calLabel();setType(type);reset();render();show('home');
+theme(pref('theme'));calLabel();setType(type);reset();show('home');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

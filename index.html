@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.priceto.day https://cdn.jsdelivr.net https://api.rss2json.com https://data-api.binance.vision https://api.alternative.me https://api.coingecko.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.priceto.day https://cdn.jsdelivr.net https://api.rss2json.com https://data-api.binance.vision https://api.alternative.me https://api.coingecko.com; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="sohrabhaidari90-del">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -113,9 +113,10 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 </style>
 <link rel="stylesheet" href="pro.css">
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="app.css">
 <main>
 <div class="page" id="p-home" hidden>
-<div class="top"><h1>کیف پول من</h1><button type="button" id="themeq" aria-label="حالت شب و روز"></button></div>
+<div class="top"><div><small id="hello" data-raw></small><h1>کیف پول من</h1></div><div><button type="button" class="round" id="eye" aria-label="پنهان‌کردن مبلغ‌ها"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button> <button type="button" class="round" id="themeq" aria-label="حالت شب و روز"></button></div></div>
 <div class="tabs" id="cpick" hidden></div>
 <header class="hero">
 <div>💳 پول موجود در حساب</div>
@@ -128,7 +129,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <div class="card stat" style="--c:var(--out)"><span>مصرف</span><b id="tout">۰</b></div>
 <div class="card stat" style="--c:var(--save)"><span>پس‌انداز</span><b id="tsave">۰</b></div>
 </section>
-<section class="card"><div id="list"></div></section>
+<section class="card"><input class="field" id="q" type="search" placeholder="جستجو در توضیح و دسته" aria-label="جستجو"><div id="list"></div></section>
 <div id="wrates" hidden></div>
 </div>
 <div class="page" id="p-add" hidden><h1 id="ftitle">ثبت جدید</h1><form class="card" id="form" autocomplete="off">
@@ -145,39 +146,54 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <input class="field" id="note" placeholder="توضیح (اختیاری)" maxlength="80" aria-label="توضیح">
 <button class="go" id="go">ثبت کن</button>
 </form></div>
+<div class="page" id="p-report" hidden><h1>گزارش</h1>
+<div class="month card"><button type="button" id="rprev" aria-label="ماه قبل">‹</button><b id="rname"></b><button type="button" id="rnext" aria-label="ماه بعد">›</button></div>
+<section class="card"><h2>🧮 بودجهٔ مصرف این ماه</h2><div class="track"><div class="fill" id="bfill"></div></div><div class="mut"><span id="btext"></span> <b class="amt" id="bleft"></b></div><div class="line" style="margin-top:8px"><input class="field" id="budget" inputmode="numeric" placeholder="سقف مصرف ماهانه" aria-label="سقف مصرف ماهانه"><button type="button" class="go" id="setbudget">ذخیره</button></div></section>
+<section class="card"><h2>🧾 مصرف‌ها در کجا رفته؟</h2><div id="cats"></div></section>
+<section class="card"><h2>📊 شش ماه اخیر</h2><div class="bars" id="mbars"></div></section>
+</div>
+<div class="page" id="p-debt" hidden><h1>قرض و طلب</h1>
+<section class="stats" style="grid-template-columns:1fr 1fr"><div class="card stat" style="--c:var(--in)"><span>طلب من</span><b class="amt" id="owed"></b></div><div class="card stat" style="--c:var(--out)"><span>قرض من</span><b class="amt" id="owe"></b></div></section>
+<form class="card" id="dform" autocomplete="off">
+<div class="tabs" style="grid-template-columns:1fr 1fr"><button type="button" class="tab" data-k="owed" style="--c:var(--in)">قرض دادم</button><button type="button" class="tab" data-k="owe" style="--c:var(--out)">قرض گرفتم</button></div>
+<input class="field" id="dname" placeholder="نام شخص" aria-label="نام شخص" maxlength="40" required>
+<div class="two"><input class="field" id="damount" inputmode="decimal" placeholder="مبلغ" aria-label="مبلغ" required><select class="field" id="dcur" aria-label="واحد پول"><option value="T">تومان</option><option value="AFN">افغانی</option><option value="USD">دالر</option><option value="EUR">یورو</option></select></div>
+<label class="mut" for="ddue">موعد پس دادن (اختیاری)</label><input class="field" id="ddue" type="date">
+<input class="field" id="dnote" placeholder="توضیح (اختیاری)" aria-label="توضیح" maxlength="80">
+<button class="go" id="dgo">ثبت کن</button></form>
+<section class="card"><div id="dlist"></div><div class="mut" style="margin-top:8px">این مبلغ‌ها در موجودی حساب نمی‌شوند.</div></section>
+</div>
 <div class="page" id="p-set" hidden><h1>تنظیمات</h1>
 <section class="group"><h2>🌙 ظاهر</h2><div class="card"><div class="tabs">
 <button type="button" class="tab" data-th="light" style="--c:var(--acc)">☀ روز</button>
 <button type="button" class="tab" data-th="dark" style="--c:var(--acc)">🌙 شب</button>
 <button type="button" class="tab" data-th="auto" style="--c:var(--acc)">📱 خودکار</button></div></div></section>
+<section class="group"><h2>🎨 شخصی‌سازی</h2><div class="card"><div class="swatches"><button type="button" data-sw="blue" aria-label="آبی"></button><button type="button" data-sw="purple" aria-label="بنفش"></button><button type="button" data-sw="green" aria-label="سبز"></button><button type="button" data-sw="teal" aria-label="فیروزه‌ای"></button><button type="button" data-sw="rose" aria-label="گلابی"></button><button type="button" data-sw="amber" aria-label="طلایی"></button></div><label class="opt"><span>نام شما</span><input data-pref="money-name" maxlength="30" placeholder="اختیاری"></label><label class="opt"><span>فونت فارسی و پښتو</span><select data-pref="money-font-fa" data-d="vazir"><option value="vazir">وزیر</option><option value="noto">نوتو</option><option value="naskh">نسخ</option><option value="shabnam">شبنم</option><option value="sahel">ساحل</option></select></label><label class="opt"><span>فونت انگلیسی</span><select data-pref="money-font-en" data-d="inter"><option value="inter">Inter</option><option value="nunito">Nunito</option><option value="poppins">Poppins</option><option value="vazir">Vazirmatn</option></select></label><label class="opt"><span>اندازهٔ نوشته</span><select data-pref="money-size" data-d="mid"><option value="small">کوچک</option><option value="mid">متوسط</option><option value="big">بزرگ</option></select></label><label class="opt"><span>گوشه‌ها</span><select data-pref="money-round" data-d="mid"><option value="small">تیز</option><option value="mid">متوسط</option><option value="big">گرد</option></select></label><label class="opt"><span>پس‌زمینه</span><select data-pref="money-bg" data-d="soft"><option value="soft">ملایم</option><option value="warm">گرم</option><option value="cool">سرد</option><option value="plain">ساده</option></select></label><label class="opt"><span>حرکت و افکت</span><select data-pref="money-motion" data-d="on"><option value="on">روشن</option><option value="off">خاموش</option></select></label><label class="opt"><span>تمام‌صفحه</span><select data-pref="money-full" data-d="on"><option value="on">روشن</option><option value="off">خاموش</option></select></label></div></section>
 <section class="group"><h2>🌐 زبان</h2><div class="card"><div class="tabs" id="langs" data-raw>
 <button type="button" class="tab" data-lang="fa" lang="fa" style="--c:var(--acc)">فارسی</button>
 <button type="button" class="tab" data-lang="en" lang="en" style="--c:var(--acc)">English</button>
 <button type="button" class="tab" data-lang="ps" lang="ps" style="--c:var(--acc)">پښتو</button></div>
 <div class="tools list"><button type="button" id="cal"></button></div></div></section>
-<section class="group"><h2>🔒 امنیت</h2><div class="card"><div class="tools list"><button type="button" id="pinbtn">🔒 گذاشتن رمز</button><button type="button" id="biobtn" hidden></button><button type="button" id="locknow" hidden>🚪 قفل کن</button></div></div></section>
-<section class="group"><h2>💾 معلومات و پشتیبان</h2><div class="card"><div class="tools list"><button type="button" id="export">💾 دانلود پشتیبان</button><label>📂 بازگرداندن پشتیبان<input type="file" id="import" accept=".json" hidden></label></div></div></section>
-<p class="card mut">معلومات فقط روی همین گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید.</p>
+<section class="group"><h2>🔒 امنیت</h2><div class="card"><div class="tools list"><button type="button" id="pinbtn">🔒 گذاشتن رمز</button><button type="button" id="biobtn" hidden></button><button type="button" id="locknow" hidden>🚪 قفل کن</button></div><label class="opt"><span>قفل بعد از خروج</span><select data-pref="money-lockdelay" data-d="30000"><option value="0">فوری</option><option value="30000">۳۰ ثانیه</option><option value="300000">۵ دقیقه</option></select></label><label class="opt"><span>پنهان‌کردن مبلغ‌ها</span><select data-pref="money-hide" data-d="0"><option value="0">خاموش</option><option value="1">روشن</option></select></label><label class="opt"><span>محو شدن در پس‌زمینه</span><select data-pref="money-veil" data-d="1"><option value="1">روشن</option><option value="0">خاموش</option></select></label></div></section>
+<section class="group"><h2>💾 معلومات و پشتیبان</h2><div class="card"><input class="field" id="bpass" type="password" autocomplete="new-password" placeholder="رمز پشتیبان (اختیاری)" aria-label="رمز پشتیبان"><div class="tools list"><button type="button" id="export">💾 دانلود پشتیبان</button><label>📂 بازگرداندن پشتیبان<input type="file" id="import" accept=".json" hidden></label></div></div></section>
+<p class="card mut" id="persist"></p>
 <p class="card mut">© ۲۰۲۶ sohrabhaidari90-del. همهٔ حقوق محفوظ است.</p>
 </div>
 <div id="status" hidden></div>
 </main>
 <nav aria-label="صفحه‌ها">
 <button type="button" data-go="home">🏠<span>خانه</span></button>
+<button type="button" data-go="report">📊<span>گزارش</span></button>
 <button type="button" data-go="add" class="fab" aria-label="ثبت جدید">➕</button>
+<button type="button" data-go="debt">🤝<span>قرض</span></button>
 <button type="button" data-go="set">⚙<span>تنظیمات</span></button></nav>
-<style>
-/* برنامهٔ ساده */
-#p-home .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#p-home .top h1{margin:0 4px}
-#p-home .hero{min-height:0;text-align:center;padding:20px;animation:none}
-#p-home .hero::after{display:none}
-#p-home .month{padding:4px 10px}
-#cpick{grid-auto-flow:column;grid-template-columns:none}#cpick[hidden]{display:none}
-#p-add .days{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-</style>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
 <script src="rates.js"></script>
+<script src="debts.js"></script>
+<script src="report.js"></script>
+<script src="custom.js"></script>
+<script src="backup.js"></script>
 <script src="bots-config.js"></script>
 <script src="bots.js"></script>
 <script src="full.js"></script><script src="lab.js"></script>

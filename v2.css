@@ -50,7 +50,6 @@ html[dir=ltr] #themeq~#nowdate,html[dir=ltr] #p-home .top>div:last-child{text-al
 html[dir=ltr] #legend i{margin:0 6px 0 0}
 .ico{filter:saturate(.7)}
 .corner b.amt{font-variant-numeric:normal}
-#p-home .top>div:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 #wlist .wallet{height:50vh;height:50dvh;min-height:260px}
 /* تابلوی نرخ */
 #wrates{padding:10px 12px}
@@ -202,10 +201,7 @@ body.boxed #p-crypto .card:not(.full) *{animation-play-state:paused}
 .say p{margin:0;font-size:13px;padding:9px 14px;border-radius:18px;background:color-mix(in srgb,var(--tone) 20%,var(--inset));border:1px solid color-mix(in srgb,var(--tone) 40%,transparent);animation:speak .7s .2s both}
 @keyframes speak{from{opacity:0;transform:translateY(8px) scale(.96)}}
 /* سربرگ صفحهٔ کیف */
-#p-home .top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;margin-bottom:8px}
-#p-home .top>div:first-child,#p-home .top>div:last-child{display:contents}
 #p-home #hello{grid-area:1/1;justify-self:start}#p-home #nowdate{grid-area:1/2;justify-self:end}
-#p-home #wtitle{grid-area:2/1;margin:0}#p-home #themeq{grid-area:2/2;justify-self:end}
 /* تاریخچه: دکمه‌های فیلتر و جمع */
 #p-hist .card>h2,#p-hist #filter{display:none}
 .fchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}

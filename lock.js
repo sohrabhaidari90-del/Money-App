@@ -52,7 +52,7 @@ $('pin').oninput=async()=>{if(mode!=='unlock'&&mode!=='off')return;const typed=$
  if(v.length<4||Date.now()<tries().until||!await matches(p,v)||$('pin').value!==typed)return;
  $('lockform').requestSubmit()};
 $('forgot').onclick=()=>{if(!sure){sure=true;$('forgot').textContent='⚠️ همهٔ ثبت‌ها پاک می‌شود. برای تأیید دوباره بزنید';return}
- localStorage.removeItem(KEY);localStorage.removeItem(BIO);setTries();['money','money-debts','money-budget','money-bot-hold'].forEach(k=>localStorage.removeItem(k));location.reload()};
+ localStorage.removeItem(KEY);localStorage.removeItem(BIO);setTries();['money','money-debts','money-budget','money-bot-hold','money-bot-journal'].forEach(k=>localStorage.removeItem(k));location.reload()};
 $('lockcancel').onclick=close;
 $('pinbtn').onclick=()=>open(get()?'off':'new');
 $('locknow').onclick=()=>open('unlock');
@@ -60,6 +60,6 @@ $('biokey').onclick=bioUnlock;
 $('biobtn').onclick=async()=>{try{if(bioId()){localStorage.removeItem(BIO);$('status').textContent='اثر انگشت خاموش شد'}else{await bioOn();$('status').textContent='✅ اثر انگشت فعال شد'}}catch{$('status').textContent='⚠️ اثر انگشت فعال نشد.'}paint()};
 window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable().then(ok=>{canBio=ok;paint();if(ok&&mode==='unlock'&&!$('lock').hidden&&bioId()){$('biokey').hidden=false;bioUnlock()}});
 // قفل دوباره اگر اپ بیش از ۳۰ ثانیه در پس‌زمینه بماند
-document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();ss('money-away',away)}else if(get()&&away&&Date.now()-away>30000){open('unlock');bioUnlock()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();ss('money-away',away)}else if(get()&&away&&Date.now()-away>=Number(localStorage.getItem('money-lockdelay')??30000)){open('unlock');bioUnlock()}});
 paint();if(get()&&!refreshed())open('unlock');
 })();

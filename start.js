@@ -1,1 +1,1 @@
-startI18n()
+render();startI18n()

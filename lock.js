@@ -52,7 +52,7 @@ $('pin').oninput=async()=>{if(mode!=='unlock'&&mode!=='off')return;const typed=$
  if(v.length<4||Date.now()<tries().until||!await matches(p,v)||$('pin').value!==typed)return;
  $('lockform').requestSubmit()};
 $('forgot').onclick=()=>{if(!sure){sure=true;$('forgot').textContent='⚠️ همهٔ ثبت‌ها پاک می‌شود. برای تأیید دوباره بزنید';return}
- localStorage.removeItem(KEY);localStorage.removeItem(BIO);setTries();['money','money-debts','money-budget','money-bot-hold','money-bot-journal','money-shifts','money-wage','money-shift-live','money-work-goal','money-recur','money-paid','money-limit'].forEach(k=>localStorage.removeItem(k));location.reload()};
+ localStorage.removeItem(KEY);localStorage.removeItem(BIO);setTries();['money','money-debts','money-budget','money-bot-hold','money-bot-journal','money-shifts','money-wage','money-shift-live','money-work-goal','money-recur','money-paid','money-limit','money-cats','money-catlimit','money-sgoals','money-order'].forEach(k=>localStorage.removeItem(k));location.reload()};
 $('lockcancel').onclick=close;
 $('pinbtn').onclick=()=>open(get()?'off':'new');
 $('locknow').onclick=()=>open('unlock');

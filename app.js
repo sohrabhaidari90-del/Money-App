@@ -79,7 +79,7 @@ $('form').onsubmit=e=>{e.preventDefault();const amount=num($('amount').value);
  $('status').textContent=old?'✅ تغییر ذخیره شد':'✅ ثبت شد';reset();go('home')};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.e){const x=all.find(y=>y.id===b.dataset.e);if(x.move){$('status').textContent='برای تغییر انتقال، آن را حذف و دوباره ثبت کنید.';return}
-  type=x.type;reset();editing=x.id;$('cat').value=x.cat;$('amount').value=fa(x.amount);$('date').value=x.date;$('note').value=x.note||'';$('ftitle').textContent='ویرایش';$('go').textContent='ذخیره تغییرات';markDay();go('add')}
+  type=x.type;reset();editing=x.id;if(!CATS[type].includes(x.cat))$('cat').add(new Option(x.cat));$('cat').value=x.cat;$('amount').value=fa(x.amount);$('date').value=x.date;$('note').value=x.note||'';$('ftitle').textContent='ویرایش';$('go').textContent='ذخیره تغییرات';markDay();go('add')}
  else{const x=all.find(y=>y.id===b.dataset.d);
   // دو طرف یک انتقال با هم حذف و برگردانده می‌شوند
   const gone=x.move?all.filter(y=>y.move===x.move):[x];all=all.filter(y=>!gone.includes(y));keep();

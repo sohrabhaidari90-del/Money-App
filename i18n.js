@@ -855,6 +855,34 @@ RSI بالای ۷۰ یعنی چه؟|What does RSI above 70 mean?|له ۷۰ پو�
 تعداد ثبت‌ها|Entries|د ثبتونو شمېر
 تعداد شیفت‌ها|Shifts|د شفټونو شمېر
 تعداد قرض‌ها|Loans|د پورونو شمېر
+سقف دسته‌ها|Category limits|د ډلو حدونه
+هدف‌های پس‌انداز|Savings goals|د سپما موخې
+🏷️ دسته‌ها و سقف‌ها|🏷️ Categories and limits|🏷️ ډلې او حدونه
+نام دستهٔ تازه|New category name|د نوې ډلې نوم
+افزودن دسته|Add category|ډله زیاته کړئ
+سقف ماهانهٔ هر دسته|Monthly limit per category|د هرې ډلې میاشتنی حد
+سقف|Limit|حد
+ذخیرهٔ سقف|Save limit|حد خوندي کړئ
+⚠️ این دسته هست.|⚠️ This category exists.|⚠️ دا ډله شته.
+✅ دسته اضافه شد|✅ Category added|✅ ډله زیاته شوه
+✅ سقف ذخیره شد|✅ Limit saved|✅ حد خوندي شو
+✅ سقف برداشته شد|✅ Limit removed|✅ حد لرې شو
+🚦 سقف دسته‌ها|🚦 Category limits|🚦 د ډلو حدونه
+سقف دسته‌ها را از تنظیمات بگذارید.|Set category limits in Settings.|د ډلو حدونه له امستنو وټاکئ.
+🏆 هدف‌های پس‌انداز|🏆 Savings goals|🏆 د سپما موخې
+برای چه؟ مثلاً خانه|What for? e.g. a house|د څه لپاره؟ لکه کور
+نام هدف|Goal name|د موخې نوم
+ساختن هدف|Create goal|موخه جوړه کړئ
+این مبلغ‌ها جدا شمرده می‌شوند و موجودی را تغییر نمی‌دهند.|These amounts are tracked separately and do not change your balance.|دا پیسې جلا شمېرل کېږي او موجودي نه بدلوي.
+🎉 به هدف رسیدید!|🎉 Goal reached!|🎉 موخې ته ورسېدئ!
+⚠️ نام و مبلغ هدف را بنویسید.|⚠️ Enter the goal name and amount.|⚠️ د موخې نوم او مبلغ ولیکئ.
+✅ هدف ساخته شد|✅ Goal created|✅ موخه جوړه شوه
+↕️ ترتیب کادرهای خانه|↕️ Home card order|↕️ د کور د کادرونو ترتیب
+ترتیب اصلی|Default order|اصلي ترتیب
+⬇️ نسخهٔ برنامه|⬇️ App version|⬇️ د ایپ نسخه
+نسخهٔ شما|Your version|ستاسو نسخه
+دریافت آخرین نسخه|Get the latest version|وروستۍ نسخه ترلاسه کړئ
+⚠️ برای تازه‌سازی به اینترنت نیاز است.|⚠️ Internet is needed to update.|⚠️ د تازه کولو لپاره انټرنټ پکار دی.
 {}: {}٪|{}: {}%|{}: {}٪`;
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
 const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);

@@ -760,6 +760,12 @@ RSI بالای ۷۰ یعنی چه؟|What does RSI above 70 mean?|له ۷۰ پو�
 📤 گزارش ماه به‌صورت عکس|📤 Month report as a picture|📤 د میاشتې راپور د عکس په بڼه
 ⚠️ عکس ساخته نشد|⚠️ Could not make the picture|⚠️ عکس جوړ نه شو
 ✅ عکس گزارش دانلود شد|✅ Report picture downloaded|✅ د راپور عکس ډاونلوډ شو
+تازه‌سازی|Refresh|تازه کول
+✅ تازه شد|✅ Refreshed|✅ تازه شو
+📴 بدون اینترنت؛ معلومات شما روی گوشی تازه شد|📴 Offline; your data was reloaded from the phone|📴 انټرنېټ نشته؛ معلومات له موبایله تازه شول
+📴 بدون اینترنت — برنامه کار می‌کند|📴 Offline — the app still works|📴 انټرنېټ نشته — ایپ کار کوي
+✨ نسخهٔ تازه آماده است|✨ A new version is ready|✨ نوې بڼه چمتو ده
+تازه کن|Update|تازه یې کړئ
 {}: {}٪|{}: {}%|{}: {}٪`;
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
 const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);

@@ -115,8 +115,9 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="app.css">
 <main>
+<div id="offline" hidden>📴 بدون اینترنت — برنامه کار می‌کند</div>
 <div class="page" id="p-home" hidden>
-<div class="top"><div><small id="hello" data-raw></small><h1>کیف پول من</h1></div><div><button type="button" class="round" id="eye" aria-label="پنهان‌کردن مبلغ‌ها"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button> <button type="button" class="round" id="themeq" aria-label="حالت شب و روز"></button></div></div>
+<div class="top"><div><small id="hello" data-raw></small><h1>کیف پول من</h1></div><div><button type="button" class="round" data-refresh aria-label="تازه‌سازی">⟳</button> <button type="button" class="round" id="eye" aria-label="پنهان‌کردن مبلغ‌ها"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button> <button type="button" class="round" id="themeq" aria-label="حالت شب و روز"></button></div></div>
 <div class="tabs" id="cpick" hidden></div>
 <header class="hero">
 <div>💳 پول موجود در حساب</div>
@@ -164,7 +165,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <button class="go" id="dgo">ثبت کن</button></form>
 <section class="card"><div id="dlist"></div><div class="mut" style="margin-top:8px">این مبلغ‌ها در موجودی حساب نمی‌شوند.</div></section>
 </div>
-<div class="page" id="p-work" hidden><h1>کار ساعتی</h1>
+<div class="page" id="p-work" hidden><div class="top"><h1>کار ساعتی</h1><div style="display:flex;gap:8px"><button type="button" class="round" data-refresh aria-label="تازه‌سازی">⟳</button><button type="button" class="round" id="wlook" aria-label="حالت شب و روز"></button></div></div>
 <section class="whero"><div class="wring" id="wring"><span class="wicon"><svg class="chrono" viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true"><circle class="c-dash" cx="32" cy="32" r="28" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="2 6"/><g class="c-arc"><path d="M32 9a23 23 0 0 1 23 23" stroke="#a78bfa" stroke-width="3.5"/><path d="M32 55a23 23 0 0 1-23-23" stroke="#22d3ee" stroke-width="3.5"/><circle cx="55" cy="32" r="3" fill="#fff"/></g><path d="M32 17l13 7.5v15L32 47l-13-7.5v-15z" fill="#8b6bff" fill-opacity=".22" stroke="#8b6bff" stroke-width="1.2" stroke-linejoin="round"/><path class="c-min" d="M32 32V21" stroke="#fff" stroke-width="2.4"/><path class="c-hour" d="M32 32h7" stroke="#2ee6a6" stroke-width="3"/><circle class="c-dot" cx="32" cy="32" r="3" fill="#2ee6a6"/></svg></span></div><div><span class="mut">درآمد این ماه</span><b class="amt" id="wsum"></b><small class="mut" id="wname2"></small></div></section>
 <div class="wtiles">
 <div style="--tone:#3b82f6"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3M19 6l1.5-1.5"/></svg></i><span>ساعت کار</span><b id="whours"></b></div>
@@ -231,6 +232,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <script src="work.js"></script>
 <script src="wow.js"></script>
 <script src="custom.js"></script>
+<script src="refresh.js"></script>
 <script src="backup.js"></script>
 <script src="bots-config.js"></script>
 <script src="bots.js"></script>

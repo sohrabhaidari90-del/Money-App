@@ -146,3 +146,29 @@ body[data-page=work] nav{background:#141b31!important;border-color:#252f4f!impor
 @keyframes fall{to{transform:translateY(170px) rotate(300deg);opacity:0}}
 .goal h2 span{float:inline-end;color:#2ee6a6}.goal .fill{background:linear-gradient(90deg,#8b6bff,#2ee6a6)}
 #p-work #wshare{margin-bottom:8px;background:linear-gradient(90deg,#10b981,#22b8cf)!important;color:#04121a}
+
+/* تازه‌سازی و آفلاین */
+body:not([data-page=crypto]){overscroll-behavior-y:contain}
+#pull{position:fixed;top:calc(env(safe-area-inset-top) - 40px);left:calc(50% - 20px);z-index:40;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:#fff;font-size:22px;opacity:0;pointer-events:none;box-shadow:0 8px 20px #0004;transition:opacity .2s}
+#pull.show{opacity:1}#pull.spin{top:calc(env(safe-area-inset-top) + 16px);animation:spin .7s linear infinite}
+#offline{text-align:center;font-size:12px;padding:4px 10px;margin-bottom:8px;border-radius:99px;background:#f59f0022;color:var(--save)}
+
+/* صفحهٔ کار در حالت روز */
+body[data-page=work][data-wlook=light]{background:#eef1fb!important}
+body[data-page=work][data-wlook=light],body[data-page=work][data-wlook=light] nav{--bg:#eef1fb;--card:#fff;--ink:#141a33;--mute:#5d6788;--line:#dde2f3;--in:#07875d;--out:#d22f52;--acc:#3b6fe0!important}
+body[data-page=work][data-wlook=light] nav{background:#fff!important;border-color:#dde2f3!important}
+[data-wlook=light] #p-work{color-scheme:light}
+[data-wlook=light] #p-work .card{background:#fff!important;border-color:#dde2f3!important;box-shadow:0 10px 26px #3b468018!important}
+[data-wlook=light] #p-work .whero{border-color:#c9ccff;background:radial-gradient(120% 90% at 100% 0,#d5ccff,transparent),linear-gradient(150deg,#fff,#eef1ff);box-shadow:0 14px 30px #6b5cf022}
+[data-wlook=light] #p-work .whero b{color:#07875d}
+[data-wlook=light] #p-work .wtiles>div{background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 18%,#fff),#fff 75%)}
+[data-wlook=light] #p-work .jcal{background:#f6f7fd;border-color:#dde2f3}
+[data-wlook=light] #p-work :is(.jgrid button,.jhead button,.jquick button){background:#fff;box-shadow:0 1px 4px #3b468018}
+[data-wlook=light] #p-work .jgrid button.worked{background:#d9f5e9}
+[data-wlook=light] #p-work .jgrid button[aria-pressed=true]{background:linear-gradient(135deg,#8b6bff,#22b8cf)}
+[data-wlook=light] #p-work .jquick button[aria-pressed=true]{background:#3b6fe0;color:#fff}
+[data-wlook=light] #p-work :is(.jgrid button small,.jhead small,.goal h2 span){color:#07875d}
+[data-wlook=light] #p-work .jgrid button[aria-pressed=true] small{color:#fff}
+[data-wlook=light] #p-work .lmoney{background:radial-gradient(100% 120% at 50% 0,#c9f5e4,#fff 75%);border-color:#07875d66}
+[data-wlook=light] #p-work .lmoney>b{color:#07875d;text-shadow:none}[data-wlook=light] #p-work .lmoney>span{color:#0c5c43}
+[data-wlook=light] #p-work .tab[aria-pressed=true]{color:#fff}

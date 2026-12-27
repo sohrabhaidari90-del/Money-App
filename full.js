@@ -26,7 +26,7 @@ const THEME_FX={signals:'verdict',hold:'week',risk:'mood',news:'market',sources:
 const particles=()=>Array.from({length:12},(_,i)=>`<i style="--i:${i};--x:${(i*37)%100}%;--y:${(i*53)%90}%"></i>`).join('');
 const box=(label,value)=>`<div class="stat"><span>${label}</span><b>${value}</b></div>`;
 function details(k){const d=window.botData(),{coins,list,fear,world,pick,n,pct,big,money}=d,avg=x=>x.reduce((a,v)=>a+v,0)/x.length,
-  unit=LANG==='en'?'%':'٪',
+  unit=BLANG==='en'?'%':'٪',
   sym=c=>`<span data-raw>${c.sym}</span> ${pct(c.week)}`,rank=[...coins].sort((a,b)=>b.week-a.week);
  let out=[];
  if(k==='market'&&world){const share=world.market_cap_percentage,rest=100-share.btc-(share.eth||0);
@@ -59,7 +59,7 @@ function story(k){const {coins,list,fear,world,pick,n,pct,big,money}=window.botD
 function apply(){const card=find();if(!card||card.querySelector(':scope>.fx'))return;
  const k=open,[color,pic,title,sub]=THEMES[k];card.classList.add('card','full');card.dataset.kind=THEME_FX[k]||k;if(SUB.includes(k))card.dataset.sub=k;card.style.setProperty('--tone',color);
  const [value,note,words]=story(k);
- card.insertAdjacentHTML('afterbegin',`<div class="fx"><button type="button" data-step="-1" aria-label="قبلی">${LANG==='en'?'‹':'›'}</button><button type="button" data-close>✕ بستن</button><button type="button" data-refresh aria-label="تازه‌سازی تحلیل"><b>⟳</b></button><button type="button" data-step="1" aria-label="بعدی">${LANG==='en'?'›':'‹'}</button></div><div class="banner"><div class="sky">${particles()}</div><span class="badge">${svg(pic)}</span><b>${title}</b><small>${sub}</small>${value?`<div class="key"><strong dir="auto">${value}</strong><small>${note}</small></div>`:''}</div><div class="dots">${pages().map(p=>`<i${p===k?' class="on"':''}></i>`).join('')}</div><div class="dots say"><img src="art/robot.png" alt="" width="40" height="40"><p>${words}</p></div>`);
+ card.insertAdjacentHTML('afterbegin',`<div class="fx"><button type="button" data-step="-1" aria-label="قبلی">${BLANG==='en'?'‹':'›'}</button><button type="button" data-close>✕ بستن</button><button type="button" data-refresh aria-label="تازه‌سازی تحلیل"><b>⟳</b></button><button type="button" data-step="1" aria-label="بعدی">${BLANG==='en'?'›':'‹'}</button></div><div class="banner"><div class="sky">${particles()}</div><span class="badge">${svg(pic)}</span><b>${title}</b><small>${sub}</small>${value?`<div class="key"><strong dir="auto">${value}</strong><small>${note}</small></div>`:''}</div><div class="dots">${pages().map(p=>`<i${p===k?' class="on"':''}></i>`).join('')}</div><div class="dots say"><img src="art/robot.png" alt="" width="40" height="40"><p>${words}</p></div>`);
  const extra=details(k);if(extra)card.insertAdjacentHTML('beforeend',`<div class="more"><div class="sub"><span>در یک نگاه</span></div>${extra}</div>`);return true}
 // کاشی‌ها
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon[p]}</svg>`;
@@ -81,7 +81,7 @@ page.addEventListener('click',e=>{
 let from=null;
 page.addEventListener('touchstart',e=>{from=open&&e.touches.length===1&&!e.target.closest('svg.chart,.tiles,input,select,.seg')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 page.addEventListener('touchend',e=>{if(!from||!open)return;const dx=e.changedTouches[0].clientX-from[0],dy=e.changedTouches[0].clientY-from[1];from=null;
- if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8)step((dx>0)===(LANG!=='en')?1:-1)},{passive:true});
+ if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8)step((dx>0)===(BLANG!=='en')?1:-1)},{passive:true});
 addEventListener('popstate',()=>{if(open){shut();scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}});
 // اگر کادر با دادهٔ تازه دوباره ساخته شد، تمام‌صفحه بماند
 page.addEventListener('scroll',e=>{if(e.target.classList?.contains('full'))read=e.target.scrollTop},true);

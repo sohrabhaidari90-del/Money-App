@@ -1,9 +1,12 @@
 // چند زبان: متن اصلی برنامه فارسی است و برای انگلیسی و پشتو روی صفحه ترجمه می‌شود
 const LANG=(()=>{try{const l=localStorage.getItem('money-lang');return l==='en'||l==='ps'?l:'fa'}catch{return'fa'}})();
+// ربات زبان خودش را دارد؛ تا وقتی انتخاب نشده، همان زبان برنامه است
+const BLANG=(()=>{try{const l=localStorage.getItem('money-bot-lang');return l==='en'||l==='ps'||l==='fa'?l:LANG}catch{return LANG}})();
+const BLOC={fa:'fa-IR',en:'en-US',ps:'fa-AF'}[BLANG];
 const LOC={fa:'fa-IR',en:'en-US',ps:'fa-AF'}[LANG];
 document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';
 function startI18n(){
-if(LANG==='fa')return;
+if(LANG==='fa'&&BLANG==='fa')return;
 // هر سطر: فارسی | انگلیسی | پشتو ؛ {} جای عدد یا نام است
 const D=`
 کیف پول من|My Wallet|زما بټوه
@@ -512,65 +515,42 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 فاصله از میانگین ۲۵ روز|Distance from 25 day average|له ۲۵ ورځو اوسط څخه واټن
 حجم دیروز نسبت به معمول|Yesterday's volume vs usual|د پرون حجم د معمول په پرتله
 همراهی با بیت‌کوین|Moves with Bitcoin|له بېټکوین سره ملګرتیا
-دستیار تحلیل|Analysis assistant|د څېړنې مرستیال
-بپرسید 💬|Ask 💬|وپوښتئ 💬
-تنظیم هوش مصنوعی|AI settings|د مصنوعي ځیرکتیا تنظیمات
-برای جواب‌های هوش مصنوعی، کلید رایگان خودتان را از openrouter.ai بگیرید و اینجا بگذارید.|For AI answers, get your own free key from openrouter.ai and paste it here.|د مصنوعي ځیرکتیا ځوابونو لپاره له openrouter.ai خپله وړیا کیلي واخلئ او دلته یې کېږدئ.
-گرفتن کلید|Get a key|کیلي ترلاسه کړئ
 کلید|Key|کیلي
-دارایی‌های ارزی من هم برای تحلیل فرستاده شود|Also send my coin holdings for analysis|زما د اسعارو شتمني هم د څېړنې لپاره ولېږئ
-پاک کردن کلید|Delete key|کیلي پاکه کړئ
-سؤال‌ها و داده‌های بازار به OpenRouter و سازندهٔ مدل فرستاده می‌شود. معلومات شخصی ننویسید. کلید را به هیچ‌کس ندهید.|Your questions and market data are sent to OpenRouter and the model provider. Do not type personal information. Never share your key.|ستاسو پوښتنې او د بازار معلومات OpenRouter او د ماډل جوړوونکي ته لېږل کېږي. شخصي معلومات مه لیکئ. کیلي هیچا ته مه ورکوئ.
-وضع بازار چطور است؟|How is the market?|بازار څنګه دی؟
-بیت‌کوین را تحلیل کن|Analyse Bitcoin|بېټکوین وڅېړه
-ریسک‌ها چیست؟|What are the risks?|خطرونه څه دي؟
-سؤال خود را بنویسید|Type your question|خپله پوښتنه ولیکئ
-سؤال|Question|پوښتنه
-فرستادن|Send|ولېږئ
 هوش مصنوعی|Artificial intelligence|مصنوعي ځیرکتیا
-تحلیلگر داخلی (بدون کلید)|Built-in analyst (no key)|دننی شنونکی (بې کیلۍ)
-سلام! من دستیار تحلیل شما هستم. دربارهٔ بازار یا هر ارز بپرسید.|Hello! I am your analysis assistant. Ask about the market or any coin.|سلام! زه ستاسو د څېړنې مرستیال یم. د بازار یا هر اسعار په اړه وپوښتئ.
-برای گفتگوی آزاد با هوش مصنوعی، دکمهٔ تنظیم در بالا را بزنید.|For free chat with AI, tap the settings button at the top.|له مصنوعي ځیرکتیا سره د آزادې خبرې لپاره پورته د تنظیم تڼۍ ووهئ.
 هنوز دادهٔ بازار نرسیده است. اینترنت را بررسی کنید و ⟳ را بزنید.|Market data has not arrived yet. Check the internet and tap ⟳.|د بازار معلومات لا نه دي رسېدلي. انټرنېټ وګورئ او ⟳ ووهئ.
 قیمت|Price|بیه
 امتیاز از ۱۰۰|Score out of 100|له ۱۰۰ څخه نمره
-هنوز دارایی ثبت نکرده‌اید. از کاشی «دارایی من» ثبت کنید.|You have not entered holdings yet. Use the "My holdings" tile.|تاسو لا شتمني نه ده ثبت کړې. د «زما شتمني» له کاشي یې ثبت کړئ.
 پرنوسان‌ترین ارز|Most volatile coin|تر ټولو نوسان لرونکی اسعار
-من نمی‌گویم چه بخرید یا بفروشید. این وضع داده‌ها است تا خودتان تصمیم بگیرید.|I don't tell you what to buy or sell. This is what the data shows so you can decide.|زه نه وایم څه واخلئ یا وپلورئ. دا د معلوماتو حالت دی چې خپله پرېکړه وکړئ.
-قوی‌ترین امتیاز|Highest score|تر ټولو لوړه نمره
-ضعیف‌ترین امتیاز|Lowest score|تر ټولو ټیټه نمره
-برای تحلیل هر ارز، نام آن را بنویسید.|Type a coin's name to analyse it.|د هر اسعار د څېړنې لپاره یې نوم ولیکئ.
-کلید پذیرفته نشد. آن را دوباره بررسی کنید.|The key was not accepted. Check it again.|کیلي ونه منل شوه. بیا یې وګورئ.
-سهمیهٔ رایگان فعلاً تمام شده است. کمی بعد دوباره امتحان کنید.|The free quota is used up for now. Try again later.|وړیا ونډه اوس خلاصه ده. وروسته بیا هڅه وکړئ.
-به هوش مصنوعی وصل نشد. اینترنت را بررسی کنید.|Could not reach the AI. Check the internet.|مصنوعي ځیرکتیا ته ونه نښلېده. انټرنېټ وګورئ.
-جواب تحلیلگر داخلی:|Built-in analyst's answer:|د دنني شنونکي ځواب:
 {}: {}٪|{}: {}%|{}: {}٪`;
-const at=LANG==='en'?1:2,exact={},patterns=[];
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
 const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);
+const dict=at=>{const exact={},patterns=[];
 for(const line of D.trim().split('\n')){const p=line.split('|');
  if(p[0].includes('{}'))patterns.push([new RegExp('^'+p[0].replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{\}/g,'([\\s\\S]+?)').replace(/\s+/g,'\\s+')+'$'),p[at]]);
  else{const k=core(p[0])[2],v=core(p[at])[2];exact[p[0]]=p[at];if(!(k in exact))exact[k]=v}}
-patterns.sort((a,b)=>b[0].source.length-a[0].source.length);
-const latin=s=>LANG==='en'?s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٪/g,'%').replace(/،/g,',').replace(/[←→]/g,a=>a==='←'?'→':'←'):s;
-function tr(text,deep=0){const s=text.trim();if(!s)return text;
+patterns.sort((a,b)=>b[0].source.length-a[0].source.length);return{exact,patterns}};
+const DICT={en:dict(1),ps:dict(2)};
+const langOf=el=>el?.closest('#p-crypto')?BLANG:LANG;
+const latin=(s,l)=>l==='en'?s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٪/g,'%').replace(/،/g,',').replace(/[←→]/g,a=>a==='←'?'→':'←'):s;
+function tr(text,l,deep=0){const s=text.trim();if(!s||l==='fa')return text;
+ const {exact,patterns}=DICT[l];
  let out=exact[s];
  // جمله‌های عدددار پیش از تک‌کلمه‌ها، تا «۲ ثبت» با دکمهٔ «ثبت» اشتباه نشود
  if(out===undefined&&deep<2)for(const [re,to] of patterns){const m=s.replace(/^[^\p{L}\p{N}≈+−-]+/u,'').replace(/\.$/,'').match(re);
-  if(m){let k=1;out=to.replace(/\{\}/g,()=>latin(tr(m[k++],deep+1)));break}}
- if(out===undefined){const m=core(s);if(m&&m[2]&&exact[m[2]]!==undefined)out=latin(m[1])+exact[m[2]]+latin(m[3])}
+  if(m){let k=1;out=to.replace(/\{\}/g,()=>latin(tr(m[k++],l,deep+1),l));break}}
+ if(out===undefined){const m=core(s);if(m&&m[2]&&exact[m[2]]!==undefined)out=latin(m[1],l)+exact[m[2]]+latin(m[3],l)}
  return out===undefined?text:text.replace(s,()=>out)}
 function node(n){const p=n.parentElement;if(!p||p.closest('script,style,svg,[data-raw]'))return;
- const mid=p.closest('.mid');let out;
+ const mid=p.closest('.mid'),l=langOf(p);if(l==='fa')return;let out;
  // نام اشخاص و توضیح‌های خود کاربر ترجمه نمی‌شود
- if(mid&&p===mid){if(p.closest('.debt'))return;const [c,...rest]=n.data.split(' · ');out=[tr(c),...rest].join(' · ')}
- else{if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;out=tr(n.data)}
+ if(mid&&p===mid){if(p.closest('.debt'))return;const [c,...rest]=n.data.split(' · ');out=[tr(c,l),...rest].join(' · ')}
+ else{if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.value=p.textContent;out=tr(n.data,l)}
  if(out!==n.data)n.data=out}
 const ATTR=['placeholder','aria-label','title'];
 function walk(root){if(root.nodeType===3)return node(root);if(root.nodeType!==1)return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),all=[];while(w.nextNode())all.push(w.currentNode);all.forEach(node);
- for(const el of [root,...root.querySelectorAll('[placeholder],[aria-label],[title]')])for(const a of ATTR){const v=el.getAttribute(a);if(v){const t=tr(v);if(t!==v)el.setAttribute(a,t)}}}
-walk(document.body);document.title=tr(document.title);
+ for(const el of [root,...root.querySelectorAll('[placeholder],[aria-label],[title]')])for(const a of ATTR){const v=el.getAttribute(a);if(v){const t=tr(v,langOf(el));if(t!==v)el.setAttribute(a,t)}}}
+walk(document.body);document.title=tr(document.title,LANG);
 new MutationObserver(l=>l.forEach(r=>{if(r.type==='childList')r.addedNodes.forEach(n=>n.isConnected&&walk(n));else if(r.type==='characterData')node(r.target);else walk(r.target)}))
  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
 }

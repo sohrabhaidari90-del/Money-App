@@ -257,19 +257,3 @@ body.boxed #p-crypto::before{content:"";position:fixed;inset:0;z-index:29;backgr
 #p-crypto .full.still .badge,#p-crypto .full.still .key strong,#p-crypto .full.still .say p{animation:none!important}
 /* جلوه‌های پس‌زمینه پس از باز شدن صفحه شروع می‌شوند تا حرکت گیر نکند */
 #p-crypto .full:not(.still) .sky{animation:fadein .6s .55s both}@keyframes fadein{from{opacity:0}}
-/* دستیار تحلیل */
-#p-crypto .borb{cursor:pointer}
-#p-crypto .ask{flex:none;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;background:var(--acc);color:#fff}
-#p-crypto .agent{position:fixed;left:0;right:0;top:0;height:100%;z-index:40;display:flex;flex-direction:column;background:var(--base);color:var(--ink);padding:env(safe-area-inset-top) max(10px,calc(50% - 280px)) env(safe-area-inset-bottom);animation:softin .6s cubic-bezier(.16,1,.3,1)}
-.ahead{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ahead>div{flex:1}.ahead b{display:block}.ahead small{color:var(--mute);font-size:11px}
-#p-crypto .ahead button{width:40px;height:40px;border:0;border-radius:14px;background:var(--inset);color:var(--ink);font-size:18px}
-.asetup{margin-top:8px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:12px;overflow-y:auto;flex:0 1 auto}.asetup p{margin:0 0 6px}.asetup a{color:var(--acc);font-weight:800}.asetup label{display:flex;gap:8px;align-items:center;margin:8px 0}.asetup small{display:block;color:var(--mute);margin-top:8px}
-#akey,#aq{width:100%;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--inset);color:var(--ink);font:inherit;padding:10px 12px}#akey{margin-top:8px}
-.abtns{display:flex;gap:8px}.abtns button,.achips button{border:1px solid var(--line);border-radius:999px;background:var(--inset);color:var(--ink);font:inherit;font-size:12px;padding:7px 14px}.abtns button:first-child{background:var(--acc);color:#fff}
-.alog{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 0;display:flex;flex-direction:column;gap:10px}
-.amsg{flex:none;max-width:88%;padding:10px 14px;border-radius:18px;font-size:13px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;animation:softin .5s cubic-bezier(.16,1,.3,1)}
-.amsg p{margin:4px 0}.amsg a{display:block;color:var(--ink);margin:6px 0;text-align:left}.amsg .sig{gap:18px}.amsg>div{white-space:normal}.amsg>div[data-raw]{white-space:pre-wrap}
-.amsg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line)}.amsg.me{align-self:flex-end;background:var(--acc);color:#fff}
-.amsg.wait i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}.amsg.wait i:nth-child(2){animation-delay:.2s}.amsg.wait i:nth-child(3){animation-delay:.4s}@keyframes blink{50%{opacity:.2}}
-.achips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}.achips button{flex:none}
-.aform{display:flex;gap:8px;padding-bottom:10px}#p-crypto .aform button{flex:0 0 46px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:18px}

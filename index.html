@@ -123,6 +123,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <div class="big"><span id="balance">۰</span> <small id="unit">تومان</small></div>
 <div>کل پس‌انداز: <b id="saved">۰</b></div>
 </header>
+<button type="button" class="card workcard" id="gowork"><span>⏱ کار ساعتی<small>درآمد این ماه از کار</small></span><b class="amt" id="wcard"></b></button>
 <div class="month card"><button type="button" id="prevm" aria-label="ماه قبل">‹</button><b id="mname"></b><button type="button" id="nextm" aria-label="ماه بعد">›</button></div>
 <section class="stats">
 <div class="card stat" style="--c:var(--in)"><span>درآمد</span><b id="tin">۰</b></div>
@@ -163,6 +164,20 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <button class="go" id="dgo">ثبت کن</button></form>
 <section class="card"><div id="dlist"></div><div class="mut" style="margin-top:8px">این مبلغ‌ها در موجودی حساب نمی‌شوند.</div></section>
 </div>
+<div class="page" id="p-work" hidden><h1>کار ساعتی</h1>
+<form class="card" id="wform" autocomplete="off">
+<label class="mut" for="wdate">تاریخ</label><input class="field" id="wdate" type="date">
+<div class="tabs" style="grid-template-columns:1fr 1fr"><button type="button" class="tab" data-m="time" style="--c:var(--acc)">شروع و ختم</button><button type="button" class="tab" data-m="span" style="--c:var(--acc)">مدت کار</button></div>
+<div id="bytime"><div class="two"><label class="mut">شروع<input class="field" id="wfrom" type="time"></label><label class="mut">ختم<input class="field" id="wto" type="time"></label></div><input class="field" id="wrest" inputmode="numeric" placeholder="استراحت بدون مزد (دقیقه)" aria-label="استراحت بدون مزد (دقیقه)"></div>
+<div id="byspan" hidden><div class="two"><input class="field" id="whour" inputmode="numeric" placeholder="ساعت" aria-label="ساعت"><input class="field" id="wmin" inputmode="numeric" placeholder="دقیقه" aria-label="دقیقه"></div></div>
+<div class="two"><input class="field" id="wrate" inputmode="decimal" placeholder="مزد هر ساعت" aria-label="مزد هر ساعت"><select class="field" id="wcur" aria-label="واحد پول"><option value="T">تومان</option><option value="AFN">افغانی</option><option value="USD">دالر</option><option value="EUR">یورو</option></select></div>
+<input class="field" id="wnote" placeholder="توضیح (اختیاری)" aria-label="توضیح" maxlength="80">
+<div class="result"><div><span class="mut">ساعت کار</span><b id="wtime"></b></div><div><span class="mut">درآمد این شیفت</span><b class="amt"><span id="wpay"></span> <small id="wunit"></small></b></div></div>
+<button class="go" id="wgo">ثبت شیفت</button></form>
+<div class="month card"><button type="button" id="wprev" aria-label="ماه قبل">‹</button><b id="wname"></b><button type="button" id="wnext" aria-label="ماه بعد">›</button></div>
+<section class="card total"><span class="mut">درآمد این ماه</span><b class="amt" id="wsum"></b><div class="result"><div><span class="mut">ساعت کار</span><b id="whours"></b></div><div><span class="mut">روزهای کار</span><b id="wdays"></b></div></div><button type="button" class="go" id="wsend">ثبت جمع ماه در درآمد کیف</button></section>
+<section class="card"><div id="slist"></div></section>
+</div>
 <div class="page" id="p-set" hidden><h1>تنظیمات</h1>
 <section class="group"><h2>🌙 ظاهر</h2><div class="card"><div class="tabs">
 <button type="button" class="tab" data-th="light" style="--c:var(--acc)">☀ روز</button>
@@ -192,6 +207,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <script src="rates.js"></script>
 <script src="debts.js"></script>
 <script src="report.js"></script>
+<script src="work.js"></script>
 <script src="custom.js"></script>
 <script src="backup.js"></script>
 <script src="bots-config.js"></script>

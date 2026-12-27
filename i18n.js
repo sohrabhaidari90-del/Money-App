@@ -715,6 +715,28 @@ RSI بالای ۷۰ یعنی چه؟|What does RSI above 70 mean?|له ۷۰ پو�
 ⚠️ این فایل خوانده نشد. رمز و فایل را بررسی کنید|⚠️ Could not read the file. Check the password and file|⚠️ فایل ونه لوستل شو
 ✅ معلومات در حافظهٔ گوشی محفوظ نگه داشته می‌شود|✅ Data is kept safely in phone storage|✅ معلومات د موبایل په حافظه کې خوندي ساتل کېږي
 معلومات در حافظهٔ گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید|Data is stored on your phone. Back up now and then|معلومات په موبایل کې خوندي کېږي. کله کله بیک اپ واخلئ
+⏱ کار ساعتی|⏱ Hourly work|⏱ ساعتي کار
+کار ساعتی|Hourly work|ساعتي کار
+درآمد این ماه از کار|Work income this month|د دې میاشتې د کار عاید
+شروع و ختم|Start and end|پیل او پای
+مدت کار|Duration|د کار موده
+شروع|Start|پیل
+ختم|End|پای
+استراحت بدون مزد (دقیقه)|Unpaid break (minutes)|بې مزده دمه (دقیقې)
+ساعت|Hours|ساعتونه
+دقیقه|Minutes|دقیقې
+مزد هر ساعت|Pay per hour|د هر ساعت مزد
+ساعت کار|Hours worked|د کار ساعتونه
+ساعت کار:|Hours:|ساعتونه:
+درآمد این شیفت|This shift pays|د دې شفټ مزد
+ثبت شیفت|Save shift|شفټ ثبت کړئ
+درآمد این ماه|Income this month|د دې میاشتې عاید
+روزهای کار|Days worked|د کار ورځې
+ثبت جمع ماه در درآمد کیف|Add month total to wallet income|د میاشتې ټولټال بټوې ته ولیکئ
+در این ماه شیفتی ثبت نشده است|No shifts this month|په دې میاشت کې شفټ نشته
+⚠️ در این ماه شیفتی ثبت نشده|⚠️ No shifts this month|⚠️ په دې میاشت کې شفټ نشته
+⚠️ تاریخ، ساعت کار و مزد هر ساعت را درست وارد کنید|⚠️ Enter the date, hours and hourly pay correctly|⚠️ نېټه، ساعتونه او مزد سم ولیکئ
+✅ درآمد این ماه در کیف ثبت شد|✅ Month income added to wallet|✅ د میاشتې عاید بټوې ته ثبت شو
 {}: {}٪|{}: {}%|{}: {}٪`;
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
 const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);

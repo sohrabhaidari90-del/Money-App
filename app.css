@@ -63,3 +63,9 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
 #hello:empty{display:none}
 #p-home .hero .big small{color:#fff;opacity:.85}
 #p-home .top>div:last-child{display:flex;gap:8px}
+
+/* کار ساعتی */
+.workcard{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;font-weight:700}.workcard small{display:block;font-weight:400;font-size:11px;color:var(--mute)}.workcard b{color:var(--in);text-align:end}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px;text-align:center}.result>div{background:var(--bg);border-radius:14px;padding:8px}.result span.mut{display:block}.result b{font-size:17px}
+.total{text-align:center}.total>b{display:block;font-size:28px;color:var(--in)}
+#bytime label{display:block}

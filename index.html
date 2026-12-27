@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://upload.wikimedia.org; connect-src 'self' https://api.priceto.day https://cdn.jsdelivr.net https://en.wikipedia.org https://upload.wikimedia.org https://api.rss2json.com https://data-api.binance.vision https://api.alternative.me https://api.coingecko.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.priceto.day https://cdn.jsdelivr.net https://api.rss2json.com https://data-api.binance.vision https://api.alternative.me https://api.coingecko.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="sohrabhaidari90-del">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#4b2fd6">
-<meta name="claude:search" content="اپ فارسی مدیریت پول به تومان. درآمد روزانه، مصرف و پس‌انداز را ثبت، ویرایش و حذف می‌کنید و مانده، هدف پس‌انداز و نمودار هفتگی را می‌بینید. A colorful animated Persian budget and expense tracker in toman.">
+<meta name="claude:search" content="کیف پول سادهٔ فارسی: ثبت درآمد، مصرف و پس‌انداز.">
 <style>
 :root{--bg:#f3f1fb;--card:#fff;--ink:#1c1838;--mute:#6f6a8d;--line:#e6e2f5;--in:#0b9d6c;--out:#e0456b;--save:#b97a00;--acc:#6b4cf0}
 @media(prefers-color-scheme:dark){:root{--bg:#0f0d1f;--card:#1a1733;--ink:#f1efff;--mute:#a29dc4;--line:#2d2950;--in:#34d9a0;--out:#ff7594;--save:#ffc14d;--acc:#9d85ff}}
@@ -114,79 +114,70 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <link rel="stylesheet" href="pro.css">
 <link rel="stylesheet" href="v2.css">
 <main>
-<div class="page" id="p-home" hidden><div class="top"><div><div class="mut" id="hello"></div><h1>کیف پول من</h1></div><div style="text-align:left"><button id="themeq" aria-label="حالت شب و روز"></button><div class="mut" id="nowdate"></div></div></div>
+<div class="page" id="p-home" hidden>
+<div class="top"><h1>کیف پول من</h1><button type="button" id="themeq" aria-label="حالت شب و روز"></button></div>
+<div class="tabs" id="cpick" hidden></div>
 <header class="hero">
-<i class="orb" style="width:130px;height:130px;left:-30px;top:-40px"></i><i class="orb" style="width:70px;height:70px;left:90px;bottom:-20px;animation-delay:-3s"></i>
-<div class="htop"><span>💳 پول موجود در حساب</span><button type="button" id="eye" aria-label="پنهان‌کردن مبلغ‌ها">👁</button></div>
+<div>💳 پول موجود در حساب</div>
 <div class="big"><span id="balance">۰</span> <small id="unit">تومان</small></div>
-<div id="today" style="font-size:13px"></div>
-<div class="chip">تومان ایران</div>
-<div class="status" id="status">در حال بارگذاری…</div>
-</header><section class="stats">
-<div class="card stat" style="--c:var(--in)"><i class="ic">📥</i><span>کل پول وارده</span><b id="tin">۰</b></div>
-<div class="card stat" style="--c:var(--out)"><i class="ic">🛒</i><span>کل مصرف</span><b id="tout">۰</b></div>
-<div class="card stat" style="--c:var(--save)"><i class="ic">🏦</i><span>پس‌انداز</span><b id="tsave">۰</b></div>
+<div>کل پس‌انداز: <b id="saved">۰</b></div>
+</header>
+<div class="month card"><button type="button" id="prevm" aria-label="ماه قبل">‹</button><b id="mname"></b><button type="button" id="nextm" aria-label="ماه بعد">›</button></div>
+<section class="stats">
+<div class="card stat" style="--c:var(--in)"><span>درآمد</span><b id="tin">۰</b></div>
+<div class="card stat" style="--c:var(--out)"><span>مصرف</span><b id="tout">۰</b></div>
+<div class="card stat" style="--c:var(--save)"><span>پس‌انداز</span><b id="tsave">۰</b></div>
 </section>
-<div class="quick">
-<button data-add="in" style="--c:var(--in)">📥<span>پول آمد</span></button>
-<button data-add="out" style="--c:var(--out)">🛒<span>خرج کردم</span></button>
-<button data-add="save" style="--c:var(--save)">🏦<span>پس‌انداز</span></button>
+<section class="card"><div id="list"></div></section>
+<div id="wrates" hidden></div>
 </div>
-<section class="card"><div class="between"><h2>آخرین ثبت‌ها</h2><button data-go="hist" class="link">همه ←</button></div><div id="recent" class="mut"></div></section></div>
-<div class="page" id="p-add" hidden><h1>ثبت تراکنش</h1><form class="card" id="form" autocomplete="off">
-<h2 id="ftitle">➕ ثبت جدید</h2>
+<div class="page" id="p-add" hidden><h1 id="ftitle">ثبت جدید</h1><form class="card" id="form" autocomplete="off">
 <div class="tabs">
 <button type="button" class="tab" data-t="in" style="--c:var(--in)">📥 درآمد</button>
 <button type="button" class="tab" data-t="out" style="--c:var(--out)">🛒 مصرف</button>
 <button type="button" class="tab" data-t="save" style="--c:var(--save)">🏦 پس‌انداز</button>
 </div>
-<input class="field" id="amount" inputmode="numeric" placeholder="مبلغ" aria-label="مبلغ">
+<div class="two"><input class="field" id="amount" inputmode="decimal" placeholder="مبلغ" aria-label="مبلغ"><select class="field" id="cur" aria-label="واحد پول"><option value="T">تومان</option><option value="AFN">افغانی</option><option value="USD">دالر</option><option value="EUR">یورو</option></select></div>
 <div id="hint"></div>
-<div class="two"><select class="field" id="cat" aria-label="دسته"></select><input class="field" id="date" type="date" aria-label="تاریخ"></div>
+<select class="field" id="cat" aria-label="دسته"></select>
+<div class="days"><button type="button" data-ago="0">امروز</button><button type="button" data-ago="1">دیروز</button><span id="jdate"></span></div>
+<input class="field" id="date" type="date" aria-label="تاریخ">
 <input class="field" id="note" placeholder="توضیح (اختیاری)" maxlength="80" aria-label="توضیح">
-<button class="go" id="go" disabled>ثبت کن ✨</button>
-<button type="button" id="cancel" hidden style="width:100%;padding:8px;color:var(--mute)">انصراف از ویرایش</button>
+<button class="go" id="go">ثبت کن</button>
 </form></div>
-<div class="page" id="p-dash" hidden><h1>داشبورد</h1><div class="month card"><button id="prevm" aria-label="ماه قبل">‹</button><b id="mname"></b><button id="nextm" aria-label="ماه بعد">›</button></div>
-<div class="kpis">
-<div class="kpi" style="--g:linear-gradient(135deg,#0b9d6c,#34d9a0)"><span>درآمد ماه</span><b id="min"></b></div>
-<div class="kpi" style="--g:linear-gradient(135deg,#e0456b,#ff8fa8)"><span>مصرف ماه</span><b id="mout"></b></div>
-<div class="kpi" style="--g:linear-gradient(135deg,#b97a00,#ffb624)"><span>پس‌انداز ماه</span><b id="msave"></b></div>
-<div class="kpi" style="--g:linear-gradient(135deg,#4b2fd6,#8a6bff)"><span>میانگین مصرف روزانه</span><b id="mavg"></b></div>
-</div>
-<section class="card"><h2>🎯 تقسیم مصرف ماه</h2><div class="donutwrap"><div class="donut" id="donut"><div><b id="dpct"></b><span class="mut">از درآمد خرج شده</span></div></div><div id="legend" class="mut"></div></div></section>
-<section class="card"><h2>📊 شش ماه اخیر</h2><div class="bars" id="mbars"></div></section>
-<section class="card"><h2>🎯 هدف پس‌انداز</h2>
-<div class="track"><div class="fill" id="goalfill"></div></div>
-<div class="mut" id="goaltext">هنوز هدفی تعیین نشده است.</div>
-<div style="display:flex;gap:8px;margin-top:8px"><input class="field" id="goal" inputmode="numeric" placeholder="مبلغ هدف" aria-label="مبلغ هدف" style="margin:0"><button class="go" id="setgoal" style="width:auto;padding:8px 18px" disabled>ذخیره</button></div>
-</section><section class="card"><h2>🧾 مصرف‌ها در کجا رفته؟</h2><div id="cats" class="mut">هنوز مصرفی ثبت نشده است.</div></section></div>
-<div class="page" id="p-hist" hidden><h1>تاریخچه</h1><section class="card"><h2>📜 تاریخچه</h2>
-<input class="field" id="q" type="search" placeholder="جستجو در توضیح و دسته" aria-label="جستجو"><select class="field" id="filter" aria-label="فیلتر"><option value="">همه</option><option value="in">درآمد</option><option value="out">مصرف</option><option value="save">پس‌انداز</option></select>
-<div id="list" class="mut">هنوز چیزی ثبت نشده. اولین پول وارده‌تان را بالا ثبت کنید.</div></section></div>
-<div class="page" id="p-set" hidden><h1>تنظیمات</h1><section class="card"><h2>🌙 پوسته</h2><div class="tabs">
+<div class="page" id="p-set" hidden><h1>تنظیمات</h1>
+<section class="group"><h2>🌙 ظاهر</h2><div class="card"><div class="tabs">
 <button type="button" class="tab" data-th="light" style="--c:var(--acc)">☀ روز</button>
 <button type="button" class="tab" data-th="dark" style="--c:var(--acc)">🌙 شب</button>
-<button type="button" class="tab" data-th="auto" style="--c:var(--acc)">📱 خودکار</button></div></section><section class="card"><h2>⚙ ابزارها</h2><div class="tools">
-
-<button id="pinbtn">🔒 گذاشتن رمز</button>
-<button id="biobtn" hidden></button>
-<button id="locknow" hidden>🚪 قفل کن</button>
-<button id="install" hidden>📲 نصب اپ</button>
-<button id="export" hidden>💾 دانلود پشتیبان</button>
-<label>📂 بازگرداندن پشتیبان<input type="file" id="import" accept=".json" hidden></label>
-<button id="cal">📅 ماه‌ها: ایرانی</button>
-</div></section><section class="card mut">معلومات فقط روی همین گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید.</section></div>
+<button type="button" class="tab" data-th="auto" style="--c:var(--acc)">📱 خودکار</button></div></div></section>
+<section class="group"><h2>🌐 زبان</h2><div class="card"><div class="tabs" id="langs" data-raw>
+<button type="button" class="tab" data-lang="fa" lang="fa" style="--c:var(--acc)">فارسی</button>
+<button type="button" class="tab" data-lang="en" lang="en" style="--c:var(--acc)">English</button>
+<button type="button" class="tab" data-lang="ps" lang="ps" style="--c:var(--acc)">پښتو</button></div>
+<div class="tools list"><button type="button" id="cal"></button></div></div></section>
+<section class="group"><h2>🔒 امنیت</h2><div class="card"><div class="tools list"><button type="button" id="pinbtn">🔒 گذاشتن رمز</button><button type="button" id="biobtn" hidden></button><button type="button" id="locknow" hidden>🚪 قفل کن</button></div></div></section>
+<section class="group"><h2>💾 معلومات و پشتیبان</h2><div class="card"><div class="tools list"><button type="button" id="export">💾 دانلود پشتیبان</button><label>📂 بازگرداندن پشتیبان<input type="file" id="import" accept=".json" hidden></label></div></div></section>
+<p class="card mut">معلومات فقط روی همین گوشی ذخیره می‌شود. گاهی پشتیبان بگیرید.</p>
+<p class="card mut">© ۲۰۲۶ sohrabhaidari90-del. همهٔ حقوق محفوظ است.</p>
+</div>
+<div id="status" hidden></div>
 </main>
 <nav aria-label="صفحه‌ها">
-<button data-go="home">🏠<span>خانه</span></button><button data-go="dash">📊<span>داشبورد</span></button>
-<button data-go="add" class="fab" aria-label="ثبت جدید">➕</button>
-<button data-go="hist">📜<span>تاریخچه</span></button><button data-go="set">⚙<span>تنظیمات</span></button></nav>
+<button type="button" data-go="home">🏠<span>خانه</span></button>
+<button type="button" data-go="add" class="fab" aria-label="ثبت جدید">➕</button>
+<button type="button" data-go="set">⚙<span>تنظیمات</span></button></nav>
+<style>
+/* برنامهٔ ساده */
+#p-home .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#p-home .top h1{margin:0 4px}
+#p-home .hero{min-height:0;text-align:center;padding:20px;animation:none}
+#p-home .hero::after{display:none}
+#p-home .month{padding:4px 10px}
+#cpick{grid-auto-flow:column;grid-template-columns:none}#cpick[hidden]{display:none}
+#p-add .days{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+</style>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
-<script src="pro.js"></script>
-<script src="v2.js"></script>
-<script src="adv.js"></script>
+<script src="rates.js"></script>
 <script src="bots-config.js"></script>
 <script src="bots.js"></script>
 <script src="full.js"></script><script src="lab.js"></script>

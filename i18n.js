@@ -649,6 +649,9 @@ RSI بالای ۷۰ یعنی چه؟|What does RSI above 70 mean?|له ۷۰ پو�
 اعلان در تنظیمات مرورگر بسته است.|Notifications are blocked in browser settings.|خبرتیاوې د براوزر په تنظیماتو کې بندې دي.
 هنوز اجازه داده نشده است.|Permission not given yet.|اجازه لا نه ده ورکړل شوې.
 این دستگاه اعلان را پشتیبانی نمی‌کند.|This device does not support notifications.|دا دستګاه خبرتیا نه ملاتړ کوي.
+کل پس‌انداز:|Total savings:|ټوله سپما:
+در این ماه چیزی ثبت نشده. از دکمهٔ ➕ شروع کنید|Nothing recorded this month. Start with the ➕ button|په دې میاشت کې څه نه دي ثبت شوي. د ➕ تڼۍ نه پیل وکړئ
+واحد پول|Currency|اسعار
 {}: {}٪|{}: {}%|{}: {}٪`;
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
 const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);

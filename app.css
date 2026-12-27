@@ -138,3 +138,11 @@ body[data-page=work] nav{background:#141b31!important;border-color:#252f4f!impor
 .jgrid button:disabled{opacity:.28}
 .jquick{display:flex;gap:8px;margin-top:8px}.jquick button{flex:1;padding:6px;border-radius:12px;background:#1b2444;font-size:12px;font-weight:700}
 .jquick button[aria-pressed=true]{background:#5aa9ff;color:#08101f}
+
+/* پول زنده و هدف */
+.lmoney{position:relative;overflow:hidden;text-align:center;padding:18px;margin-bottom:12px;border-radius:28px;border:1px solid #2ee6a688;background:radial-gradient(100% 120% at 50% 0,#12594a,#0e1a30 75%);box-shadow:0 0 34px #2ee6a640;animation:breathe 2.6s ease-in-out infinite}
+.lmoney[hidden]{display:none}.lmoney>span{font-size:13px;color:#b9f5df}.lmoney>b{display:block;font-size:40px;color:#2ee6a6;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #2ee6a699}.lmoney em{font-style:normal}.lmoney small{font-size:15px}.lmoney p{font-size:12px;color:var(--mute)}
+.drop{position:absolute;top:-20px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a3,#f5a400);box-shadow:0 0 10px #ffd86b;animation:fall 1.8s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(170px) rotate(300deg);opacity:0}}
+.goal h2 span{float:inline-end;color:#2ee6a6}.goal .fill{background:linear-gradient(90deg,#8b6bff,#2ee6a6)}
+#p-work #wshare{margin-bottom:8px;background:linear-gradient(90deg,#10b981,#22b8cf)!important;color:#04121a}

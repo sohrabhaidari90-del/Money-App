@@ -172,7 +172,13 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <div style="--tone:#f59f00"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg></i><span>درآمد امروز</span><b class="amt" id="wtoday"></b></div>
 <div style="--tone:#a855f7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><span>میانگین هر روز</span><b class="amt" id="wavg"></b></div>
 </div>
+<div class="lmoney" id="lmoney" hidden><span>💸 همین حالا درآورده‌اید</span><b><em id="lsum" class="amt"></em> <small id="lunit"></small></b><p><span>هر دقیقه:</span> <em id="lmin"></em></p></div>
 <section class="card punch"><div><span id="wstate">شیفت در جریان نیست</span><b id="wlive" dir="ltr"></b></div><button type="button" class="go" id="wpunch">▶ شروع کار</button></section>
+<section class="card goal"><h2>🎯 هدف درآمد این ماه <span id="gpct"></span></h2><div class="track"><div class="fill" id="gbar"></div></div>
+<p class="mut" id="gask">هدف‌تان را بنویسید تا بگویم چند شیفت دیگر مانده.</p>
+<div id="gneed" hidden><p><span>مانده:</span> <b id="gleft" class="amt"></b></p><div class="result"><div><span class="mut">ساعت دیگر</span><b id="ghours"></b></div><div><span class="mut">تقریباً چند شیفت</span><b id="gshifts"></b></div></div></div>
+<p id="gdone" hidden>🎉 به هدف این ماه رسیدید!</p>
+<div class="line"><input class="field" id="ginput" inputmode="decimal" placeholder="مبلغ هدف" aria-label="مبلغ هدف"><button type="button" class="go" id="gset">ذخیره</button></div></section>
 <section class="card"><h2>هفت روز اخیر</h2><div class="week" id="wweek"></div></section>
 <h2 class="whead2">ثبت شیفت دستی</h2>
 <form class="card" id="wform" autocomplete="off">
@@ -189,6 +195,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <div class="result"><div><span class="mut">ساعت کار</span><b id="wtime"></b></div><div><span class="mut">درآمد این شیفت</span><b class="amt"><span id="wpay"></span> <small id="wunit"></small></b></div></div>
 <button class="go" id="wgo">ثبت شیفت</button></form>
 <div class="month card"><button type="button" id="wprev" aria-label="ماه قبل">‹</button><b id="wname"></b><button type="button" id="wnext" aria-label="ماه بعد">›</button></div>
+<button type="button" class="go" id="wshare">📤 گزارش ماه به‌صورت عکس</button>
 <button type="button" class="go" id="wsend">ثبت جمع ماه در درآمد کیف</button>
 <section class="card"><div id="slist"></div></section>
 </div>
@@ -222,6 +229,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <script src="debts.js"></script>
 <script src="report.js"></script>
 <script src="work.js"></script>
+<script src="wow.js"></script>
 <script src="custom.js"></script>
 <script src="backup.js"></script>
 <script src="bots-config.js"></script>

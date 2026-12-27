@@ -3,7 +3,7 @@
 const b64=u=>btoa(Array.from(new Uint8Array(u),c=>String.fromCharCode(c)).join('')),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const key=async(pass,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:310000},await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 $('export').onclick=async()=>{const money=load('money',{}),pass=$('bpass').value;
- let text=JSON.stringify({items:all,goals:money.goals,debts:load('money-debts',[]),budgets:load('money-budget',{}),rates:load('money-rates',{}),shifts:load('money-shifts',[])});
+ let text=JSON.stringify({items:all,goals:money.goals,debts:load('money-debts',[]),budgets:load('money-budget',{}),rates:load('money-rates',{}),shifts:load('money-shifts',[]),recur:load('money-recur',[]),paid:load('money-paid',{}),limit:load('money-limit',{})});
  if(pass){if(pass.length<6){$('status').textContent='⚠️ رمز پشتیبان دست‌کم ۶ حرف باشد.';return}
   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
   text=JSON.stringify({enc:1,salt:b64(salt),iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(pass,salt),new TextEncoder().encode(text)))})}
@@ -17,5 +17,7 @@ $('import').onchange=async e=>{try{const f=e.target.files[0];if(f.size>5e6)throw
  if(d.budgets)save('money-budget',numbers(d.budgets));
  if(Array.isArray(d.debts))save('money-debts',cleanDebts(d.debts));
  if(Array.isArray(d.shifts))save('money-shifts',cleanShifts(d.shifts));
+ if(Array.isArray(d.recur))save('money-recur',d.recur);
+ for(const k of ['paid','limit'])if(d[k]&&typeof d[k]==='object')save('money-'+k,Object.fromEntries(Object.entries(d[k]).filter(e=>Number.isFinite(e[1]))));
  keep();reloadDebts();reloadShifts();$('status').textContent='✅ پشتیبان بازگردانده شد.'}catch{$('status').textContent='⚠️ این فایل خوانده نشد. رمز و فایل را بررسی کنید.'}e.target.value=''};
 })();

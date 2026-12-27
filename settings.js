@@ -1,9 +1,9 @@
 // تنظیمات: نمایش هر کادر، رفتار برنامه و تنظیمات کار ساعتی
 (()=>{
-const FRAMES=[['خانه',[['home.hero','کارت موجودی'],['home.month','انتخاب ماه'],['home.stats','درآمد و مصرف ماه'],['home.list','لیست ثبت‌ها و جستجو'],['home.bot','دکمهٔ ربات'],['home.work','دکمهٔ کار ساعتی']]],
- ['گزارش و قرض',[['report.budget','بودجه'],['report.cats','دسته‌های مصرف'],['report.months','نمودار شش ماه'],['debt.total','جمع قرض و طلب'],['debt.form','فرم قرض']]],
+const FRAMES=[['خانه',[['home.hero','کارت موجودی'],['home.alert','یادآوری‌ها'],['home.month','انتخاب ماه'],['home.stats','درآمد و مصرف ماه'],['home.list','لیست ثبت‌ها و جستجو'],['home.bot','دکمهٔ ربات'],['home.work','دکمهٔ کار ساعتی']]],
+ ['گزارش و قرض',[['report.budget','بودجه'],['report.insight','تحلیل ماه و اکسل'],['report.cats','دسته‌های مصرف'],['report.months','نمودار شش ماه'],['debt.total','جمع قرض و طلب'],['debt.form','فرم قرض']]],
  ['نوار پایین',[['nav.report','دکمهٔ گزارش'],['nav.debt','دکمهٔ قرض']]]];
-const WORK=[['کادرهای صفحهٔ کار',[['work.hero','درآمد ماه'],['work.tiles','چهار کاشی آمار'],['work.money','پول زنده'],['work.punch','شروع و ختم کار'],['work.goal','هدف ماه'],['work.week','نمودار هفته'],['work.manual','ثبت دستی'],['work.list','گزارش و لیست ماه']]]];
+const WORK=[['کادرهای صفحهٔ کار',[['work.hero','درآمد ماه'],['work.tiles','چهار کاشی آمار'],['work.money','پول زنده'],['work.punch','شروع و ختم کار'],['work.goal','هدف ماه'],['work.paid','مزد دریافت‌شده'],['work.week','نمودار هفته'],['work.manual','ثبت دستی'],['work.list','گزارش و لیست ماه']]]];
 const off=()=>new Set(load('money-frames',[]));
 function apply(){const o=off();document.querySelectorAll('[data-frame]').forEach(e=>e.classList.toggle('off-frame',o.has(e.dataset.frame)))}
 $('opencrypto')?.setAttribute('data-frame','home.bot');

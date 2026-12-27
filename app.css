@@ -182,3 +182,10 @@ body[data-page=work][data-wlook=light] nav{background:#fff!important;border-colo
 #wmanual summary{list-style:none;cursor:pointer;font-weight:800;display:flex;justify-content:space-between}
 #wmanual summary::-webkit-details-marker{display:none}#wmanual summary::after{content:"＋"}#wmanual[open] summary::after{content:"－"}
 #p-wset .go{width:100%;margin-top:10px}
+
+/* امکانات حرفه‌ای */
+.chips{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.chips button{flex:1;padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:13px;direction:ltr}
+#rrow{margin-bottom:8px}#rrow[hidden]{display:none}
+.alert{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border-inline-start:4px solid var(--save);font-size:13px}.alert.bad{border-inline-start-color:var(--out)}
+.ins{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.ins.good b{color:var(--in)}.ins.bad b{color:var(--out)}
+#csv{margin-top:10px}.link.danger{color:var(--out);margin-top:12px}#pundo{margin:8px 0 0}

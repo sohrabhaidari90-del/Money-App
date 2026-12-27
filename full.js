@@ -6,12 +6,16 @@ history.scrollRestoration='manual';
 const q=s=>page.querySelector(s),coinCard=()=>q('#coins .card.pro');
 // کلید هر صفحه و کادری که نشان می‌دهد
 const SEC={verdict:()=>q('#verdict .card'),market:()=>window.botData().world?q('#botmarket .card:first-child'):null,week:()=>window.botData().coins.length?q('#botmarket .card:last-child'):null,
- coins:coinCard,signals:coinCard,hold:coinCard,risk:coinCard,mood:()=>q('#mood'),news:()=>q('#news'),botguide:()=>q('#botguide'),sources:()=>q('.card.src')};
+ coins:coinCard,signals:coinCard,hold:coinCard,risk:coinCard,mood:()=>q('#mood'),news:()=>q('#news'),alerts:()=>q('#lab-alerts'),convert:()=>q('#lab-convert'),compare:()=>q('#lab-compare'),dca:()=>q('#lab-dca'),botguide:()=>q('#botguide'),sources:()=>q('.card.src')};
 const SUB=['signals','hold','risk'];
 const find=()=>open?SEC[open]():null;
 // هر بخش رنگ، نشان، افکت و جزئیات خودش را دارد
-const icon={flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',bag:'<path d="M5 8h14l1 12H4zM9 8a3 3 0 016 0"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h1M12 12h1M15 12h1M8 16h1M12 16h1M15 16h1"/>',paper:'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',link:'<path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18"/>',bars:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M9 8h4a2 2 0 010 4H9h5a2 2 0 010 4H9zM11 6v12"/>',pulse:'<path d="M2 13h5l2-7 4 13 3-9 2 3h4"/>',book:'<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/>'};
-const THEMES={verdict:['#8b6bff','radar','جمع‌بندی بازار','نگاه کلی ربات به خبرها و قیمت‌ها'],
+const icon={bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',swap:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>',versus:'<path d="M4 19l5-8 4 4 7-10M4 5l5 6 4-2 7 8"/>',calendar:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M8 15h3"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',bag:'<path d="M5 8h14l1 12H4zM9 8a3 3 0 016 0"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h1M12 12h1M15 12h1M8 16h1M12 16h1M15 16h1"/>',paper:'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',link:'<path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18"/>',bars:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M9 8h4a2 2 0 010 4H9h5a2 2 0 010 4H9zM11 6v12"/>',pulse:'<path d="M2 13h5l2-7 4 13 3-9 2 3h4"/>',book:'<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/>'};
+const THEMES={alerts:['#fab005','bell','هشدار قیمت','وقتی قیمت رسید، خبرتان می‌کنم'],
+ convert:['#12b886','swap','مبدل ارز','به دالر، تومان و افغانی'],
+ compare:['#6366f1','versus','مقایسهٔ دو ارز','نمودار کنار هم'],
+ dca:['#e8590c','calendar','خرید هفتگی','اگر هر هفته می‌خریدم'],
+ verdict:['#8b6bff','radar','جمع‌بندی بازار','نگاه کلی ربات به خبرها و قیمت‌ها'],
  market:['#22b8cf','globe','کل بازار ارز دیجیتال','اندازه و حال تمام بازار'],
  week:['#f59f00','bars','مقایسهٔ ۷ روز','کدام ارز جلوتر است'],
  coins:['#3b82f6','coin','تحلیل ارز','قیمت، نمودار و نشانه‌ها'],
@@ -22,7 +26,7 @@ const THEMES={verdict:['#8b6bff','radar','جمع‌بندی بازار','نگا�
  news:['#0ea5e9','paper','خبرهای مهم','خبرهای اثرگذار بر بازار'],
  botguide:['#20c997','book','راهنمای ساده','معنی کلمه‌ها و اصول ایمنی'],
  sources:['#94a3b8','link','منابع داده','معلومات از کجا می‌آید']};
-const THEME_FX={signals:'verdict',hold:'week',risk:'mood',news:'market',sources:'botguide'};
+const THEME_FX={alerts:'mood',convert:'week',compare:'market',dca:'botguide',signals:'verdict',hold:'week',risk:'mood',news:'market',sources:'botguide'};
 const particles=()=>Array.from({length:12},(_,i)=>`<i style="--i:${i};--x:${(i*37)%100}%;--y:${(i*53)%90}%"></i>`).join('');
 const box=(label,value)=>`<div class="stat"><span>${label}</span><b>${value}</b></div>`;
 function details(k){const d=window.botData(),{coins,list,fear,world,pick,n,pct,big,money}=d,avg=x=>x.reduce((a,v)=>a+v,0)/x.length,
@@ -54,6 +58,10 @@ function story(k){const {coins,list,fear,world,pick,n,pct,big,money}=window.botD
  if(k==='hold'&&pick)return['','','مقدار و قیمت خرید را بنویسید تا سود و ضرر را حساب کنم.'];
  if(k==='risk'&&pick)return['','','فقط پولی را خرج کنید که طاقت از دست دادنش را دارید.'];
  if(k==='news'&&list)return[n(list.length),'خبر اثرگذار','تیتر خبر را باز کنید و خودتان هم بخوانید.'];
+ if(k==='alerts')return['','','قیمت هدف را بنویسید؛ من مراقب می‌مانم.'];
+ if(k==='convert')return['','','مقدار را بنویسید تا ارزش آن را بگویم.'];
+ if(k==='compare')return['','','گذشتهٔ بهتر، آیندهٔ بهتر را تضمین نمی‌کند.'];
+ if(k==='dca')return['','','خرید کم و منظم، خطر زمان‌بندی را کم می‌کند، اما ضرر را ناممکن نمی‌کند.'];
  if(k==='sources')return['','','همیشه معلومات را از منبع اصلی هم بررسی کنید.'];
  return['','','اول بفهمید، بعد تصمیم بگیرید.']}
 function apply(){const card=find();if(!card||card.querySelector(':scope>.fx'))return;
@@ -67,7 +75,7 @@ const menu=document.createElement('div');menu.id='botmenu';
 menu.innerHTML=Object.keys(SEC).map((k,i)=>{const [color,pic,title,sub]=THEMES[k];return `<button type="button" data-open="${k}" style="--tone:${color};--i:${i}"><span class="ico3">${svg(pic)}</span><b>${title}</b><small>${sub}</small><em dir="auto"></em></button>`}).join('');
 q('#binance').after(menu);
 // عدد زنده روی هر کاشی
-function fresh(){for(const b of menu.children){const k=b.dataset.open,value=['hold','risk','sources','botguide'].includes(k)?'':story(k)[0];const em=b.querySelector('em');if(em.dataset.h!==value){em.dataset.h=value;em.innerHTML=value}}}
+function fresh(){for(const b of menu.children){const k=b.dataset.open,value=['hold','risk','sources','botguide','alerts','convert','compare','dca'].includes(k)?'':story(k)[0];const em=b.querySelector('em');if(em.dataset.h!==value){em.dataset.h=value;em.innerHTML=value}}}
 function shut(){if(!open)return;open=null;document.body.classList.remove('boxed');page.querySelectorAll('.full').forEach(strip)}
 page.addEventListener('click',e=>{
  const turn=e.target.closest('[data-step]');if(turn)return step(+turn.dataset.step);
@@ -79,7 +87,7 @@ page.addEventListener('click',e=>{
  y=scrollY;history.pushState({...history.state,full:true},'');document.body.classList.add('boxed');show(tile.dataset.open)});
 // کشیدن انگشت به چپ یا راست: صفحهٔ بعدی یا قبلی
 let from=null;
-page.addEventListener('touchstart',e=>{from=open&&e.touches.length===1&&!e.target.closest('svg.chart,.tiles,input,select,.seg')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+page.addEventListener('touchstart',e=>{from=open&&e.touches.length===1&&!e.target.closest('svg.chart,.cmp,.tiles,input,select,.seg')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 page.addEventListener('touchend',e=>{if(!from||!open)return;const dx=e.changedTouches[0].clientX-from[0],dy=e.changedTouches[0].clientY-from[1];from=null;
  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8)step((dx>0)===(BLANG!=='en')?1:-1)},{passive:true});
 addEventListener('popstate',()=>{if(open){shut();scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}});

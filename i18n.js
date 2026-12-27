@@ -521,6 +521,44 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 قیمت|Price|بیه
 امتیاز از ۱۰۰|Score out of 100|له ۱۰۰ څخه نمره
 پرنوسان‌ترین ارز|Most volatile coin|تر ټولو نوسان لرونکی اسعار
+هشدار قیمت|Price alerts|د بیې خبرتیا
+وقتی قیمت رسید، خبرتان می‌کنم|I tell you when the price is reached|چې بیه ورسېږي، خبروم مو
+مبدل ارز|Converter|اسعار بدلونکی
+به دالر، تومان و افغانی|Into dollars, toman and afghani|په ډالرو، تومان او افغانیو
+مقایسهٔ دو ارز|Compare two coins|د دوو اسعارو پرتله
+نمودار کنار هم|Charts side by side|ګرافونه څنګ په څنګ
+خرید هفتگی|Weekly buying|اونیز پېرل
+اگر هر هفته می‌خریدم|If I had bought every week|که مې هره اونۍ پېرلي وای
+هشدار قیمت تازه|New price alert|نوې خبرتیا
+ارز|Coin|اسعار
+قیمت هدف (دلار)|Target price (USD)|د هدف بیه (ډالر)
+ساختن هشدار|Create alert|خبرتیا جوړه کړئ
+هشدارهای من|My alerts|زما خبرتیاوې
+هشدار فقط وقتی برنامه باز است کار می‌کند.|Alerts only work while the app is open.|خبرتیا یوازې هغه وخت کار کوي چې اپ خلاص وي.
+تبدیل ارز دیجیتال|Crypto conversion|د کرېپټو بدلون
+مقدار|Amount|مقدار
+دو ارز را کنار هم بگذارید|Put two coins side by side|دوه اسعار څنګ په څنګ کېږدئ
+ارز اول|First coin|لومړی اسعار
+ارز دوم|Second coin|دویم اسعار
+هر هفته چند دلار|Dollars each week|هره اونۍ څو ډالر
+رسید|reached|ورسېده
+هنوز هشداری نساخته‌اید.|You have no alerts yet.|لا مو هیڅ خبرتیا نه ده جوړه کړې.
+مقدار را بنویسید.|Enter an amount.|مقدار ولیکئ.
+به بیت‌کوین|In Bitcoin|په بېټکوین
+برای تومان و افغانی، نرخ ارز را در تنظیمات وارد کنید.|For toman and afghani, enter exchange rates in Settings.|د تومان او افغانیو لپاره په تنظیماتو کې نرخ ولیکئ.
+جلوتر در این مدت|Ahead over this period|په دې موده کې مخکې
+فاصلهٔ دو ارز|Gap between them|د دواړو ترمنځ واټن
+نوسان ارز اول|First coin's daily swing|د لومړي اسعار نوسان
+نوسان ارز دوم|Second coin's daily swing|د دویم اسعار نوسان
+مجموع خرید|Total bought|ټول پېرل
+مدت|Period|موده
+این حساب گذشته است و دربارهٔ آینده چیزی نمی‌گوید. کارمزد حساب نشده است.|This is past data and says nothing about the future. Fees are not included.|دا د تېر حساب دی او د راتلونکي په اړه څه نه وایي. فیس نه دی حساب شوی.
+نقشهٔ ۲۴ ساعت|24 hour map|د ۲۴ ساعتو نقشه
+پاک کردن|Delete|پاک کړئ
+قیمت هدف را بنویسید؛ من مراقب می‌مانم.|Enter a target price; I will keep watch.|د هدف بیه ولیکئ؛ زه یې څارم.
+مقدار را بنویسید تا ارزش آن را بگویم.|Enter an amount and I will tell you its value.|مقدار ولیکئ چې ارزښت یې درته ووایم.
+گذشتهٔ بهتر، آیندهٔ بهتر را تضمین نمی‌کند.|A better past does not guarantee a better future.|ښه تېر د ښه راتلونکي تضمین نه دی.
+خرید کم و منظم، خطر زمان‌بندی را کم می‌کند، اما ضرر را ناممکن نمی‌کند.|Small regular buys reduce timing risk, but losses are still possible.|لږ او منظم پېرل د وخت خطر کموي، خو زیان بیا هم شونی دی.
 {}: {}٪|{}: {}%|{}: {}٪`;
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
 const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);

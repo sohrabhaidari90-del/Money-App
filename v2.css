@@ -257,3 +257,16 @@ body.boxed #p-crypto::before{content:"";position:fixed;inset:0;z-index:29;backgr
 #p-crypto .full.still .badge,#p-crypto .full.still .key strong,#p-crypto .full.still .say p{animation:none!important}
 /* جلوه‌های پس‌زمینه پس از باز شدن صفحه شروع می‌شوند تا حرکت گیر نکند */
 #p-crypto .full:not(.still) .sky{animation:fadein .6s .55s both}@keyframes fadein{from{opacity:0}}
+/* ابزارهای تازه */
+#p-crypto .lab:not(.full){display:none}
+.lf{display:block;margin:8px 0;text-align:start;font-size:12px;color:var(--mute)}.lf span{display:block;margin-bottom:4px}
+.lf input,.lf select{width:100%;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--inset);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#p-crypto .lab .go{width:100%;margin-top:8px;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:800;background:var(--tone,var(--acc));color:#fff}
+#alist button{border:0;background:var(--inset);color:var(--mute);border-radius:8px;padding:2px 8px;margin-inline-start:6px}
+.cmp{display:block;width:100%;height:150px;margin-top:10px;border-radius:16px;background:var(--inset)}.cmp path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}.cmp .zero{stroke:var(--line);stroke-dasharray:4;stroke-width:1}
+.legend2{display:flex;justify-content:center;gap:16px;margin:8px 0;font-size:13px}.legend2>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:5px}
+#heat{margin-bottom:12px}#heat .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#p-crypto #heat button{border:0;border-radius:14px;padding:8px 2px;font:inherit;font-size:11px;color:var(--ink);background:color-mix(in srgb,var(--c) var(--a),var(--card))}#heat b{display:block;font-size:13px}#heat button span{color:var(--ink)}
+.ago{position:relative;margin-top:8px;font-size:11px;opacity:.8}.ago i{display:block;width:120px;height:3px;margin:4px auto 0;border-radius:3px;background:var(--line);overflow:hidden}.ago u{display:block;height:100%;background:var(--tone);transition:width 1s linear}
+.alarm{position:fixed;z-index:99;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top));display:flex;justify-content:space-between;gap:10px;border:0;border-radius:18px;padding:16px;font:inherit;font-weight:800;background:#fab005;color:#1a1200;box-shadow:0 10px 30px #0006;animation:softin .5s}

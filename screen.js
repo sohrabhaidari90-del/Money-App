@@ -5,7 +5,7 @@ if(self!==top){document.body.innerHTML='';return}
 const root=document.documentElement,body=document.body,bar=document.querySelector('meta[name=theme-color]');
 const dq=matchMedia('(prefers-color-scheme:dark)');
 function paint(){const dark=(root.dataset.theme||(dq.matches?'dark':'light'))==='dark';
- const c=body.dataset.page==='crypto'?(body.dataset.look==='light'?'#eef1fb':'#0a0f1f'):(dark?'#121318':'#f1f1f5');
+ const c=body.dataset.page==='crypto'?(body.dataset.look==='light'?'#eef1fb':'#0a0f1f'):body.dataset.page==='work'?'#0a0f1f':(dark?'#121318':'#f1f1f5');
  if(bar.content!==c)bar.content=c;
  root.style.backgroundColor=c}
 const wanted=()=>pref('money-full')!=='off';

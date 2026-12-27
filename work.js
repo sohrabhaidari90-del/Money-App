@@ -43,10 +43,30 @@ const keep_wallet=()=>{save('money',{...load('money',{}),items:all});render()};
 hooks.push(()=>{
  const l=monthList(moff);
  $('wname').textContent=$('mname').textContent;$('wnext').disabled=!moff;
- $('wsum').innerHTML=money(l);$('wcard').innerHTML=money(monthList(0));
+ $('wsum').innerHTML=money(l);$('wcard').innerHTML=money(monthList(0));$('wname2').textContent=$('mname').textContent;
+ const days=new Set(l.map(x=>x.date)).size,today=ago(0);
+ $('wtoday').innerHTML=money(shifts.filter(x=>x.date===today));
+ $('wavg').innerHTML=sums(l).map(([c,v])=>`<div>${fa(v/days,c)} <small>${CUR[c].n}</small></div>`).join('')||fa(0);
+ // حلقه: سهم روزهای کار از روزهای گذشتهٔ ماه
+ const passed=moff?30:parseInt(part(new Date(),{day:'numeric'}));$('wring').style.setProperty('--p',Math.min(100,days/passed*100));
+ const week=[6,5,4,3,2,1,0].map(n=>{const d=ago(n);return{d,m:shifts.filter(x=>x.date===d).reduce((a,x)=>a+x.min,0)}}),max=Math.max(60,...week.map(w=>w.m));
+ $('wweek').innerHTML=week.map(w=>`<div><small>${w.m?hm(w.m):''}</small><i style="height:${w.m/max*100}%"></i><span>${new Date(w.d+'T12:00').toLocaleDateString(LOC,{weekday:'narrow'})}</span></div>`).join('');
  $('whours').textContent=hm(l.reduce((a,x)=>a+x.min,0));$('wdays').textContent=new Set(l.map(x=>x.date)).size.toLocaleString(LOC);
  $('slist').innerHTML=l.map(x=>`<div class="debtrow" data-id="${x.id}" style="--c:var(--in)"><div class="head"><div><b>${shDate(x.date)}</b>${x.from?`<div class="mut" dir="ltr">${x.from} – ${x.to}</div>`:''}<div class="mut"><span>ساعت کار:</span> <b>${hm(x.min)}</b></div>${x.note?`<div class="mut" data-raw>${esc(x.note)}</div>`:''}</div><div style="text-align:end"><span class="amt">${fa(pay(x),x.cur)}</span><div class="mut">${CUR[x.cur].n}</div></div></div><div class="acts"><button type="button" data-a="edit">✏️ ویرایش</button><button type="button" data-a="del">🗑️ حذف</button></div></div>`).join('')||'<div class="mut">در این ماه شیفتی ثبت نشده است.</div>';
 });
+// شروع و ختم زنده؛ اگر برنامه بسته شود هم ساعت شروع می‌ماند
+const running=()=>{const s=Number(load('money-shift-live',0));return s>0?s:0};
+const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function tick(){const s=running();$('wpunch').textContent=s?'■ ختم کار':'▶ شروع کار';$('wpunch').classList.toggle('stop',!!s);$('wstate').textContent=s?'در حال کار':'شیفت در جریان نیست';
+ const t=s?Math.max(0,Math.floor((Date.now()-s)/1000)):0;$('wlive').textContent=[t/3600,t/60%60,t%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')}
+$('wpunch').onclick=()=>{const s=running(),rate=num($('wrate').value,$('wcur').value);
+ if(!rate){$('status').textContent='⚠️ اول مزد هر ساعت را بنویسید.';$('wrate').scrollIntoView({block:'center'});$('wrate').focus();return}
+ if(!s){save('money-shift-live',Date.now());save('money-wage',{...load('money-wage',{}),rate,cur:$('wcur').value});tick();return}
+ const min=Math.round((Date.now()-s)/60000),a=new Date(s);
+ if(min<1||min>1440){localStorage.removeItem('money-shift-live');tick();$('status').textContent=min<1?'کمتر از یک دقیقه بود و ثبت نشد.':'⚠️ بیشتر از ۲۴ ساعت گذشته؛ این شیفت را دستی ثبت کنید.';return}
+ shifts.push({id:Date.now().toString(36),date:iso(a),from:hhmm(a),to:hhmm(new Date()),rest:0,min,rate,cur:$('wcur').value,note:''});
+ localStorage.removeItem('money-shift-live');keep();tick();$('status').textContent='✅ ثبت شد'};
+setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='work')tick()},1000);tick();
 $('wprev').onclick=()=>$('prevm').click();$('wnext').onclick=()=>$('nextm').click();
 $('gowork').onclick=()=>{reset();go('work')};
 window.reloadShifts=()=>{shifts=cleanShifts(load('money-shifts',[]));render()};

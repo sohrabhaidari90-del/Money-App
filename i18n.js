@@ -559,6 +559,96 @@ MACD چیست؟|What is MACD?|MACD څه دی؟
 مقدار را بنویسید تا ارزش آن را بگویم.|Enter an amount and I will tell you its value.|مقدار ولیکئ چې ارزښت یې درته ووایم.
 گذشتهٔ بهتر، آیندهٔ بهتر را تضمین نمی‌کند.|A better past does not guarantee a better future.|ښه تېر د ښه راتلونکي تضمین نه دی.
 خرید کم و منظم، خطر زمان‌بندی را کم می‌کند، اما ضرر را ناممکن نمی‌کند.|Small regular buys reduce timing risk, but losses are still possible.|لږ او منظم پېرل د وخت خطر کموي، خو زیان بیا هم شونی دی.
+بازار|Market|بازار
+تحلیل|Analysis|څېړنه
+ابزارهای من|My tools|زما وسایل
+آموزش و تنظیمات|Learning and settings|زده کړه او تنظیمات
+برنده‌ها و بازنده‌ها|Gainers and losers|ګټونکي او بایلونکي
+۲۴ ساعت، هفته و ماه|Day, week and month|ورځ، اونۍ او میاشت
+سطح‌های قیمت|Price levels|د بیې کچې
+حمایت و مقاومت|Support and resistance|ملاتړ او مقاومت
+همراهی ارزها|Coin correlation|د اسعارو ملګرتیا
+جدول همبستگی|Correlation table|د اړیکې جدول
+رتبهٔ خطر|Risk ranking|د خطر درجه
+نوسان و ریزش|Swings and falls|نوسان او ټیټېدنه
+دفتر معاملات|Trade journal|د معاملو کتابچه
+خرید، فروش و سود|Buys, sells and profit|پېرل، پلورل او ګټه
+سود و کارمزد|Profit and fees|ګټه او فیس
+قیمت سربه‌سر|Break-even price|بې ګټې او تاوان بیه
+آزمون دانش|Knowledge quiz|د پوهې ازموینه
+شش سؤال ایمنی|Six safety questions|شپږ امنیتي پوښتنې
+تنظیمات ربات|Bot settings|د روبوټ تنظیمات
+زبان، ظاهر و اعلان|Language, theme, alerts|ژبه، بڼه او خبرتیا
+سطح‌های مهم قیمت|Important price levels|د بیې مهمې کچې
+مقاومت دوم|Second resistance|دویم مقاومت
+مقاومت اول|First resistance|لومړی مقاومت
+نقطهٔ میانی|Pivot|منځنۍ نقطه
+حمایت اول|First support|لومړی ملاتړ
+حمایت دوم|Second support|دویم ملاتړ
+حمایت جایی است که قیمت شاید از افت بازبماند و مقاومت جایی که شاید از رشد بازبماند. این‌ها حدس حسابی‌اند، نه قطعی.|Support is where a fall may pause and resistance where a rise may pause. They are calculated guesses, not certainties.|ملاتړ هغه ځای دی چې ټیټېدنه ښايي ودرېږي او مقاومت هغه چې لوړېدنه ښايي ودرېږي. دا حسابي اټکلونه دي، قطعي نه دي.
+همراهی ارزها در ۳۰ روز|How coins moved together over 30 days|په ۳۰ ورځو کې د اسعارو ملګرتیا
+عدد نزدیک ۱۰۰ یعنی دو ارز تقریباً با هم بالا و پایین می‌روند؛ پس خریدن هر دو، خطر را زیاد کم نمی‌کند.|A number near 100 means two coins move almost together, so buying both does not reduce risk much.|۱۰۰ ته نږدې عدد یعنې دوه اسعار تقریباً یوځای خوځي؛ نو د دواړو پېرل خطر ډېر نه کموي.
+ارزها از پرخطر تا کم‌خطر|Coins from riskier to calmer|اسعار له ډېر خطر نه تر لږ خطره
+کم‌خطرترین ارز دیجیتال هم می‌تواند خیلی پایین بیاید.|Even the calmest coin can fall a long way.|تر ټولو آرام اسعار هم ډېر ښکته کېدای شي.
+ثبت معامله|Record a trade|معامله ثبت کړئ
+خریدم|I bought|ومې پېرل
+فروختم|I sold|ومې پلورل
+قیمت هر واحد (دلار)|Price per unit (USD)|د هر واحد بیه (ډالر)
+ثبت در دفتر|Save to journal|په کتابچه کې ثبت کړئ
+دفتر فقط روی همین دستگاه می‌ماند و در فایل پشتیبان نیست.|The journal stays on this device only and is not in the backup file.|کتابچه یوازې په همدې دستګاه کې پاتې کېږي او په بېک اپ کې نشته.
+میانگین خرید|Average buy|د پېرلو اوسط
+سود باز (هنوز نفروخته)|Open profit (not sold)|خلاصه ګټه (لا نه ده پلورل شوې)
+سود قطعی (فروخته)|Realised profit (sold)|قطعي ګټه (پلورل شوې)
+معامله‌ها|Trades|معاملې
+خرید|Buy|پېرل
+هنوز معامله‌ای ثبت نکرده‌اید.|No trades yet.|لا مو معامله نه ده ثبت کړې.
+مقدار و قیمت را درست بنویسید.|Enter a valid amount and price.|مقدار او بیه سم ولیکئ.
+بیشتر از مقداری که خریده‌اید نمی‌توانید بفروشید.|You cannot sell more than you bought.|له پېرل شوي مقدار څخه ډېر نه شئ پلورلی.
+اول معاملهٔ فروشِ پس از آن را پاک کنید.|Delete the later sell first.|لومړی ورپسې پلور پاک کړئ.
+سود و ضرر با کارمزد|Profit and loss with fees|د فیس سره ګټه او زیان
+چند دلار می‌خرم|Dollars to buy|په څو ډالرو پېرم
+قیمت خرید|Buy price|د پېرلو بیه
+قیمت فروش|Sell price|د پلورلو بیه
+کارمزد هر معامله (درصد)|Fee per trade (percent)|د هرې معاملې فیس (سلنه)
+مقدار دلار، قیمت خرید و قیمت فروش را بنویسید.|Enter the dollar amount, buy price and sell price.|ډالر، د پېرلو او پلورلو بیه ولیکئ.
+پس از فروش می‌ماند|Left after selling|له پلور وروسته پاتې
+دانش خود را بسنجید|Test what you know|خپله پوهه وازمویئ
+جواب درست|Correct answers|سم ځوابونه
+از نو|Start again|له سره
+سؤال بعدی|Next question|بله پوښتنه
+اگر کسی سود تضمینی وعده بدهد، چه کنیم؟|Someone promises guaranteed profit. What do we do?|که څوک تضمیني ګټه ووایي، څه وکړو؟
+باور نکنیم|Don't believe it|باور ونه کړو
+زود پول بفرستیم|Send money quickly|ژر پیسې ولېږو
+به دوستان معرفی کنیم|Recommend it to friends|ملګرو ته یې وښیو
+رمز و کد تأیید را به چه کسی بدهیم؟|Who do we give passwords and codes to?|پټنوم او تاییدي کوډ چا ته ورکړو؟
+به هیچ‌کس|Nobody|هیچا ته
+به پشتیبانی|Support staff|ملاتړ ټیم ته
+به دوست نزدیک|A close friend|نږدې ملګري ته
+RSI بالای ۷۰ یعنی چه؟|What does RSI above 70 mean?|له ۷۰ پورته RSI څه معنا لري؟
+قیمت تند بالا رفته است|The price rose fast|بیه ژر پورته شوې
+قیمت حتماً بالاتر می‌رود|The price will surely rise|بیه خامخا نوره پورته کېږي
+ارز جعلی است|The coin is fake|اسعار جعلي دي
+با کدام پول وارد بازار شویم؟|Which money should we invest?|په کومو پیسو بازار ته ننوځو؟
+پولی که طاقت از دست دادنش را داریم|Money we can afford to lose|هغه پیسې چې له لاسه ورکول یې زغملی شو
+پول کرایهٔ خانه|Rent money|د کور کرایه
+پول قرضی|Borrowed money|پور شوې پیسې
+گذشتهٔ خوب یک ارز یعنی چه؟|What does a coin's good past mean?|د اسعارو ښه تېر څه معنا لري؟
+آینده را تضمین نمی‌کند|It guarantees nothing|راتلونکی نه تضمینوي
+حتماً ادامه دارد|It will surely continue|خامخا دوام کوي
+بی‌خطر است|It is risk free|بې خطره دی
+حد ضرر برای چیست؟|What is a stop-loss for?|د زیان حد د څه لپاره دی؟
+محدود کردن زیان|Limiting losses|زیان محدودول
+زیاد کردن سود|Increasing profit|ګټه زیاتول
+پنهان کردن معامله|Hiding a trade|معامله پټول
+زبان ربات|Bot language|د روبوټ ژبه
+اعلان هشدارها|Alert notifications|د خبرتیا خبرونه
+اجازهٔ اعلان|Allow notifications|د خبرتیا اجازه
+دادهٔ ذخیره‌شده|Saved data|خوندي معلومات
+پاک کردن دادهٔ موقت ربات|Clear the bot's temporary data|د روبوټ لنډمهاله معلومات پاک کړئ
+اعلان فعال است.|Notifications are on.|خبرتیاوې فعالې دي.
+اعلان در تنظیمات مرورگر بسته است.|Notifications are blocked in browser settings.|خبرتیاوې د براوزر په تنظیماتو کې بندې دي.
+هنوز اجازه داده نشده است.|Permission not given yet.|اجازه لا نه ده ورکړل شوې.
+این دستگاه اعلان را پشتیبانی نمی‌کند.|This device does not support notifications.|دا دستګاه خبرتیا نه ملاتړ کوي.
 {}: {}٪|{}: {}%|{}: {}٪`;
 // هسته: از اولین تا آخرین حرف؛ نشانه‌ها و عددهای دو طرف دست نمی‌خورند
 const core=s=>s.match(/^([^\p{L}]*)([\s\S]*?\p{L}\p{M}*|)([^\p{L}\p{M}]*)$/u);

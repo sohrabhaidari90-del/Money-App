@@ -20,20 +20,29 @@ function setMode(v){mode=v;document.querySelectorAll('[data-m]').forEach(b=>b.se
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 for(const id of ['wfrom','wto','wrest','whour','wmin','wcur'])$(id).oninput=preview;
 $('wrate').oninput=e=>{const c=$('wcur').value,n=num(e.target.value,c);if(!/[.٫]\d?0?$/.test(e.target.value))e.target.value=n?fa(n,c):'';preview()};
-// تاریخ با ماه‌های خورشیدی؛ تاریخ اصلی در wdate می‌ماند
+// تقویم خورشیدی؛ تاریخ انتخاب‌شده در wdate می‌ماند
+let page=0;
 const dayNo=d=>parseInt(part(d,{day:'numeric'}));
-function daysOf(off){const d=monthDate(off),key=mkey(d),today=ago(0),out=[];d.setDate(d.getDate()-dayNo(d)+1);
- while(mkey(d)===key&&iso(d)<=today){out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
-function fillDays(off,pickDate,pickNo){const l=daysOf(off);
- $('wjd').innerHTML=l.map(d=>`<option value="${iso(d)}">${jalali(d,{day:'numeric'})} · ${d.toLocaleDateString(LOC,{weekday:'long'})}</option>`).join('');
- const hit=l.find(d=>iso(d)===pickDate)||l[Math.min(pickNo||l.length,l.length)-1];$('wjd').value=$('wdate').value=iso(hit)}
-function setDay(date){const key=mkey(new Date(date+'T12:00'));let at=-1,n=12;
- for(let off=0;off<120;off++){if(mkey(monthDate(off))===key){at=off;break}}
- if(at<0){date=ago(0);at=0}n=Math.max(n,at+1);
- $('wjm').innerHTML=Array.from({length:n},(_,off)=>`<option value="${off}">${jalali(monthDate(off),{month:'long'})} ${jalali(monthDate(off),{year:'numeric'}).replace(/\s*(AP|هـ\.ش\.|ه\.ش\.).*$/,'')}</option>`).join('');
- $('wjm').value=at;fillDays(at,date)}
-$('wjm').onchange=()=>fillDays(+$('wjm').value,null,dayNo(new Date($('wdate').value+'T12:00')));
-$('wjd').onchange=()=>{$('wdate').value=$('wjd').value};
+function daysOf(off){const d=monthDate(off),key=mkey(d),out=[];d.setDate(d.getDate()-dayNo(d)+1);
+ while(mkey(d)===key){out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+function drawCal(){
+ const l=daysOf(page),today=ago(0),picked=$('wdate').value,worked={};shifts.forEach(x=>worked[x.date]=(worked[x.date]||0)+x.min);
+ $('ctitle').textContent=jalali(l[0],{month:'long'})+' '+jalali(l[0],{year:'numeric'}).replace(/\s*(AP|هـ\.ش\.|ه\.ش\.).*$/,'');
+ $('cpicked').textContent=picked?new Date(picked+'T12:00').toLocaleDateString(LOC,{weekday:'long'})+(LANG==='en'?', ':'، ')+jalali(new Date(picked+'T12:00'),{day:'numeric',month:'long'}):'';
+ $('cnext').disabled=!page;
+ // هفته از شنبه شروع می‌شود
+ const head=Array.from({length:7},(_,i)=>`<span>${new Date(2026,11,26+i,12).toLocaleDateString(LOC,{weekday:'narrow'})}</span>`).join('');
+ $('cgrid').innerHTML=head+'<i></i>'.repeat((l[0].getDay()+1)%7)+l.map(d=>{const k=iso(d);return `<button type="button" data-d="${k}" class="${[k===today?'today':'',d.getDay()===5?'fri':'',worked[k]?'worked':''].join(' ')}" aria-pressed="${k===picked}"${k>today?' disabled':''}><b>${jalali(d,{day:'numeric'})}</b><small>${worked[k]?hm(worked[k]):''}</small></button>`}).join('');
+ document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed',ago(+b.dataset.day)===picked))}
+function setDay(date){const key=mkey(new Date(date+'T12:00'));page=0;
+ for(let off=0;off<120;off++)if(mkey(monthDate(off))===key){page=off;break}
+ $('wdate').value=date;drawCal()}
+// با عوض‌کردن ماه، همان روز از ماه تازه انتخاب می‌شود
+function turn(step){const no=dayNo(new Date($('wdate').value+'T12:00'));page=Math.max(0,page+step);
+ const l=daysOf(page).filter(d=>iso(d)<=ago(0));$('wdate').value=iso(l[Math.min(no,l.length)-1]);drawCal()}
+$('cprev').onclick=()=>turn(1);$('cnext').onclick=()=>turn(-1);
+$('cgrid').onclick=e=>{const b=e.target.closest('[data-d]');if(b){$('wdate').value=b.dataset.d;drawCal()}};
+document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>setDay(ago(+b.dataset.day)));
 // مزد ساعت و ساعت‌های آخر به یاد می‌ماند
 function reset(){editing=null;const last=load('money-wage',{});$('wform').reset();setDay(ago(0));$('wcur').value=CUR[last.cur]?last.cur:cur;$('wrate').value=last.rate>0?fa(last.rate,$('wcur').value):'';$('wfrom').value=clock(last.from);$('wto').value=clock(last.to);$('wgo').textContent='ثبت شیفت';setMode('time')}
 $('wform').onsubmit=e=>{e.preventDefault();const min=minutes(),rate=num($('wrate').value,$('wcur').value);
@@ -55,6 +64,7 @@ $('wsend').onclick=()=>{const l=monthList(moff);if(!l.length){$('status').textCo
  keep_wallet();$('status').textContent='✅ درآمد این ماه در کیف ثبت شد'};
 const keep_wallet=()=>{save('money',{...load('money',{}),items:all});render()};
 hooks.push(()=>{
+ if($('wdate').value)drawCal();
  const l=monthList(moff);
  $('wname').textContent=$('mname').textContent;$('wnext').disabled=!moff;
  $('wsum').innerHTML=money(l);$('wcard').innerHTML=money(monthList(0));$('wname2').textContent=$('mname').textContent;
@@ -83,7 +93,7 @@ $('wpunch').onclick=()=>{const s=running(),rate=num($('wrate').value,$('wcur').v
 setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='work')tick()},1000);tick();
 $('wprev').onclick=()=>$('prevm').click();$('wnext').onclick=()=>$('nextm').click();
 $('gowork').onclick=()=>{reset();go('work')};
-$('cal').addEventListener('click',()=>setDay($('wdate').value));
+$('cal').addEventListener('click',drawCal);
 window.reloadShifts=()=>{shifts=cleanShifts(load('money-shifts',[]));render()};
 reset();
 })();

@@ -120,3 +120,21 @@ body[data-page=work] nav{background:#141b31!important;border-color:#252f4f!impor
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes glow{50%{opacity:.35}}
 @keyframes scan{55%,100%{transform:translateX(100%)}}
+
+/* تقویم خورشیدی */
+.jcal{margin-bottom:12px;padding:10px;border-radius:22px;background:#0c1224;border:1px solid #2a3558}
+.jhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;text-align:center}
+.jhead b{display:block;font-size:17px}.jhead small{display:block;font-size:11px;color:#2ee6a6}
+.jhead button{width:38px;height:38px;border-radius:14px;background:#1b2444;font-size:22px;color:#5aa9ff}.jhead button:disabled{opacity:.25}
+.jgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.jgrid>span{font-size:11px;color:var(--mute);padding-bottom:2px}.jgrid>span:last-of-type{color:#ff5d7a}
+.jgrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:46px;border-radius:14px;background:#141b31;border:1px solid transparent}
+.jgrid button b{font-size:14px;line-height:1.3}.jgrid button small{font-size:9px;line-height:1.2;color:#2ee6a6;min-height:11px}
+.jgrid button.fri b{color:#ff5d7a}
+.jgrid button.worked{background:linear-gradient(160deg,#12413a,#141b31)}
+.jgrid button.today{border-color:#22d3ee}
+.jgrid button[aria-pressed=true]{background:linear-gradient(135deg,#8b6bff,#22b8cf);box-shadow:0 0 14px #22b8cf88}
+.jgrid button[aria-pressed=true] :is(b,small){color:#fff}
+.jgrid button:disabled{opacity:.28}
+.jquick{display:flex;gap:8px;margin-top:8px}.jquick button{flex:1;padding:6px;border-radius:12px;background:#1b2444;font-size:12px;font-weight:700}
+.jquick button[aria-pressed=true]{background:#5aa9ff;color:#08101f}

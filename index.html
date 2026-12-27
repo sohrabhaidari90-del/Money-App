@@ -176,7 +176,11 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <section class="card"><h2>هفت روز اخیر</h2><div class="week" id="wweek"></div></section>
 <h2 class="whead2">ثبت شیفت دستی</h2>
 <form class="card" id="wform" autocomplete="off">
-<span class="mut">تاریخ</span><div class="two"><select class="field" id="wjm" aria-label="ماه" data-raw></select><select class="field" id="wjd" aria-label="روز" data-raw></select></div><input id="wdate" type="hidden">
+<div class="jcal">
+<div class="jhead"><button type="button" id="cprev" aria-label="ماه قبل">‹</button><div><b id="ctitle" data-raw></b><small id="cpicked" data-raw></small></div><button type="button" id="cnext" aria-label="ماه بعد">›</button></div>
+<div class="jgrid" id="cgrid" data-raw></div>
+<div class="jquick"><button type="button" data-day="0">امروز</button><button type="button" data-day="1">دیروز</button></div>
+</div><input id="wdate" type="hidden">
 <div class="tabs" style="grid-template-columns:1fr 1fr"><button type="button" class="tab" data-m="time" style="--c:var(--acc)">شروع و ختم</button><button type="button" class="tab" data-m="span" style="--c:var(--acc)">مدت کار</button></div>
 <div id="bytime"><div class="two"><label class="mut">شروع<input class="field" id="wfrom" type="time"></label><label class="mut">ختم<input class="field" id="wto" type="time"></label></div><input class="field" id="wrest" inputmode="numeric" placeholder="استراحت بدون مزد (دقیقه)" aria-label="استراحت بدون مزد (دقیقه)"></div>
 <div id="byspan" hidden><div class="two"><input class="field" id="whour" inputmode="numeric" placeholder="ساعت" aria-label="ساعت"><input class="field" id="wmin" inputmode="numeric" placeholder="دقیقه" aria-label="دقیقه"></div></div>

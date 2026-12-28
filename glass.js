@@ -1,0 +1,47 @@
+// لیست شیشه‌ای سبک اپل به‌جای لیست خشک خود گوشی، برای همهٔ انتخاب‌ها
+(()=>{
+const css=document.createElement('style');css.textContent=`
+#gl{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#0b102240;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:glfade .2s ease}
+#gl .sheet{width:100%;max-width:480px;max-height:75vh;display:flex;flex-direction:column;padding:10px;border-radius:30px;color:var(--ink);background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:1px solid #ffffff66;box-shadow:inset 0 1px 0 #ffffff99,0 20px 50px #0005;animation:glup .35s cubic-bezier(.2,1,.3,1)}
+#gl .grab{width:40px;height:5px;border-radius:5px;background:var(--mute);opacity:.4;margin:2px auto 8px;flex:none}
+#gl h3{text-align:center;font-size:13px;color:var(--mute);margin-bottom:8px}
+#gl .opts{overflow-y:auto;overscroll-behavior:contain;border-radius:22px;background:color-mix(in srgb,var(--card,#fff) 45%,transparent);flex:0 1 auto;min-height:0}
+#gl .opts button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px;text-align:start;border-bottom:1px solid color-mix(in srgb,var(--mute) 18%,transparent)}
+#gl .opts button:last-child{border:0}#gl .opts button:active{background:#7a62d026}
+#gl .gi{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#ffffffb0,#7a62d033);box-shadow:inset 0 1px 0 #fff9;font-size:19px}
+#gl .gt{flex:1}#gl [aria-selected=true]{font-weight:700;color:#7a62d0}#gl [aria-selected=true]::after{content:"✓";font-size:18px}
+#gl .cancel{flex:none;width:100%;min-height:50px;margin-top:8px;border-radius:22px;font-weight:700;background:color-mix(in srgb,var(--card,#fff) 70%,transparent)}
+@keyframes glfade{from{opacity:0}}@keyframes glup{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){#gl,#gl .sheet{animation:none}}`;
+document.head.append(css);
+const ICON={'حقوق / مزد':'💼','کار روزانه':'🛠️','حواله / کمک':'💸','فروش':'🏷️','سایر':'✨','خوراک':'🍲','کرایه خانه':'🏠','رفت‌وآمد':'🚌','موبایل و اینترنت':'📱','لباس':'👕','دوا و درمان':'💊','خانواده':'👨‍👩‍👧','پس‌انداز عمومی':'🏦','برای خانه':'🏡','برای سفر':'✈️','روز مبادا':'☂️','برداشت از پس‌انداز':'📤','تومان':'﷼','افغانی':'؋','دالر':'$','یورو':'€'};
+let box=null,done=null;
+const shut=()=>{box?.remove();box=null};
+// دکمهٔ برگشت گوشی فقط همین لیست را می‌بندد
+addEventListener('popstate',e=>{if(!box&&!done)return;e.stopImmediatePropagation();shut();const f=done;done=null;f?.()},true);
+const close=after=>{done=after||(()=>{});shut();history.back()};
+function open(sel){
+ const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+ box=make('div');box.id='gl';box.setAttribute('data-raw','');
+ const sheet=make('div','sheet'),list=make('div','opts');
+ sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
+ const title=sel.closest('label')?.querySelector('span')?.textContent||sel.getAttribute('aria-label')||'';
+ sheet.append(make('div','grab'),make('h3','',title),list);
+ for(const o of sel.options){if(o.hidden||o.disabled)continue;
+  const b=make('button');b.type='button';b.setAttribute('role','option');b.setAttribute('aria-selected',o.selected);
+  // نام فارسی اصلی (value) برای آیکن؛ متن ممکن است ترجمه شده باشد
+  const icon=ICON[o.value]||ICON[o.textContent];if(icon)b.append(make('span','gi',icon));
+  b.append(make('span','gt',o.textContent));
+  b.onclick=()=>{const v=o.value,changed=sel.value!==v;close(()=>{if(!changed)return;sel.value=v;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))})};
+  list.append(b)}
+ const c=make('button','cancel','انصراف');c.type='button';c.onclick=()=>close();sheet.append(c);
+ box.append(sheet);box.onclick=e=>{if(e.target===box)close()};
+ history.pushState(history.state,'');document.body.append(box);
+ list.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})}
+// لمس خود select دیگر لیست گوشی را باز نمی‌کند؛ لمس به کادر دورش می‌رسد
+css.textContent+='select:not([multiple]){pointer-events:none}';
+document.addEventListener('click',e=>{if(box||!e.clientX&&!e.clientY)return;
+ const t=e.target,inside=s=>{const r=s.getBoundingClientRect();return r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+ const s=t.closest('button,a,input')?null:[...t.querySelectorAll('select')].find(inside)||t.closest('label')?.querySelector('select');
+ if(s&&!s.disabled){e.preventDefault();open(s)}},true);
+})();

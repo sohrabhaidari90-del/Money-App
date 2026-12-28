@@ -17,7 +17,7 @@ const css=document.createElement('style');css.textContent=`
 css.textContent+=`
 body[data-page=set]{isolation:isolate}
 body[data-page=set]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 12%,#7a62d066,transparent 38%),radial-gradient(circle at 92% 38%,#3fa9f555,transparent 40%),radial-gradient(circle at 15% 72%,#ff7eb34d,transparent 40%),radial-gradient(circle at 85% 95%,#34d9a04d,transparent 38%)}
-#p-set .card{border-radius:26px!important;background:linear-gradient(150deg,color-mix(in srgb,var(--card,#fff) 62%,transparent),color-mix(in srgb,var(--card,#fff) 32%,transparent))!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid color-mix(in srgb,#fff 45%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent),0 10px 30px #1c183826!important}
+#p-set .card{border-radius:26px!important;background:linear-gradient(150deg,color-mix(in srgb,var(--card,#fff) 62%,transparent),color-mix(in srgb,var(--card,#fff) 32%,transparent))!important;border:1px solid color-mix(in srgb,#fff 45%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent),0 10px 30px #1c183826!important}
 #p-set .group .card{padding:6px 14px 12px}
 #p-set .opt,#p-set .ins,#p-set .tools.list>*{min-height:52px;border-bottom-color:color-mix(in srgb,var(--mute) 20%,transparent)!important}
 #p-set .opt:last-child,#p-set .ins:last-child,#p-set .tools.list>:last-child{border-bottom:0!important}
@@ -58,8 +58,8 @@ document.addEventListener('click',e=>{if(box||!e.clientX&&!e.clientY)return;
 // ولوم شفافیت شیشه: ۰ پُررنگ، ۱۰۰ بسیار شفاف
 (()=>{
 const css=document.createElement('style');css.textContent=`
-#p-set .card,body .card,body .quick button{background:linear-gradient(150deg,color-mix(in srgb,var(--card,#fff) calc(var(--ga) + 12%),transparent),color-mix(in srgb,var(--card,#fff) calc(var(--ga) - 8%),transparent))!important;-webkit-backdrop-filter:blur(var(--gb)) saturate(180%);backdrop-filter:blur(var(--gb)) saturate(180%)}
-body:not([data-page=set]) .card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#p-set .card,body .card,body .quick button{background:linear-gradient(150deg,color-mix(in srgb,var(--card,#fff) calc(var(--ga) + 12%),transparent),color-mix(in srgb,var(--card,#fff) calc(var(--ga) - 8%),transparent))!important}
+body .card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #gl .sheet{background:color-mix(in srgb,var(--bg) calc(var(--ga) + 12%),transparent);-webkit-backdrop-filter:blur(var(--gb)) saturate(190%);backdrop-filter:blur(var(--gb)) saturate(190%)}
 #p-set #glvol{border:0;background:none;box-shadow:none;padding:0}
 #glvol{width:100%;height:36px;accent-color:#7a62d0;touch-action:pan-y;cursor:pointer}`;

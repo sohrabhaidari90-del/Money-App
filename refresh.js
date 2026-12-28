@@ -31,3 +31,5 @@ if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
 const net=()=>$('offline').hidden=navigator.onLine;
 addEventListener('online',net);addEventListener('offline',net);net();
 })();
+
+(()=>{let t=0;addEventListener('scroll',()=>{if(!t)document.body.classList.add('scrolling');clearTimeout(t);t=setTimeout(()=>{t=0;document.body.classList.remove('scrolling')},180)},{passive:true})})();

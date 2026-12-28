@@ -201,3 +201,8 @@ body[data-page=work][data-wlook=light] nav{background:#fff!important;border-colo
 .page:not(#p-crypto)>*{animation:none!important}
 /* ثبت‌های بیرون از صفحه تا دیده نشوند رسم نمی‌شوند */
 #list .row{content-visibility:auto;contain-intrinsic-size:auto 62px}
+
+/* نوار پایین بدون محو زنده: با هر حرکت صفحه دوباره حساب نمی‌شود */
+nav,#toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--card) 94%,transparent)!important}
+/* هنگام کشیدن صفحه، حرکت‌های تزئینی مکث می‌کنند */
+body.scrolling main *,body.scrolling main *::before,body.scrolling main *::after{animation-play-state:paused!important}

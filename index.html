@@ -110,27 +110,23 @@ nav button[aria-current=page]{color:var(--acc);font-weight:800;background:#6b4cf
 nav .fab{flex:0 0 58px;height:58px;margin-top:-34px;border-radius:50%;background:linear-gradient(135deg,#6b4cf0,#d9468f)!important;box-shadow:0 8px 20px #6b4cf077}
 nav .fab .ico{width:34px;height:34px}
 body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .kpi b{filter:blur(8px)}
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle at 50% 38%,#6b4cf0,#4b2fd6 45%,#2a1780);color:#fff;transition:opacity .35s,transform .35s,visibility .35s;animation:spfail 0s 7s forwards}
-#splash.done{opacity:0;transform:scale(1.06);visibility:hidden}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:var(--bg);color:var(--ink);transition:opacity .45s ease,visibility .45s;animation:spfail 0s 7s forwards}
+#splash.done{opacity:0;visibility:hidden}
 @keyframes spfail{to{visibility:hidden}}
-.spbox{position:relative;width:150px;height:150px;display:grid;place-items:center}
-.spbox i{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#ffd25e;border-bottom-color:#5ef0c0;animation:spspin 1.1s linear infinite}
-.spbox svg{width:82px;height:82px;animation:sppop .6s cubic-bezier(.2,1.6,.4,1) both}
-.spcoin{animation:spdrop 1.2s ease-in infinite}
-#splash b{font-size:22px;animation:spup .5s .15s both}
-.spdots{display:flex;gap:8px}.spdots span{width:8px;height:8px;border-radius:50%;background:#fff;animation:spdot .9s ease-in-out infinite}
-.spdots span:nth-child(2){animation-delay:.15s}.spdots span:nth-child(3){animation-delay:.3s}
+.spbox{position:relative;width:128px;height:128px;display:grid;place-items:center;color:#7a62d0}
+.spbox i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--line)}
+.spbox i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:currentColor;animation:spspin 1.2s linear infinite}
+.spbox svg{width:64px;height:64px;animation:spbreathe 2.4s ease-in-out infinite}
+#splash b{font-size:20px;animation:spfade .6s ease both}
 @keyframes spspin{to{transform:rotate(360deg)}}
-@keyframes sppop{from{transform:scale(.3);opacity:0}}
-@keyframes spdrop{0%{transform:translateY(-14px);opacity:0}30%{opacity:1}75%,100%{transform:translateY(14px);opacity:0}}
-@keyframes spup{from{transform:translateY(12px);opacity:0}}
-@keyframes spdot{40%{transform:translateY(-7px)}}
-@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+@keyframes spbreathe{50%{transform:scale(1.07)}}
+@keyframes spfade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#splash *,#splash *::after{animation:none!important}}
 </style>
 <link rel="stylesheet" href="pro.css">
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="app.css">
-<div id="splash" aria-hidden="true"><div class="spbox"><i></i><svg viewBox="0 0 64 64"><circle class="spcoin" cx="32" cy="17" r="9" fill="#ffd25e" stroke="#e8a800" stroke-width="2"/><rect x="8" y="24" width="48" height="32" rx="8" fill="#fff"/><rect x="38" y="33" width="20" height="14" rx="5" fill="#5ef0c0"/><circle cx="45" cy="40" r="2.5" fill="#2a1780"/></svg></div><b>کیف پول من</b><div class="spdots"><span></span><span></span><span></span></div></div>
+<div id="splash" aria-hidden="true"><div class="spbox"><i></i><svg viewBox="0 0 64 64" fill="currentColor"><rect x="6" y="14" width="52" height="38" rx="10"/><rect x="38" y="25" width="22" height="16" rx="6" fill="var(--bg)"/><circle cx="46" cy="33" r="3.5"/></svg></div><b>کیف پول من</b></div>
 <main>
 <div id="offline" hidden>📴 بدون اینترنت — برنامه کار می‌کند</div>
 <div class="page" id="p-home" hidden>

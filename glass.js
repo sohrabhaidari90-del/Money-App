@@ -13,6 +13,15 @@ const css=document.createElement('style');css.textContent=`
 #gl .cancel{flex:none;width:100%;min-height:50px;margin-top:8px;border-radius:22px;font-weight:700;background:color-mix(in srgb,var(--card,#fff) 70%,transparent)}
 @keyframes glfade{from{opacity:0}}@keyframes glup{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){#gl,#gl .sheet{animation:none}}`;
+// صفحهٔ تنظیمات شیشه‌ای: لکه‌های رنگی نرم پشت کارت‌های نیمه‌شفاف
+css.textContent+=`
+body[data-page=set]{isolation:isolate}
+body[data-page=set]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 12%,#7a62d066,transparent 38%),radial-gradient(circle at 92% 38%,#3fa9f555,transparent 40%),radial-gradient(circle at 15% 72%,#ff7eb34d,transparent 40%),radial-gradient(circle at 85% 95%,#34d9a04d,transparent 38%)}
+#p-set .card{border-radius:26px!important;background:linear-gradient(150deg,color-mix(in srgb,var(--card,#fff) 62%,transparent),color-mix(in srgb,var(--card,#fff) 32%,transparent))!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid color-mix(in srgb,#fff 45%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent),0 10px 30px #1c183826!important}
+#p-set .group .card{padding:6px 14px 12px}
+#p-set .opt,#p-set .ins,#p-set .tools.list>*{min-height:52px;border-bottom-color:color-mix(in srgb,var(--mute) 20%,transparent)!important}
+#p-set .opt:last-child,#p-set .ins:last-child,#p-set .tools.list>:last-child{border-bottom:0!important}
+#p-set select,#p-set input:not(.sw):not([type=checkbox]){background:color-mix(in srgb,var(--card,#fff) 55%,transparent);border:1px solid color-mix(in srgb,var(--mute) 22%,transparent);border-radius:14px;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 50%,transparent)}`;
 document.head.append(css);
 const ICON={'حقوق / مزد':'💼','کار روزانه':'🛠️','حواله / کمک':'💸','فروش':'🏷️','سایر':'✨','خوراک':'🍲','کرایه خانه':'🏠','رفت‌وآمد':'🚌','موبایل و اینترنت':'📱','لباس':'👕','دوا و درمان':'💊','خانواده':'👨‍👩‍👧','پس‌انداز عمومی':'🏦','برای خانه':'🏡','برای سفر':'✈️','روز مبادا':'☂️','برداشت از پس‌انداز':'📤','تومان':'﷼','افغانی':'؋','دالر':'$','یورو':'€'};
 let box=null,done=null;

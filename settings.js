@@ -25,14 +25,40 @@ drawOrder();arrange();
 
 // ── نسخه و تازه‌سازی ──
 const ver=document.createElement('section');ver.className='group';
-ver.innerHTML='<h2>⬇️ نسخهٔ برنامه</h2><div class="card"><div class="ins"><span>نسخهٔ شما</span><b id="vnum">—</b></div><button type="button" class="go" id="vget" style="width:100%;margin-top:10px">دریافت آخرین نسخه</button></div>';
+ver.innerHTML='<h2>⬇️ نسخهٔ برنامه</h2><div class="card"><div class="ins"><span>نسخهٔ شما</span><b id="vnum">—</b></div><button type="button" id="vget"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span>دریافت آخرین نسخه</span></button></div>';
 $('persist').before(ver);
 $('vnum').textContent=(27.1).toLocaleString(LOC);
 // معلومات شما پاک نمی‌شود؛ فقط فایل‌های ذخیره‌شدهٔ برنامه تازه می‌شوند
-$('vget').onclick=async()=>{try{await fetch('sw.js?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0});
-  for(const k of await caches.keys())if(k.startsWith('money-'))await caches.delete(k);
-  for(const r of await navigator.serviceWorker.getRegistrations())if(location.href.startsWith(r.scope))await r.unregister();
-  location.reload()}catch{$('status').textContent='⚠️ برای تازه‌سازی به اینترنت نیاز است.'}};
+const upcss=document.createElement('style');upcss.textContent=`
+#vget{position:relative;overflow:hidden;width:100%;margin-top:12px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;background:linear-gradient(135deg,#7a62d0,#56699a);color:#fff;font-weight:700;box-shadow:0 8px 20px #7a62d055;transition:transform .15s}
+#vget:active{transform:scale(.97)}#vget svg{width:22px;height:22px}
+#vget::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff5 50%,transparent 65%);transform:translateX(-100%);animation:upshine 3s ease-in-out infinite}
+@keyframes upshine{55%,100%{transform:translateX(100%)}}
+#upd{position:fixed;inset:0;z-index:110;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--bg);color:var(--ink);text-align:center;padding:24px}
+#upd .upring{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#7a62d0 calc(var(--p)*1%),var(--line) 0)}
+#upd .upring b{width:154px;height:154px;border-radius:50%;background:var(--bg);display:grid;place-content:center;font-size:38px}
+@media(prefers-reduced-motion:reduce){#vget::after{display:none}}`;
+document.head.append(upcss);
+// فایل‌ها همه دوباره دانلود می‌شوند و فقط اگر همه رسیدند جای قبلی‌ها را می‌گیرند
+async function download(){
+ for(const n of await caches.keys()){if(!/^money-v\d+$/.test(n))continue;const c=await caches.open(n);
+  const got=await Promise.all((await c.keys()).map(async q=>{const r=await fetch(q.url,{cache:'reload'});if(!r.ok)throw 0;return[q,r]}));
+  await Promise.all(got.map(([q,r])=>c.put(q,r)))}
+ await(await navigator.serviceWorker?.getRegistration())?.update()}
+// درصد برای زیبایی است و در ۱۵ ثانیه پر می‌شود؛ دانلود واقعی همزمان انجام می‌شود
+$('vget').onclick=async()=>{if($('upd'))return;
+ const fail=()=>{$('upd')?.remove();$('status').textContent='⚠️ برای تازه‌سازی به اینترنت نیاز است.'};
+ try{if(!(await fetch('sw.js?'+Date.now(),{cache:'no-store'})).ok)throw 0}catch{return fail()}
+ if($('upd'))return;
+ const box=document.createElement('div');box.id='upd';box.setAttribute('role','dialog');box.setAttribute('aria-label','تازه‌سازی برنامه');
+ box.innerHTML='<div class="upring" style="--p:0"><b></b></div><h2></h2>';document.body.append(box);
+ let state=0;download().then(()=>state=1,()=>state=-1);
+ const t0=performance.now(),ring=box.firstChild,h=box.lastChild;
+ const tick=setInterval(()=>{if(state<0){clearInterval(tick);return fail()}
+  let p=Math.min(100,Math.floor((performance.now()-t0)/150));if(p===100&&!state)p=99;
+  ring.style.setProperty('--p',p);ring.firstChild.textContent=p.toLocaleString(LOC)+'٪';
+  h.textContent=p<30?'در حال بررسی نسخه…':p<75?'در حال دریافت فایل‌ها…':p<100?'در حال آماده‌سازی…':'✅ آماده شد';
+  if(p===100){clearInterval(tick);setTimeout(()=>location.reload(),700)}},100)};
 
 // ── رفتار برنامه ──
 for(const el of document.querySelectorAll('[data-app]')){const k=el.dataset.app;el.value=pref(k)||el.options[0].value;el.onchange=()=>pref(k,el.value)}

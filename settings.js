@@ -27,7 +27,7 @@ drawOrder();arrange();
 const ver=document.createElement('section');ver.className='group';
 ver.innerHTML='<h2>⬇️ نسخهٔ برنامه</h2><div class="card"><div class="ins"><span>نسخهٔ شما</span><b id="vnum">—</b></div><button type="button" class="go" id="vget" style="width:100%;margin-top:10px">دریافت آخرین نسخه</button></div>';
 $('persist').before(ver);
-window.caches?.keys().then(k=>{const v=k.map(n=>+(n.match(/^money-v(\d+)$/)||[])[1]||0).sort((a,b)=>b-a)[0];if(v)$('vnum').textContent=v.toLocaleString(LOC)});
+$('vnum').textContent=(27.1).toLocaleString(LOC);
 // معلومات شما پاک نمی‌شود؛ فقط فایل‌های ذخیره‌شدهٔ برنامه تازه می‌شوند
 $('vget').onclick=async()=>{try{await fetch('sw.js?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0});
   for(const k of await caches.keys())if(k.startsWith('money-'))await caches.delete(k);

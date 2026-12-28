@@ -10,9 +10,9 @@ let reg=null,busy=false;
 const tip=document.createElement('div');tip.id='pull';tip.setAttribute('aria-hidden','true');tip.textContent='⟳';document.body.append(tip);
 async function refresh(){if(busy)return;busy=true;tip.classList.add('show','spin');tip.style.transform='';
  // معلومات دوباره از حافظهٔ گوشی خوانده می‌شود؛ فرم نیمه‌نوشته دست نمی‌خورد
- all=clean(load('money',{}).items);reloadDebts();reloadShifts();
+ all=clean(load('money',{}).items);reloadDebts();reloadShifts();render();
  if(navigator.onLine)reg?.update().catch(()=>{});
- await new Promise(r=>setTimeout(r,600));busy=false;tip.classList.remove('show','spin');
+ await new Promise(r=>setTimeout(r,200));busy=false;tip.classList.remove('show','spin');
  $('status').textContent=navigator.onLine?'✅ تازه شد':'📴 بدون اینترنت؛ معلومات شما روی گوشی تازه شد'}
 document.querySelectorAll('[data-refresh]').forEach(b=>b.onclick=refresh);
 let from=null,pulled=0;

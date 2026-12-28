@@ -883,6 +883,7 @@ RSI بالای ۷۰ یعنی چه؟|What does RSI above 70 mean?|له ۷۰ پو�
 نسخهٔ شما|Your version|ستاسو نسخه
 دریافت آخرین نسخه|Get the latest version|وروستۍ نسخه ترلاسه کړئ
 ⚠️ برای تازه‌سازی به اینترنت نیاز است.|⚠️ Internet is needed to update.|⚠️ د تازه کولو لپاره انټرنټ پکار دی.
+نسبت به همین روزهای ماه قبل|Compared with the same days last month|د تېرې میاشتې له همدې ورځو سره
 🧊 شیشه|🧊 Glass|🧊 ښيښه
 شفافیت شیشه|Glass transparency|د ښيښې شفافیت
 در حال بررسی نسخه…|Checking the version…|نسخه کتل کېږي…

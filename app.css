@@ -195,3 +195,9 @@ body[data-page=work][data-wlook=light] nav{background:#fff!important;border-colo
 
 #p-home.sorted:not([hidden]){display:flex;flex-direction:column}#p-home.sorted>*{order:0;flex:none}
 .arrow{width:38px;height:32px;border-radius:10px;border:1px solid var(--line);margin-inline-start:6px}
+
+/* روانی: صفحه یک‌باره و سریع می‌آید، بدون نوبت‌دادن تک‌تک کادرها */
+.page:not(#p-crypto){animation:pg .2s ease-out backwards!important}
+.page:not(#p-crypto)>*{animation:none!important}
+/* ثبت‌های بیرون از صفحه تا دیده نشوند رسم نمی‌شوند */
+#list .row{content-visibility:auto;contain-intrinsic-size:auto 62px}

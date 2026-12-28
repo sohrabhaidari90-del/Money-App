@@ -59,6 +59,7 @@ document.addEventListener('click',e=>{if(box||!e.clientX&&!e.clientY)return;
 (()=>{
 const css=document.createElement('style');css.textContent=`
 #p-set .card,body .card,body .quick button{background:linear-gradient(150deg,color-mix(in srgb,var(--card,#fff) calc(var(--ga) + 12%),transparent),color-mix(in srgb,var(--card,#fff) calc(var(--ga) - 8%),transparent))!important;-webkit-backdrop-filter:blur(var(--gb)) saturate(180%);backdrop-filter:blur(var(--gb)) saturate(180%)}
+body:not([data-page=set]) .card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #gl .sheet{background:color-mix(in srgb,var(--bg) calc(var(--ga) + 12%),transparent);-webkit-backdrop-filter:blur(var(--gb)) saturate(190%);backdrop-filter:blur(var(--gb)) saturate(190%)}
 #p-set #glvol{border:0;background:none;box-shadow:none;padding:0}
 #glvol{width:100%;height:36px;accent-color:#7a62d0;touch-action:pan-y;cursor:pointer}`;

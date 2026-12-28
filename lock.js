@@ -30,7 +30,7 @@ async function bioUnlock(){const id=bioId();if(!id||asking||mode!=='unlock'||$('
 const paint=()=>{const p=get();$('biobtn').hidden=!(p&&canBio);$('biobtn').textContent=bioId()?'👆 خاموش کردن اثر انگشت':'👆 فعال کردن اثر انگشت';$('pinbtn').textContent=p?'🔓 برداشتن رمز':'🔒 گذاشتن رمز';$('locknow').hidden=!p};
 // بعد از رفرش دوباره قفل نشود؛ بستن برنامه یا ۳۰ ثانیه دوری قفل می‌کند
 const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
-const refreshed=()=>performance.getEntriesByType('navigation')[0]?.type==='reload'&&ss('money-open')==='1'&&Date.now()-Number(ss('money-away')||0)<30000;
+const refreshed=()=>performance.getEntriesByType('navigation')[0]?.type==='reload'&&ss('money-open')==='1'&&Date.now()-Number(ss('money-away')||0)<Math.max(3000,Number(localStorage.getItem('money-lockdelay')??30000));
 function open(m){if(m==='unlock')ss('money-open',null);mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
  $('locktitle').textContent={unlock:'رمز ورود',new:'رمز تازه بسازید',again:'رمز را دوباره بنویسید',off:'رمز فعلی را بنویسید'}[m];
  $('lockmsg').textContent=m==='new'?'۴ تا ۱۲ رقم. آن را فراموش نکنید.':'';

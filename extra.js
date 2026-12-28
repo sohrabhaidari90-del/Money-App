@@ -40,13 +40,17 @@ const ins=el('<section data-frame="report.insight" class="card"><h2>🔎 تحل�
 document.querySelector('[data-frame="report.cats"]').before(ins);
 const ofMonth=off=>{const k=mkey(monthDate(off));return all.filter(x=>x.cur===cur&&!x.move&&mkey(new Date(x.date+'T12:00'))===k)};
 function drawInsight(){
- const m=ofMonth(moff),out=total(m,'out'),inn=total(m,'in'),prev=total(ofMonth(moff+1),'out'),d=monthDate(moff),days=pday(d);
+ const m=ofMonth(moff),out=total(m,'out'),inn=total(m,'in'),d=monthDate(moff),days=pday(d),
+ // ماه جاری با همان روزهای ماه قبل مقایسه می‌شود، نه با کل ماه
+ prev=total(ofMonth(moff+1).filter(x=>moff||pday(new Date(x.date+'T12:00'))<=days),'out'),saved=total(m,'save'),
+ // کرایه و ثبت‌های ماهانه یک‌بار پرداخت می‌شوند و در پیش‌بینی ضرب نمی‌شوند
+ fixed=total(m.filter(x=>x.cat==='کرایه خانه'||x.id.startsWith('r-')),'out');
  let len=days;if(!moff){const t=new Date(d);do{t.setDate(t.getDate()+1);if(pday(t)===1)break;len++}while(len<31)}
  const big=m.filter(x=>x.type==='out').sort((a,b)=>b.amount-a.amount)[0],avg=out/days,row=(k,v,c='')=>`<div class="ins ${c}"><span>${k}</span><b>${v}</b></div>`;
  $('ins').innerHTML=row('میانگین مصرف هر روز',money(avg))
- +(!moff?row('پیش‌بینی مصرف تا آخر ماه',money(avg*len)):'')
- +(prev?row('نسبت به ماه قبل',(out>=prev?'▲ ':'▼ ')+Math.abs(Math.round((out-prev)/prev*100)).toLocaleString(LOC)+(LANG==='en'?'%':'٪'),out>prev?'bad':'good'):'')
- +(inn?row('از درآمد باقی‌مانده',money(inn-out),inn>=out?'good':'bad'):'')
+ +(!moff?row('پیش‌بینی مصرف تا آخر ماه',money(fixed+(out-fixed)/days*len)):'')
+ +(prev?row(moff?'نسبت به ماه قبل':'نسبت به همین روزهای ماه قبل',(out>=prev?'▲ ':'▼ ')+Math.abs(Math.round((out-prev)/prev*100)).toLocaleString(LOC)+(LANG==='en'?'%':'٪'),out>prev?'bad':'good'):'')
+ +(inn?row('از درآمد باقی‌مانده',money(inn-out-saved),inn>=out+saved?'good':'bad'):'')
  +(big?row('بزرگ‌ترین مصرف',`<span>${esc(big.cat)}</span> · <span class="amt">${fa(big.amount)}</span>`):'')}
 $('csv').onclick=()=>{
  if(!all.length){$('status').textContent='⚠️ چیزی برای خروجی نیست.';return}

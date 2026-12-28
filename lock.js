@@ -58,8 +58,8 @@ $('pinbtn').onclick=()=>open(get()?'off':'new');
 $('locknow').onclick=()=>open('unlock');
 $('biokey').onclick=bioUnlock;
 $('biobtn').onclick=async()=>{try{if(bioId()){localStorage.removeItem(BIO);$('status').textContent='اثر انگشت خاموش شد'}else{await bioOn();$('status').textContent='✅ اثر انگشت فعال شد'}}catch{$('status').textContent='⚠️ اثر انگشت فعال نشد.'}paint()};
-window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable().then(ok=>{canBio=ok;paint();if(ok&&mode==='unlock'&&!$('lock').hidden&&bioId()){$('biokey').hidden=false;bioUnlock()}});
+window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable().then(ok=>{canBio=ok;paint();if(ok&&mode==='unlock'&&!$('lock').hidden&&bioId()){$('biokey').hidden=false;$('splash')?addEventListener('splashdone',bioUnlock,{once:true}):bioUnlock()}});
 // قفل دوباره اگر اپ بیش از ۳۰ ثانیه در پس‌زمینه بماند
-document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();ss('money-away',away)}else if(get()&&away&&Date.now()-away>=Number(localStorage.getItem('money-lockdelay')??30000)){open('unlock');bioUnlock()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();ss('money-away',away);if(get())document.body.classList.add('away')}else{if(get()&&away&&Date.now()-away>=Number(localStorage.getItem('money-lockdelay')??30000)){open('unlock');bioUnlock()}document.body.classList.remove('away')}});
 paint();if(get()&&!refreshed())open('unlock');
 })();

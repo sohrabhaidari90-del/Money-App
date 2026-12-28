@@ -110,7 +110,7 @@ nav button[aria-current=page]{color:var(--acc);font-weight:800;background:#6b4cf
 nav .fab{flex:0 0 58px;height:58px;margin-top:-34px;border-radius:50%;background:linear-gradient(135deg,#6b4cf0,#d9468f)!important;box-shadow:0 8px 20px #6b4cf077}
 nav .fab .ico{width:34px;height:34px}
 body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .kpi b{filter:blur(8px)}
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:var(--bg);color:var(--ink);transition:opacity .45s ease,visibility .45s;animation:spfail 0s 7s forwards}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:var(--bg);color:var(--ink);transition:opacity .45s ease,visibility .45s;animation:spfail 0s 20s forwards}
 #splash.done{opacity:0;visibility:hidden}
 @keyframes spfail{to{visibility:hidden}}
 .spbox{position:relative;width:128px;height:128px;display:grid;place-items:center;color:#7a62d0}
@@ -267,7 +267,7 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <script src="settings.js"></script>
 <style>
 #lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;gap:10px;overflow:auto}
-#lock[hidden]{display:none}#lock input{text-align:center;font-size:24px;letter-spacing:8px;width:240px}
+#lock[hidden]{display:none}body.away>:not(#lock,#splash){visibility:hidden}#lock input{text-align:center;font-size:24px;letter-spacing:8px;width:240px}
 #biokey{display:grid;justify-items:center;gap:2px;margin:0 auto;color:var(--acc);font-weight:700;font-size:13px}#biokey[hidden]{display:none}#biokey svg{width:56px;height:56px}
 #lock .lk{font-size:54px;animation:bob 2.8s ease-in-out infinite}
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}

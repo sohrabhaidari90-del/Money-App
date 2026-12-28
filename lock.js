@@ -31,19 +31,13 @@ const paint=()=>{const p=get();$('biobtn').hidden=!(p&&canBio);$('biobtn').textC
 // بعد از رفرش دوباره قفل نشود؛ بستن برنامه یا ۳۰ ثانیه دوری قفل می‌کند
 const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 const refreshed=()=>performance.getEntriesByType('navigation')[0]?.type==='reload'&&ss('money-open')==='1'&&Date.now()-Number(ss('money-away')||0)<Math.max(3000,Number(localStorage.getItem('money-lockdelay')??30000));
-const dots=()=>{const n=$('pin').value.length,len=(mode==='unlock'||mode==='off')&&get()?.len||Math.max(4,n);
- $('pindots').innerHTML=Array.from({length:len},(_,i)=>`<i${i<n?' class="on"':''}></i>`).join('')};
-function press(k){const p=$('pin');if(checking)return;const v=k==='del'?p.value.slice(0,-1):(p.value+k).slice(0,12);if(v===p.value)return;p.value=v;p.dispatchEvent(new Event('input'))}
-// فشار انگشت همان لحظه ثبت می‌شود، بدون انتظار برای برداشتن انگشت
-$('keys').onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();press(b.dataset.k);b.classList.add('tap');setTimeout(()=>b.classList.remove('tap'),110)};
-$('keys').onclick=e=>{const b=e.target.closest('button');if(b&&!e.detail)press(b.dataset.k)};
-$('pin').addEventListener('input',dots);
 function open(m){if(m==='unlock')ss('money-open',null);mode=m;sure=false;$('lock').hidden=false;rest(true);$('pin').value='';
  $('locktitle').textContent={unlock:'رمز ورود',new:'رمز تازه بسازید',again:'رمز را دوباره بنویسید',off:'رمز فعلی را بنویسید'}[m];
+ $('locksub').textContent=m==='unlock'?'برای دیدن حساب‌تان رمز را بنویسید':'';
  $('lockmsg').textContent=m==='new'?'۴ تا ۱۲ رقم. آن را فراموش نکنید.':'';
- $('biokey').hidden=!(m==='unlock'&&canBio&&bioId());$('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=m==='unlock'||m==='off';dots();$('pin').focus()}
+ $('biokey').hidden=!(m==='unlock'&&canBio&&bioId());$('lockcancel').hidden=m==='unlock';$('forgot').hidden=m!=='unlock';$('forgot').textContent='رمز را فراموش کرده‌ام';$('lockok').hidden=m==='unlock'||m==='off';$('pin').focus()}
 function close(){ss('money-open','1');$('lock').hidden=true;rest(false);paint()}
-function bad(t){$('lockmsg').textContent=t;$('pin').value='';dots();const f=$('lockform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
+function bad(t){$('lockmsg').textContent=t;$('pin').value='';const f=$('lockform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
 $('lockform').onsubmit=async e=>{e.preventDefault();const v=digits($('pin').value);
  if(mode==='new'){if(!/^\d{4,12}$/.test(v))return bad('رمز باید ۴ تا ۱۲ رقم باشد.');first=v;return open('again')}
  if(mode==='again'){if(v!==first){open('new');return bad('دو رمز یکی نبود. دوباره بسازید.')}

@@ -54,3 +54,20 @@ document.addEventListener('click',e=>{if(box||!e.clientX&&!e.clientY)return;
  const s=t.closest('button,a,input')?null:[...t.querySelectorAll('select')].find(inside)||t.closest('label')?.querySelector('select');
  if(s&&!s.disabled){e.preventDefault();open(s)}},true);
 })();
+
+// ولوم شفافیت شیشه: ۰ پُررنگ، ۱۰۰ بسیار شفاف
+(()=>{
+const css=document.createElement('style');css.textContent=`
+#p-set .card,body .card,body .quick button{background:linear-gradient(150deg,color-mix(in srgb,var(--card,#fff) calc(var(--ga) + 12%),transparent),color-mix(in srgb,var(--card,#fff) calc(var(--ga) - 8%),transparent))!important;-webkit-backdrop-filter:blur(var(--gb)) saturate(180%);backdrop-filter:blur(var(--gb)) saturate(180%)}
+#gl .sheet{background:color-mix(in srgb,var(--bg) calc(var(--ga) + 12%),transparent);-webkit-backdrop-filter:blur(var(--gb)) saturate(190%);backdrop-filter:blur(var(--gb)) saturate(190%)}
+#p-set #glvol{border:0;background:none;box-shadow:none;padding:0}
+#glvol{width:100%;height:36px;accent-color:#7a62d0;touch-action:pan-y;cursor:pointer}`;
+document.head.append(css);
+const root=document.documentElement.style,saved=pref('money-glass'),start=saved==null||saved===''?50:Math.min(100,Math.max(0,Number(saved)||0));
+const sec=document.createElement('section');sec.className='group';
+sec.innerHTML='<h2>🧊 شیشه</h2><div class="card"><div class="ins"><span>شفافیت شیشه</span><b id="glnum"></b></div><input type="range" id="glvol" min="0" max="100" step="5" aria-label="شفافیت شیشه"></div>';
+const set=v=>{root.setProperty('--ga',(90-v*.8)+'%');root.setProperty('--gb',(30-v*.22)+'px');$('glnum').textContent=v.toLocaleString(LOC)+'٪'};
+const groups=document.querySelectorAll('#p-set .group');groups.length?groups[0].after(sec):$('p-set').append(sec);
+const vol=$('glvol');vol.value=start;set(start);
+vol.oninput=()=>set(Number(vol.value));vol.onchange=()=>pref('money-glass',vol.value);
+})();

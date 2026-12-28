@@ -10,7 +10,7 @@ function paint(){const dark=(root.dataset.theme||(dq.matches?'dark':'light'))===
  root.style.backgroundColor=c}
 const wanted=()=>pref('money-full')!=='off';
 // مرورگر فقط بعد از لمس اجازهٔ تمام‌صفحه می‌دهد
-document.addEventListener('click',e=>{if(wanted()&&!document.fullscreenElement&&root.requestFullscreen&&!e.target.closest('a,input,select,label,[data-pref]'))root.requestFullscreen({navigationUI:'hide'}).catch(()=>{})},true);
+document.addEventListener('click',e=>{if(wanted()&&!document.fullscreenElement&&root.requestFullscreen&&!e.target.closest('a,input,select,label,[data-pref],#lock'))root.requestFullscreen({navigationUI:'hide'}).catch(()=>{})},true);
 document.querySelector('[data-pref=money-full]').addEventListener('change',e=>{if(e.target.value==='off'&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})});
 new MutationObserver(paint).observe(body,{attributeFilter:['data-page','data-look','data-wlook']});
 new MutationObserver(paint).observe(root,{attributeFilter:['data-theme']});

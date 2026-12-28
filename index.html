@@ -267,7 +267,19 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <script src="settings.js"></script>
 <style>
 #lock{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-content:center;text-align:center;padding:24px;gap:10px;overflow:auto}
-#lock[hidden]{display:none}body.away>:not(#lock,#splash){visibility:hidden}#lock input{text-align:center;font-size:24px;letter-spacing:8px;width:240px}
+#lock[hidden]{display:none}body.away>:not(#lock,#splash){visibility:hidden}
+/* قفل نرم محو می‌شود؛ آمدنش فوری است تا چیزی از پشت آن دیده نشود */
+#lock[hidden]{opacity:0;pointer-events:none}
+#lock{transition:opacity .25s ease,display .25s allow-discrete}
+#lock:not([hidden]){transition:none}
+#lock #pin{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#pindots{display:flex;justify-content:center;gap:14px;min-height:18px;margin:8px 0}
+#pindots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);transition:background .12s,transform .12s}
+#pindots i.on{background:var(--acc);transform:scale(1.15)}
+#keys{display:grid;grid-template-columns:repeat(3,72px);gap:14px 22px;justify-content:center;margin:0 auto 10px}
+#keys button{width:72px;height:72px;border-radius:50%;font-size:28px;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;background:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:inset 0 1px 0 #ffffff55;transition:background .3s,transform .2s!important}
+#keys button.tap,#keys button:active{background:color-mix(in srgb,var(--acc) 40%,transparent);transform:scale(.94);transition:none!important}
+@media(max-height:700px){#keys{grid-template-columns:repeat(3,60px);gap:8px 18px}#keys button{width:60px;height:60px;font-size:24px}#lock .lk{display:none}}#lock input{text-align:center;font-size:24px;letter-spacing:8px;width:240px}
 #biokey{display:grid;justify-items:center;gap:2px;margin:0 auto;color:var(--acc);font-weight:700;font-size:13px}#biokey[hidden]{display:none}#biokey svg{width:56px;height:56px}
 #lock .lk{font-size:54px;animation:bob 2.8s ease-in-out infinite}
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
@@ -275,8 +287,10 @@ body.blur #balance,body.blur .stat b,body.blur #today,body.blur .amt,body.blur .
 <div id="lock" role="dialog" aria-modal="true" hidden>
 <form id="lockform" autocomplete="off">
 <div class="lk">🔐</div><h2 id="locktitle"></h2>
-<input class="field" id="pin" type="password" inputmode="numeric" maxlength="12" aria-label="رمز">
+<input class="field" id="pin" type="password" inputmode="none" maxlength="12" aria-label="رمز" autocomplete="off">
+<div id="pindots" aria-hidden="true"></div>
 <div id="lockmsg" class="mut" style="min-height:26px;max-width:260px;margin:0 auto 8px"></div>
+<div id="keys" dir="ltr"><button type="button" data-k="۱">۱</button><button type="button" data-k="۲">۲</button><button type="button" data-k="۳">۳</button><button type="button" data-k="۴">۴</button><button type="button" data-k="۵">۵</button><button type="button" data-k="۶">۶</button><button type="button" data-k="۷">۷</button><button type="button" data-k="۸">۸</button><button type="button" data-k="۹">۹</button><span></span><button type="button" data-k="۰">۰</button><button type="button" data-k="del" aria-label="پاک کردن">⌫</button></div>
 <button class="go" id="lockok" hidden>تأیید</button>
 </form>
 <button id="biokey" type="button" hidden aria-label="باز کردن با اثر انگشت"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6.5a9 9 0 0114 0M3.5 12a8.5 8.5 0 0117 0c0 2-.2 3.5-.6 5M6.5 18.5c.8-2 1-4 1-6.5a4.5 4.5 0 019 0c0 3-.3 6-1.6 9M12 12c0 4-.7 7-2.3 9"/></svg><span>اثر انگشت</span></button>

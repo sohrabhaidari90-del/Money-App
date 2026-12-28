@@ -56,7 +56,7 @@ $('vget').onclick=async()=>{if($('upd'))return;
  const t0=performance.now(),ring=box.firstChild,h=box.lastChild;
  const tick=setInterval(()=>{if(state<0){clearInterval(tick);return fail()}
   let p=Math.min(100,Math.floor((performance.now()-t0)/150));if(p===100&&!state)p=99;
-  ring.style.setProperty('--p',p);ring.firstChild.textContent=p.toLocaleString(LOC)+'٪';
+  ring.style.setProperty('--p',p);ring.firstChild.textContent=(p/100).toLocaleString(LOC,{style:'percent'});
   h.textContent=p<30?'در حال بررسی نسخه…':p<75?'در حال دریافت فایل‌ها…':p<100?'در حال آماده‌سازی…':'✅ آماده شد';
   if(p===100){clearInterval(tick);setTimeout(()=>location.reload(),700)}},100)};
 

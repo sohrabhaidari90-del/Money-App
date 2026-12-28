@@ -66,7 +66,7 @@ document.head.append(css);
 const root=document.documentElement.style,saved=pref('money-glass'),start=saved==null||saved===''?50:Math.min(100,Math.max(0,Number(saved)||0));
 const sec=document.createElement('section');sec.className='group';
 sec.innerHTML='<h2>🧊 شیشه</h2><div class="card"><div class="ins"><span>شفافیت شیشه</span><b id="glnum"></b></div><input type="range" id="glvol" min="0" max="100" step="5" aria-label="شفافیت شیشه"></div>';
-const set=v=>{root.setProperty('--ga',(90-v*.8)+'%');root.setProperty('--gb',(30-v*.22)+'px');$('glnum').textContent=v.toLocaleString(LOC)+'٪'};
+const set=v=>{root.setProperty('--ga',(90-v*.8)+'%');root.setProperty('--gb',(30-v*.22)+'px');$('glnum').textContent=(v/100).toLocaleString(LOC,{style:'percent'})};
 const groups=document.querySelectorAll('#p-set .group');groups.length?groups[0].after(sec):$('p-set').append(sec);
 const vol=$('glvol');vol.value=start;set(start);
 vol.oninput=()=>set(Number(vol.value));vol.onchange=()=>pref('money-glass',vol.value);
